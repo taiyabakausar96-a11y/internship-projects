@@ -55,4 +55,4 @@ Four web applications I designed and built during my internship at Sukh exim & a
 Only the public **anon/publishable** key is used in front-end code. Data is protected with Row Level Security. Never commit a `service_role` key.
 
 ## Author
-Taiyaba Kausar | LinkedIn:www.linkedin.com/in/taiyabakausar| Email:taiyabakausar1@gmail.com
+Taiyaba Kausar | LinkedIn:www.linkedin.com/in/taiyabakausar | Email:taiyabakausar1@gmail.com
