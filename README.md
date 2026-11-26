@@ -1,6 +1,6 @@
 # Internship Projects: Full-Stack Web Apps with Supabase
 
-Four web applications I designed and built during my internship at **[Company Name]**. All share a **Supabase (PostgreSQL)** backend and use vanilla **HTML, CSS and JavaScript** on the front end.
+Four web applications I designed and built during my internship at Sukh exim & associates pvt ltd. All share a **Supabase (PostgreSQL)** backend and use vanilla **HTML, CSS and JavaScript** on the front end.
 
 > Demo note: the live demos use sample data only. No real employee or client information is included.
 
@@ -55,4 +55,4 @@ Four web applications I designed and built during my internship at **[Company Na
 Only the public **anon/publishable** key is used in front-end code. Data is protected with Row Level Security. Never commit a `service_role` key.
 
 ## Author
-**[Your Name]** | [LinkedIn](https://linkedin.com/in/your-profile) | [Email](mailto:you@email.com)
+Taiyaba Kausar | LinkedIn:www.linkedin.com/in/taiyabakausar| Email:taiyabakausar1@gmail.com
