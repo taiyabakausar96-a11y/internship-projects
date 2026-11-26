@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Internship Projects</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#1a1d2e;--muted:#5b6078;--accent:#4f46e5;--border:#e3e5ee}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1120;--card:#181b30;--text:#eef0fa;--muted:#a3a8c3;--accent:#8b85ff;--border:#2a2e4a}}
+body{margin:0;font-family:system-ui,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--text)}
+main{max-width:860px;margin:0 auto;padding:48px 20px}
+h1{margin:0 0 8px;font-size:2rem}p.lead{color:var(--muted);margin:0 0 32px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+a.card{display:block;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:20px;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s}
+a.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+a.card h2{margin:0 0 6px;font-size:1.1rem;color:var(--accent)}a.card p{margin:0;color:var(--muted);font-size:.92rem}
+footer{margin-top:32px;color:var(--muted);font-size:.85rem}
+</style></head><body><main>
+<h1>Internship Projects</h1>
+<p class="lead">Four web apps built on a shared Supabase (PostgreSQL) backend.</p>
+<div class="grid">
+<a class="card" href="people-desk.html"><h2>People Desk Pro</h2><p>HR portal: attendance, leave, announcements, documents.</p></a>
+<a class="card" href="trainer-portal.html"><h2>Trainer Portal</h2><p>Training logs, SOPs, skill-gap tracking, dashboards.</p></a>
+<a class="card" href="compliance-tracker.html"><h2>Client Compliance Tracker</h2><p>Auth, tax returns, document storage, audit history.</p></a>
+<a class="card" href="nexacore-website.html"><h2>NexaCore IT Website</h2><p>Company site with lead capture to Supabase.</p></a>
+</div>
+<footer>Built with HTML, CSS, JavaScript and Supabase.</footer>
+</main></body></html>

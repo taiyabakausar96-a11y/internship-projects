@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Client Compliance Tracker</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0b2a33;--navy2:#123a46;--teal:#0f7a6a;--gold:#b8893b;--ink:#17262b;--mut:#66787e;--line:#e2e8ea;--bg:#f3f6f7;--bad:#b42318;--warn:#b54708;--ok:#067647}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 Manrope,system-ui,Segoe UI,Arial,sans-serif;color:var(--ink);background:var(--bg)}
+button,input,select{font:inherit}
+.auth{display:grid;grid-template-columns:1.1fr 1fr;min-height:100vh;background:#fff}
+.hero{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-120px;bottom:-120px;width:420px;height:420px;border:1px solid rgba(255,255,255,.14);border-radius:50%;box-shadow:0 0 0 60px rgba(255,255,255,.03),0 0 0 120px rgba(255,255,255,.02)}
+.hero h1{font-size:44px;line-height:1.1;margin:0 0 16px;letter-spacing:-.02em}
+.hero p{max-width:380px;color:#b9cdd2;font-size:16px;margin:0}
+.hero small{color:#8fa9b0}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:16px}
+.logo{width:32px;height:32px;border-radius:8px;background:var(--gold);color:var(--navy);display:grid;place-items:center;font-weight:800}
+.panel{display:flex;flex-direction:column;justify-content:center;padding:48px;max-width:460px;width:100%;margin:auto}
+.panel h2{margin:0;font-size:26px}
+.panel label{display:block;margin-top:16px;font-weight:600;font-size:13px}
+.panel input{width:100%;margin-top:6px;padding:11px 12px}
+input,select{padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+input:focus,select:focus,button:focus-visible{outline:2px solid var(--teal);outline-offset:1px}
+.primary{margin-top:22px;width:100%;padding:12px;border:0;border-radius:8px;background:var(--teal);color:#fff;font-weight:700;cursor:pointer}
+.primary:hover{background:#0b6457}
+.shell{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+aside{background:var(--navy);color:#cfe0e4;padding:20px 14px;display:flex;flex-direction:column;gap:24px;position:sticky;top:0;height:100vh}
+aside .brand{color:#fff;padding:0 8px}
+aside nav{display:flex;flex-direction:column;gap:2px}
+aside nav button{text-align:left;border:0;background:none;color:inherit;padding:10px 12px;border-radius:8px;cursor:pointer}
+aside nav button:hover{background:rgba(255,255,255,.07)}
+aside nav button.on{background:rgba(255,255,255,.12);color:#fff;font-weight:700;box-shadow:inset 3px 0 0 var(--gold)}
+.user{margin-top:auto;padding:12px;border-radius:10px;background:rgba(255,255,255,.06);font-size:12px;overflow:hidden}
+.user b{display:block;color:#fff;overflow:hidden;text-overflow:ellipsis}
+.role{display:inline-block;margin:4px 0 8px;padding:1px 9px;border-radius:99px;background:var(--gold);color:var(--navy);font-weight:700}
+.user button{width:100%;padding:7px;border:1px solid rgba(255,255,255,.25);border-radius:6px;background:none;color:#fff;cursor:pointer}
+main{padding:28px 32px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.top h2{margin:0;font-size:24px;letter-spacing:-.01em}.asof{color:var(--mut)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.card{background:#fff;border:1px solid var(--line);border-top:3px solid var(--teal);border-radius:10px;padding:16px;text-align:left;cursor:pointer;box-shadow:0 1px 2px rgba(11,42,51,.04);color:var(--mut)}
+.card b{display:block;font-size:30px;color:var(--ink);line-height:1.1;margin-bottom:4px}
+.card.tb{border-top-color:var(--bad)}.card.tb b{color:var(--bad)}
+.card.tw{border-top-color:var(--warn)}.card.tw b{color:var(--warn)}
+.card:hover{box-shadow:0 6px 18px rgba(11,42,51,.1)}
+.dash-sec{margin:26px 0 10px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);font-weight:700}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.kpi{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 18px 14px;text-align:left;cursor:pointer;box-shadow:0 1px 2px rgba(11,42,51,.04);transition:transform .15s,box-shadow .15s;font:inherit;color:var(--mut)}
+.kpi:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(11,42,51,.12)}
+.kpi .lbl{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px}
+.kpi .dot{width:9px;height:9px;border-radius:50%;background:var(--teal);flex:none}
+.kpi b{display:block;font-size:34px;line-height:1.1;margin:10px 0 6px;color:var(--ink);letter-spacing:-.02em}
+.kpi .more{font-size:12px;color:var(--teal);font-weight:700}
+.kpi.bad .dot{background:var(--bad)}.kpi.bad b{color:var(--bad)}
+.kpi.warn .dot{background:var(--warn)}.kpi.warn b{color:var(--warn)}
+.kpi.gold .dot{background:var(--gold)}
+.asofbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 14px}
+.asofbar label{font-weight:600;display:flex;align-items:center;gap:8px}
+.chip{padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;background:#e7f4f1;color:var(--teal)}.chip.alt{background:#fdf0e3;color:var(--warn)}
+.lbar{display:flex;height:12px;border-radius:999px;overflow:hidden;background:#eef2f3;margin:14px 0 8px}
+.lbar span{display:block;height:100%}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--mut)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px}
+.hint{color:var(--mut);font-size:12px;margin-top:22px}
+.lead{font-size:15px;color:var(--mut);margin:16px 0 4px}.lead b{color:var(--ink)}
+.att{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin-top:14px}
+.acard{--c:#0f7a6a;--bg2:#e7f4f1;display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-left:5px solid var(--c);border-radius:14px;padding:18px;cursor:pointer;text-align:left;font:inherit;color:var(--mut);box-shadow:0 1px 2px rgba(11,42,51,.04);transition:transform .15s,box-shadow .15s}
+.acard:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(11,42,51,.12)}
+.acard.bad{--c:#b42318;--bg2:#fdecea}.acard.warn{--c:#b54708;--bg2:#fdf0e3}.acard.gold{--c:#b8893b;--bg2:#f8f0e0}
+.acard .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:var(--bg2);color:var(--c);flex:none}
+.acard b{display:block;font-size:32px;line-height:1.1;color:var(--ink);letter-spacing:-.02em}
+.acard small{display:block;font-size:12px}.acard em{font-style:normal;font-size:12px;font-weight:700;color:var(--c)}
+.panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:14px;margin-top:14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.panel h3{margin:0 0 12px;font-size:15px;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.panel h3 a{font-size:12px;font-weight:700;color:var(--teal);cursor:pointer;text-decoration:none}
+.donutwrap{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.donut{width:150px;height:150px;border-radius:50%;position:relative;flex:none}
+.donut:after{content:"";position:absolute;inset:26px;background:#fff;border-radius:50%}
+.donut div{position:absolute;inset:0;display:grid;place-content:center;z-index:1;text-align:center;font-size:12px;color:var(--mut)}
+.donut div b{display:block;font-size:26px;color:var(--ink)}
+.slegend{flex:1;min-width:190px;display:grid;gap:2px}
+.srow{display:flex;align-items:center;gap:8px;border:0;background:none;padding:5px 6px;border-radius:8px;font:inherit;cursor:pointer;color:var(--ink);text-align:left}
+.srow:hover{background:#f3f6f7}.srow i{width:10px;height:10px;border-radius:3px;flex:none}.srow span{flex:1}.srow b{font-weight:700}
+.srow em{font-style:normal;color:var(--mut);width:40px;text-align:right;font-size:12px}
+.ltiles{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.ltile{--c:#0f7a6a;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:12px;padding:12px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:var(--mut);transition:box-shadow .15s}
+.ltile:hover{box-shadow:0 6px 16px rgba(11,42,51,.1)}.ltile b{display:block;font-size:26px;color:var(--ink)}
+.ltile.bad{--c:#b42318}.ltile.warn{--c:#b54708}.ltile.gold{--c:#b8893b}
+.mrow{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:9px 0;border-top:1px solid #eef2f3;font-size:13px}
+.mrow:first-of-type{border-top:0}
+.mrow a{color:var(--ink);font-weight:600;text-decoration:none;cursor:pointer}.mrow a:hover{color:var(--teal);text-decoration:underline}
+.mrow small{color:var(--mut);display:block;font-weight:400}
+.pill{padding:2px 10px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.pill.bad{background:#fdecea;color:#b42318}.pill.warn{background:#fdf0e3;color:#b54708}.pill.ok{background:#e7f4f1;color:#0f7a6a}
+.mini{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.mini button{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;cursor:pointer;color:var(--mut)}
+.mini button:hover{border-color:var(--teal)}.mini b{color:var(--ink);margin-left:6px}
+
+.steps{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:4px 0 18px}
+.step{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mut)}
+.step i{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:12px;background:#e6ecee;color:var(--mut)}
+.step.on{color:var(--ink)}.step.on i{background:var(--teal);color:#fff}.step.done i{background:#d6efe9;color:var(--teal)}
+.step+.step:before{content:"";width:28px;height:2px;background:#d9e1e4}
+.drop{display:block;border:2px dashed #b9c8cc;border-radius:14px;background:#fff;padding:34px 20px;text-align:center;cursor:pointer;transition:border-color .15s,background .15s}
+.drop:hover,.drop.over{border-color:var(--teal);background:#f3faf8}
+.drop b{display:block;font-size:16px;color:var(--ink);margin-bottom:4px}
+.drop span{color:var(--mut);font-size:13px}
+.drop .btn{display:inline-block;margin-top:14px;padding:8px 18px;border-radius:8px;background:var(--teal);color:#fff;font-weight:700;font-size:13px}
+.notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0}
+.note{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--mut)}
+.note b{display:block;color:var(--ink);margin-bottom:2px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 4px}
+.chips span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12px;font-weight:600;color:var(--mut)}
+.actionbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:16px 0}
+.actionbar .acts{display:flex;gap:8px;flex-wrap:wrap}
+
+
+.bar,.pager{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0;align-items:center}
+.bar button,.pager button{padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:#fff;cursor:pointer}
+.bar button.primary{background:var(--teal);color:#fff;border:0}
+button:disabled{opacity:.45;cursor:default}
+.wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:10px}
+table{border-collapse:collapse;width:100%}
+th,td{padding:10px 14px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{background:#f7fafa;color:var(--mut);font-weight:600;font-size:12px}
+tr:last-child td{border-bottom:0}tr:hover td{background:#fafcfc}
+.bad{color:var(--bad);font-weight:600}.warn{color:var(--warn);font-weight:600}.mut{color:var(--mut)}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:12px;font-weight:600;background:#eef2f3;color:var(--mut)}
+.pill.ok{background:#e3f6ec;color:var(--ok)}.pill.no{background:#fdeae8;color:var(--bad)}
+.pill.in{background:#e4f0fb;color:#175cd3}.pill.pe{background:#fdf0e1;color:var(--warn)}
+.empty{padding:18px;background:#fff;border:1px dashed var(--line);border-radius:10px;color:var(--mut)}
+pre{margin:0;font-size:12px;white-space:pre-wrap;max-width:360px;min-width:260px;word-break:break-all}
+@media(max-width:800px){.auth{grid-template-columns:1fr}.hero{padding:28px;gap:24px}.hero h1{font-size:30px}.panel{padding:28px}
+.shell{grid-template-columns:1fr}aside{position:static;height:auto;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px}
+aside nav{flex-direction:row;overflow-x:auto}.user{margin:0}main{padding:18px 14px}}
+.grid2{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.grid2 label{font-weight:600;font-size:13px}.grid2 input,.grid2 select,.grid2 textarea{width:100%;margin-top:4px;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px}
+.sec{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px;margin:16px 0}.sec h3{margin:0 0 10px}
+a{color:var(--teal);font-weight:600}.ok{color:var(--ok)}.btn{padding:8px 14px;border:0;border-radius:8px;background:var(--teal);color:#fff;font-weight:700;cursor:pointer;margin-top:12px}
+.sm{padding:5px 8px;border:1px solid var(--line);border-radius:6px;background:#fff;cursor:pointer}
+</style></head><body>
+<div id="app"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+const SUPABASE_URL='https://wtlzbjihhaqemynrnrkd.supabase.co', SUPABASE_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Ind0bHpiamloaGFxZW15bnJucmtkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQyODMwMjMsImV4cCI6MjEwOTg1OTAyM30.1uX76ouFfYKuLUpn_NNz1OQaaT-T__SoH_nl1Y0rcwg';
+const sb=supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+const S={me:null,clients:[],rets:[],hist:[],view:'dash',f:{},page:1,err:''};
+const DONE=['Filed','Not doing','Client self'];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dash=v=>v===null||v===undefined||v===''?'–':esc(v);   // empty is a dash, never 0
+const num=v=>v===null||v===undefined||v===''?'–':Number(v).toLocaleString('en-US');
+const iso=d=>d.toISOString().slice(0,10), D=s=>new Date(s+'T00:00:00Z');
+const asof=()=>{const q=window.__asof!==undefined?window.__asof:new URLSearchParams(location.search).get('asof');return D(/^\d{4}-\d{2}-\d{2}$/.test(q||'')?q:iso(new Date()))};
+const days=s=>s?Math.round((D(s)-asof())/864e5):null;
+// CT: last day of the 9th month after period end. VAT: 28 days after period end, Sat/Sun moves to Monday (assumption A1, no holiday list yet)
+function dueDate(type,pe){const d=D(pe);
+  if(type==='CT')return iso(new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+10,0)));
+  let r=new Date(d.getTime()+28*864e5);while([0,6].includes(r.getUTCDay()))r=new Date(r.getTime()+864e5);return iso(r);}
+const open=r=>!DONE.includes(r.status);
+const retDays=r=>days(dueDate(r.tax_type,r.period_end));
+const isOverdue=r=>open(r)&&retDays(r)<0, isSoon=r=>open(r)&&retDays(r)>=0&&retDays(r)<=30;
+const licDays=c=>days(c.license_expiry);
+
+async function login(e){e.preventDefault();S.err='';
+  const {error}=await sb.auth.signInWithPassword({email:$('#em').value,password:$('#pw').value});
+  if(error){S.err=error.message;return render();} await boot();}
+const $=s=>document.querySelector(s);
+async function boot(){
+  const {data:{user}}=await sb.auth.getUser(); if(!user)return render();
+  const p=await sb.from('profiles').select('role,rm_name').eq('id',user.id).single();
+  if(p.error||!p.data){S.err='No profile for this user. Run the profile inserts in schema.sql.';await sb.auth.signOut();return render();}
+  S.me={...p.data,email:user.email,id:user.id};
+  const [c,r,h]=await Promise.all([sb.from('clients').select('*').order('name'),
+    sb.from('tax_returns').select('*,clients(name)').order('period_end'),
+    sb.from('history').select('*').order('changed_at',{ascending:false}).limit(200)]);
+  S.clients=c.data||[];S.rets=r.data||[];S.hist=h.data||[];S.err=c.error?.message||r.error?.message||'';render();}
+async function logout(){await sb.auth.signOut();S.me=null;render();}
+// All tabs of this page share one login. If another tab logs in as someone else, this tab must not keep showing the old role.
+sb.auth.onAuthStateChange((ev,s)=>{if(S.me&&(!s||s.user.id!==S.me.id)){S.me=null;S.err='Your login changed in another tab. Please log in again.';render();}});
+function go(v,f={}){S.view=v;S.f=f;S.page=1;S.note=null;render();}
+function setF(k,v){S.f[k]=v;S.page=1;render();}
+
+function render(){
+  if(!S.me){$('#app').innerHTML=`<div class="auth"><section class="hero"><div class="brand"><span class="logo">C</span>Compliance Tracker</div>
+   <div><h1>Every filing.<br>Every deadline.<br>One place.</h1><p>Track VAT and Corporate Tax for every client, with a clear record of each change.</p></div><small>UAE VAT and Corporate Tax</small></section>
+   <form class="panel" onsubmit="login(event)"><h2>Welcome back</h2><p class="mut">Log in to continue</p>
+   <label>Email<input id="em" type="email" placeholder="you@firm.com" autocomplete="username" required></label>
+   <label>Password<input id="pw" type="password" placeholder="Your password" autocomplete="current-password" required></label>
+   <button class="primary">Log in</button><p class="bad" role="alert">${esc(S.err)}</p></form></div>`;return;}
+  const tabs=[['dash','Dashboard'],['clients','Clients'],['rets','VAT and CT'],['docs','Documents'],['hist','History'],...(S.me.role==='admin'?[['imp','Import']]:[])],T={detail:'Client detail',dash:'Dashboard',clients:'Clients',rets:'VAT and Corporate Tax',docs:'Documents and licence expiry',hist:'History',imp:'Import data'};
+  $('#app').innerHTML=`<div class="shell"><aside><div class="brand"><span class="logo">C</span>Compliance</div>
+   <nav>${tabs.map(t=>`<button class="${S.view===t[0]?'on':''}" onclick="go('${t[0]}')">${t[1]}</button>`).join('')}</nav>
+   <div class="user"><b>${esc(S.me.email)}</b><span class="role">${esc(S.me.role)}</span><button onclick="logout()">Log out</button></div></aside>
+   <main><div class="top"><h2>${T[S.view]}</h2><span class="asof">As of ${iso(asof())}</span></div>${S.err?`<p class="bad">${esc(S.err)}</p>`:''}${S.note?`<p class="${S.note.bad?'bad':'ok'}" role="status"><b>${esc(S.note.t)}</b></p>`:''}${{dash:dashView,clients,rets,hist,imp,detail,docs:docsView}[S.view]()}</main></div>`;}
+const pill=v=>`<span class="pill ${({'Filed':'ok','Client self':'ok','Blocked':'no','In progress':'in','Pending':'pe'})[v]||''}">${esc(v)}</span>`;
+/*IMPORT-START*/
+// ---------- helpers ----------
+const nn=s=>String(s||'').toLowerCase().replace(/\./g,'').replace(/[^a-z0-9]+/g,' ').trim();
+// company key: ignores case, dots, "&/and", "the" and legal endings (LLC, FZE, Ltd...)
+const nk=s=>{let x=String(s||'').toLowerCase().replace(/\./g,'').replace(/&/g,' and ').replace(/[^a-z0-9]+/g,' ').split(' ').filter(w=>w&&w!=='the'&&w!=='and').join('');let o;
+  do{o=x;x=x.replace(/(llc|fzco|fzc|fze|ltd|limited|inc|company|est|establishment|corporation|corp|pjsc|dmcc|llp)$/,'');}while(x!==o&&x.length>3);return x;};
+function lev(a,b){const m=a.length,n=b.length;if(!m)return n;if(!n)return m;let p=Array.from({length:n+1},(_,j)=>j);
+  for(let i=1;i<=m;i++){const c=[i];for(let j=1;j<=n;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]===b[j-1]?0:1));p=c;}return p[n];}
+// same company? (spelling, capitals, one letter off, one name inside the other). Different numbers = different company.
+const sameCo=(a,b)=>{const x=nk(a)||nn(a),y=nk(b)||nn(b);if(!x||!y)return false;if(x===y)return true;
+  if(x.replace(/\D/g,'')!==y.replace(/\D/g,''))return false;
+  const L=Math.max(x.length,y.length),S=Math.min(x.length,y.length);return lev(x,y)/L<=0.15||(S/L>=0.75&&(x.includes(y)||y.includes(x)));};
+const MON=['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'];
+function pdate(v){ // day-first (assumption A3)
+  if(v==null||v==='')return{v:null};
+  if(typeof v==='number'){return v<20000||v>80000?{bad:1}:{v:iso(new Date(Math.round((v-25569)*864e5)))};}
+  const s=String(v).trim(); if(!s||s==='-')return{v:null};
+  let m,y,mo,d;
+  if(m=s.match(/^(\d{4})-(\d{2})-(\d{2})/)){y=m[1];mo=m[2];d=m[3];}
+  else if(m=s.match(/^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/)){d=m[1];mo=m[2];y=m[3];}
+  else if(m=s.match(/^(\d{1,2})[- ]([A-Za-z]{3})[a-z]*[- ,]*(\d{4})$/)){d=m[1];mo=MON.indexOf(m[2].toLowerCase())+1;y=m[3];}
+  else return{bad:1};
+  y=+y;mo=+mo;d=+d;const t=new Date(Date.UTC(y,mo-1,d));
+  return t.getUTCMonth()!==mo-1||t.getUTCDate()!==d?{bad:1}:{v:iso(t)};}
+const eom=s=>{const d=new Date(s+'T00:00:00Z');return d.getUTCDate()===new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate();};
+function pturn(v){ // NIL/zero = real 0, TBC/blank = empty (assumption A2)
+  if(v==null||v==='')return{v:null}; if(typeof v==='number')return{v};
+  const s=String(v).toLowerCase().replace(/aed|,|\s/g,'');
+  if(s===''||s==='tbc'||s==='-')return{v:null}; if(s==='nil'||s==='zero')return{v:0};
+  const m=s.match(/^(\d+(\.\d+)?)(k|million)?$/); if(!m)return{bad:1};
+  return{v:Math.round(+m[1]*(m[3]==='k'?1e3:m[3]==='million'?1e6:1))};}
+function ptrn(v){const s=String(v??'').trim(); if(!s)return{none:1}; if(/e\+/i.test(s))return{bad:1};
+  const d=s.replace(/\D/g,''); return d.length===15?{v:d}:{bad:1};}
+const plic=v=>{const s=String(v??'').toUpperCase().replace(/[^A-Z0-9]/g,'');return s.length>=4&&!/^0+$/.test(s)?s:null;};
+function prm(v,ok){const s=String(v??'').replace(/\(.*?\)/g,'').replace(/^\s*(mr|ms|mrs)\.?\s+/i,'').trim().toLowerCase();
+  return ok.find(r=>r.toLowerCase()===s)||null;}
+function ptax(v){const s=String(v??'').toLowerCase().replace(/[\s.]/g,''); return s==='vat'?'VAT':(s==='ct'||s==='corporatetax')?'CT':null;}
+function pstat(v){const s=String(v??'').trim().toLowerCase(); if(!s)return null;
+  if(['filed','done','submitted'].includes(s))return'Filed'; if(s==='pending')return'Pending'; if(s==='not started')return'Not started';
+  if(s.startsWith('blocked'))return'Blocked'; if(['in progress','wip','in process'].includes(s))return'In progress';
+  if(s==='client doing himself')return'Client self'; if(s==='not doing')return'Not doing'; return undefined;}
+const T0=v=>{const s=String(v??'').trim();return s||null;};
+const blank=r=>!Object.values(r).some(v=>v!==null&&String(v).trim()!=='');
+const RANK={'Not started':0,'Blocked':1,'In progress':2,'Pending':3,'Client self':4,'Not doing':4,'Filed':5};
+// "latest row" column: a date, a version number or a Yes/No flag. Set LATEST_COL to the exact header if auto-detect picks wrong.
+const LATEST_COL=null;
+const findLatest=rows=>LATEST_COL||(rows[0]&&Object.keys(rows[0]).find(k=>/(last|latest|recent|updat|modif|version|revision|as.?of|newest)/i.test(k)&&!/(expiry|licen|filed|period)/i.test(k)))||null;
+function lv(v){if(v==null||String(v).trim()==='')return -1e15;const d=pdate(v).v;if(d)return Date.parse(d);
+  const n=Number(String(v).replace(/,/g,''));if(isFinite(n))return n;return /^(y|yes|true|latest|current)$/i.test(String(v).trim())?1:0;}
+// rows that are not companies / returns
+const SUFRE=/\b(LLC|L\.?L\.?C|FZE|FZCO|FZC|FZ|LTD|LIMITED|INC|EST|CO|COMPANY|TRADING|GENERAL|SERVICES|CONTRACTING|GROUP|HOLDING)\b/i;
+function noise(name,others){const s=String(name||'').trim(); if(!s)return null;
+  if(/^(grand\s*|sub\s*)?totals?\b/i.test(s)||/^(count|sum|average|subtotal)\b/i.test(s))return'Total or summary row';
+  if(/(^|[^a-z])(test|dummy)([^a-z]|$)/i.test(s)||/^(demo|sample|xxx+|asdf)/i.test(s))return'Test entry';
+  if(others===0&&(/[:\-–—]$/.test(s)||/^(section|group|category|sheet|list|notes?|remarks?|summary|clients?|active|inactive|dormant|closed|vat|ct|corporate tax)\b/i.test(s)||(s===s.toUpperCase()&&/[A-Z]/.test(s)&&!SUFRE.test(s))))return'Section heading';
+  return null;}
+const cntOthers=(r,key)=>Object.entries(r).filter(([k,v])=>k!==key&&v!=null&&String(v).trim()!=='').length;
+
+// ---------- the plan ----------
+function buildPlan(cr,tr,rmOk){
+  const rej=[],held=[],skip=[],warn=[],S1='Clients Export',S2='VAT CT Tracker';
+  const st={dupC:0,dupR:0,unassigned:0,byLicence:0,byName:0,rmLatest:0,blankStatus:0,filedWins:0,nameVariants:0};
+  const add=(a,sheet,i,name,why,detail)=>a.push({sheet,row:i+2,name:name||'',reason:why,detail:detail||''});
+  const LC=findLatest(cr),LT=findLatest(tr); st.latestCol=LC; st.latestColT=LT;
+  const heldT=new Set(),heldN=new Set();
+
+  // 1. read every client row. A bad cell is cleared and reported; it never throws the company away.
+  const rows=[];
+  cr.forEach((r,i)=>{if(blank(r))return;const nm=T0(r['Company Name']);
+    const why=(nm?noise(nm,cntOthers(r,'Company Name')):null)||(/@(test|example)\./i.test(String(r.Email||''))?'Test entry':null);
+    if(why)return add(skip,S1,i,nm,why);
+    if(!nm)return (r.TRN||r['Trade License No']||r.Email||r.Phone)?add(rej,S1,i,'','No company name'):add(skip,S1,i,'','Page note or empty row');
+    const t=ptrn(r.TRN),rec={name:nm,trade_license:T0(r['Trade License No']),trn:t.v||null,emirate:T0(r.Emirate),rm_name:prm(r.RM,rmOk),turnover:null,
+      license_expiry:null,phone:T0(r.Phone),email:T0(r.Email),notes:T0(r.Notes),_i:i,_lic:plic(r['Trade License No']),_t:t.v||null,_lv:lv(LC?r[LC]:null),_skip:[]};
+    if(t.bad)add(warn,S1,i,nm,'TRN damaged, ignored. Company identified by licence or name',String(r.TRN));
+    const to=pturn(r['Turnover 2025 (AED)']); if(to.bad){rec._skip.push('turnover');add(warn,S1,i,nm,'Turnover not readable, left empty',String(r['Turnover 2025 (AED)']));}else rec.turnover=to.v;
+    const ex=pdate(r['License Expiry']); if(ex.bad||(ex.v&&(ex.v<'1990'||ex.v>'2100'))){rec._skip.push('license_expiry');add(warn,S1,i,nm,'Licence expiry not readable, left empty',String(r['License Expiry']));}else rec.license_expiry=ex.v;
+    rows.push(rec);});
+
+  // 2. decide which rows are the same company: TRN first, then licence, then name (also links no-TRN rows to a TRN company)
+  const byT=new Map();rows.filter(x=>x._t).forEach(x=>{byT.has(x._t)||byT.set(x._t,[]);byT.get(x._t).push(x);});
+  const put=(m,k,t)=>{if(!k)return;m.has(k)?m.get(k).add(t):m.set(k,new Set([t]));};
+  const idxL=new Map(),idxN=new Map();rows.filter(x=>x._t).forEach(x=>{put(idxL,x._lic,x._t);put(idxN,nk(x.name)||nn(x.name),x._t);});
+  const loose=[];
+  rows.filter(x=>!x._t).forEach(x=>{const l=x._lic&&idxL.get(x._lic),n=idxN.get(nk(x.name)||nn(x.name));
+    if(l&&l.size===1){byT.get([...l][0]).push(x);st.byLicence++;}
+    else if(!(l&&l.size>1)&&n&&n.size===1){byT.get([...n][0]).push(x);st.byName++;}
+    else loose.push(x);});
+  const licG=new Map(),nameOnly=[];
+  loose.forEach(x=>{if(x._lic){licG.has(x._lic)||licG.set(x._lic,[]);licG.get(x._lic).push(x);}else nameOnly.push(x);});
+  const nameG=new Map(),licByName=new Map();
+  licG.forEach((g,l)=>g.forEach(x=>put(licByName,nk(x.name)||nn(x.name),l)));
+  nameOnly.forEach(x=>{const k=nk(x.name)||nn(x.name),l=licByName.get(k);
+    if(l&&l.size===1){licG.get([...l][0]).push(x);st.byName++;}
+    else{nameG.has(k)||nameG.set(k,[]);nameG.get(k).push(x);}});
+
+  // 3. one record per company
+  const clients=[],FIELDS=['trade_license','emirate','rm_name','license_expiry','turnover','phone','email','notes'];
+  const finish=(key,g,trn)=>{
+    if(trn){ // same TRN: only different companies if names are really different AND licences do not prove they are the same
+      for(let a=0;a<g.length;a++)for(let b=a+1;b<g.length;b++){const x=g[a],y=g[b];
+        if(!sameCo(x.name,y.name)&&!(x._lic&&x._lic===y._lic)){
+          heldT.add(trn);g.forEach(z=>{heldN.add(nk(z.name)||nn(z.name));add(held,S1,z._i,z.name,'Same TRN used by genuinely different companies',x.name+'  /  '+y.name);});return;}}
+      if(new Set(g.map(x=>nn(x.name))).size>1)st.nameVariants++;}
+    const s=[...g].sort((a,b)=>(a._lv-b._lv)||(a._i-b._i)),m={name:s[s.length-1].name,trn:trn||null,_i:s[s.length-1]._i};
+    FIELDS.forEach(k=>{m[k]=null;s.forEach(x=>{if(x[k]!=null)m[k]=x[k];});
+      if(new Set(s.map(x=>x[k]).filter(v=>v!=null)).size>1&&k==='rm_name')st.rmLatest++;});
+    const lic=[...s].reverse().find(x=>x._lic);
+    m.src_key=trn?'TRN:'+trn:lic?'LIC:'+lic._lic:'NAME:'+(nk(m.name)||nn(m.name));
+    m._alt=trn?[...new Set(g.flatMap(x=>[x._lic?'LIC:'+x._lic:null,'NAME:'+(nk(x.name)||nn(x.name))]).filter(Boolean))]:[];
+    m._skip=[...new Set(g.flatMap(x=>x._skip))].filter(k=>m[k]==null);
+    st.dupC+=g.length-1;if(!m.rm_name)st.unassigned++;clients.push(m);};
+  byT.forEach((g,t)=>finish('TRN:'+t,g,t));licG.forEach((g,l)=>finish('LIC:'+l,g,null));nameG.forEach((g,k)=>finish('NAME:'+k,g,null));
+
+  // 4. returns
+  const byTrn=new Map(clients.filter(c=>c.trn).map(c=>[c.trn,c])),byName=new Map();
+  clients.forEach(c=>{const k=nk(c.name)||nn(c.name);byName.set(k,byName.has(k)?null:c);});
+  const cand=new Map();
+  tr.forEach((r,i)=>{if(blank(r))return;const nm=T0(r.Company)||'';
+    const nz=nm?noise(nm,cntOthers(r,'Company')):null; if(nz)return add(skip,S2,i,nm,nz);
+    if(!['Tax','Period End','Status','Filed Date'].some(k=>T0(r[k])))return add(skip,S2,i,nm,'No return data on this row');
+    // which client?
+    const t=ptrn(r.TRN),k=nk(nm)||nn(nm);let c=null;
+    if(t.v){c=byTrn.get(t.v)||null;if(!c&&heldT.has(t.v))return add(held,S2,i,nm,'Its client is held (TRN used by different companies)');}
+    if(!c){if(heldN.has(k))return add(held,S2,i,nm,'Its client is held');
+      if(byName.has(k)){c=byName.get(k);if(!c)return add(rej,S2,i,nm,'Name matches more than one client and the TRN does not settle it');}
+      else if(nm){const f=clients.filter(x=>sameCo(x.name,nm));if(f.length===1)c=f[0];}
+      if(!c)return add(rej,S2,i,nm,t.v?'TRN and name not found in the client list':'Company not found in the client list');
+      if(t.v&&c.trn&&c.trn!==t.v)return add(held,S2,i,nm,'TRN and company name point to different clients',t.v+' vs '+c.trn);
+      if(t.bad)add(warn,S2,i,nm,'TRN damaged, matched by company name',String(r.TRN));}
+    const ty=ptax(r.Tax);if(!ty)return add(rej,S2,i,nm,'Tax type not recognised');
+    const pe=pdate(r['Period End']);if(!pe.v)return add(rej,S2,i,nm,'Period end missing or not readable');
+    if(!eom(pe.v))return add(held,S2,i,nm,'Period end is not the last day of a month',pe.v);
+    let stt=pstat(r.Status);if(stt===undefined)return add(rej,S2,i,nm,'Status not recognised',String(r.Status));
+    let fd=pdate(r['Filed Date']),fdv=fd.v;
+    if(fd.bad){fdv=null;add(warn,S2,i,nm,'Filed date not readable, left empty',String(r['Filed Date']));}
+    const fb=!!(fdv&&fdv<pe.v);let blankSt=false;
+    if(stt===null){ // blank status: a valid filed date proves Filed, otherwise the safe default is Not started
+      if(fdv&&!fb){stt='Filed';add(warn,S2,i,nm,'Status was blank, filed date present: set to Filed');}
+      else{stt='Not started';blankSt=true;st.blankStatus++;add(warn,S2,i,nm,'Status was blank: set to Not started (never overwrites an existing status)');}}
+    const key=[c.src_key,ty,pe.v].join('|');cand.has(key)||cand.set(key,[]);
+    cand.get(key).push({src_key:c.src_key,tax_type:ty,period_end:pe.v,status:stt,filed_date:fdv,prepared_by:T0(r['Prepared By']),remarks:T0(r.Remarks),
+      _i:i,_n:nm,_fb:fb,_blank:blankSt,_lv:lv(LT?r[LT]:null)});});
+  const rets=[];
+  cand.forEach(g=>{
+    const ok=g.filter(x=>!x._fb),filed=ok.filter(x=>x.status==='Filed'&&x.filed_date);let pool;
+    if(filed.length){pool=[...filed].sort((a,b)=>a.filed_date<b.filed_date?-1:1);if(g.length>1)st.filedWins++;}
+    else if(g.some(x=>x._fb)){g.forEach(x=>add(held,S2,x._i,x._n,'Filed date is before the period end',x.filed_date+' < '+x.period_end));return;}
+    else{const nb=ok.filter(x=>!x._blank);pool=[...(nb.length?nb:ok)].sort((a,b)=>(b._lv-a._lv)||(RANK[b.status]-RANK[a.status])||(b._i-a._i));}
+    const w={...pool[0]};
+    ['prepared_by','remarks'].forEach(k=>{if(w[k]==null){const o=g.find(x=>x[k]!=null);if(o)w[k]=o[k];}});
+    if(w.status==='Filed'&&!w.filed_date){const o=g.find(x=>x.status==='Filed'&&x.filed_date&&!x._fb);if(o)w.filed_date=o.filed_date;
+      else return add(held,S2,w._i,w._n,'Marked Filed but there is no filed date anywhere');}
+    st.dupR+=g.length-1;rets.push(w);});
+  return{clients,rets,rej,held,skip,warn,stats:st};}
+/*IMPORT-END*/
+const csvText=rows=>rows.map(r=>r.map(v=>{let s=String(v??'');if(/^[=+\-@]/.test(s))s="'"+s;return'"'+s.replace(/"/g,'""')+'"'}).join(',')).join('\r\n');
+function dl(){const p=S.imp.plan,k=(n,a)=>a.map(x=>[n,x.sheet,x.row,x.name,x.reason,x.detail||'']);
+  const rows=[['Kind','Sheet','Row','Company','Reason','Detail'],...k('Rejected',p.rej),...k('Held',p.held),...k('Skipped (not a company)',p.skip),...k('Imported with a cell cleaned',p.warn)];
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csvText(rows)],{type:'text/csv'}));a.download='import_review.csv';a.click();}
+function dropFile(ev){ev.preventDefault();ev.currentTarget.classList.remove('over');const f=ev.dataTransfer.files[0];if(f)pick({target:{files:[f]}});}
+async function pick(e){const f=e.target.files[0];if(!f)return;
+  try{const wb=XLSX.read(await f.arrayBuffer(),{type:'array'}),rows=n=>XLSX.utils.sheet_to_json(wb.Sheets[n],{defval:null});
+    const rms=rows('RM List').filter(r=>String(r.Status).trim().toLowerCase()==='active').map(r=>String(r['RM Name']).trim());
+    S.imp={plan:buildPlan(rows('Clients Export'),rows('VAT CT Tracker'),rms),msg:'',file:f.name};}
+  catch(x){S.imp={msg:'Could not read this file: '+x.message,bad:1,file:f.name};} render();}
+async function confirmImp(){const p=S.imp.plan;S.imp.busy=1;S.imp.msg='Importing, please wait…';render();
+  try{const chunk=(a,n)=>Array.from({length:Math.ceil(a.length/n)},(_,i)=>a.slice(i*n,i*n+n));
+    const clean=c=>{const {_i,_alt,_skip,...x}=c;_skip.forEach(k=>delete x[k]);return x;};
+    // 1. a company saved earlier by licence or name that now has a TRN: give that row the TRN instead of making a duplicate
+    const altMap=new Map();p.clients.filter(c=>c.trn).forEach(c=>c._alt.forEach(a=>{if(!altMap.has(a))altMap.set(a,c);}));
+    const used=new Set();
+    for(const ks of chunk([...altMap.keys()],100)){const {data,error}=await sb.from('clients').select('id,src_key').in('src_key',ks).is('trn',null);if(error)throw error;
+      for(const d of data||[]){const c=altMap.get(d.src_key);if(!c||used.has(c.src_key))continue;used.add(c.src_key);
+        const {error:e2}=await sb.from('clients').update({trn:c.trn,src_key:c.src_key}).eq('id',d.id);if(e2&&e2.code!=='23505')throw e2;}}
+    // 2. clients. Rows are grouped by which columns they carry, so a cleared bad cell never wipes a good value already saved.
+    const groups=new Map();p.clients.forEach(c=>{const x=clean(c),sig=Object.keys(x).sort().join(',');groups.has(sig)||groups.set(sig,[]);groups.get(sig).push(x);});
+    for(const g of groups.values())for(const c of chunk(g,100)){const {error}=await sb.from('clients').upsert(c,{onConflict:'src_key'});if(error)throw error;}
+    const ids={};for(const c of chunk(p.clients.map(c=>c.src_key),100)){const {data,error}=await sb.from('clients').select('id,src_key').in('src_key',c);if(error)throw error;data.forEach(d=>ids[d.src_key]=d.id);}
+    // 3. returns. A blank-status return is only inserted if it is new, so it can never overwrite a status someone already set.
+    const mk=r=>({client_id:ids[r.src_key],tax_type:r.tax_type,period_end:r.period_end,status:r.status,filed_date:r.filed_date,prepared_by:r.prepared_by,remarks:r.remarks});
+    const all=p.rets.filter(r=>ids[r.src_key]);
+    for(const c of chunk(all.filter(r=>!r._blank).map(mk),100)){const {error}=await sb.from('tax_returns').upsert(c,{onConflict:'client_id,tax_type,period_end'});if(error)throw error;}
+    for(const c of chunk(all.filter(r=>r._blank).map(mk),100)){const {error}=await sb.from('tax_returns').upsert(c,{onConflict:'client_id,tax_type,period_end',ignoreDuplicates:true});if(error)throw error;}
+    const keep=S.imp.plan,fn=S.imp.file;await boot();S.imp={plan:keep,file:fn,done:1,msg:`Done. ${p.clients.length} clients and ${all.length} returns saved.`};}
+  catch(x){S.imp.busy=0;const m=x.message||JSON.stringify(x);S.imp.msg=/row-level security/i.test(m)?'Import stopped: this login is not an admin. Log out, log in as admin@test.com and try again.':'Import stopped: '+m;S.imp.bad=1;}render();}
+function imp(){if(S.me.role!=='admin')return'<p class="empty">Only an admin can import data.</p>';
+  const I=S.imp||{},p=I.plan,step=!p?1:(I.done?3:2);
+  const st=(n,l)=>`<div class="step ${step===n?'on':step>n?'done':''}"><i>${step>n?'&#10003;':n}</i>${l}</div>`;
+  let h=`<div class="steps">${st(1,'Choose file')}${st(2,'Review preview')}${st(3,'Confirm')}</div>
+   <label class="drop" ondragover="event.preventDefault();this.classList.add('over')" ondragleave="this.classList.remove('over')" ondrop="dropFile(event)">
+    <input type="file" accept=".xlsx" onchange="pick(event)" hidden>
+    <b>${I.file?esc(I.file):'Drop the client Excel file here'}</b>
+    <span>${I.file?'Click to choose a different file':'or click to browse. Only .xlsx files are accepted.'}</span>
+    <div class="btn">${I.file?'Change file':'Choose file'}</div></label>
+   <div class="notes"><div class="note"><b>Nothing is saved yet</b>The data is only saved after you press Confirm.</div>
+    <div class="note"><b>Safe to repeat</b>Importing the same file again updates existing companies and returns. It never creates duplicates.</div>
+    <div class="note"><b>Passwords are never read</b>The FTA login and password columns are ignored completely.</div></div>`;
+  if(I.msg)h+=`<p class="${I.bad?'bad':'ok'}"><b>${esc(I.msg)}</b></p>`;
+  if(!p)return h;
+  const cnt=a=>{const m={};a.forEach(x=>{const k=x.sheet+': '+x.reason;m[k]=(m[k]||0)+1});return Object.entries(m).map(([k,n])=>`<tr><td>${esc(k)}</td><td>${n}</td></tr>`).join('')||'<tr><td colspan=2>None</td></tr>';};
+  const list=a=>`<div class="wrap"><table><tr><th>Sheet</th><th>Row</th><th>Company</th><th>Reason</th><th>Detail</th></tr>${a.slice(0,200).map(x=>`<tr><td>${esc(x.sheet)}</td><td>${x.row}</td><td>${esc(x.name)}</td><td>${esc(x.reason)}</td><td>${esc(x.detail)}</td></tr>`).join('')}</table></div>${a.length>200?`<p class="mut">First 200 shown. Download the CSV for all ${a.length}.</p>`:''}`;
+  const sc={},S_=p.stats;p.rets.forEach(r=>sc[r.status]=(sc[r.status]||0)+1);
+  return h+`<div class="dash-sec">Preview</div>
+   <div class="cards"><div class="card"><b>${p.clients.length}</b>Clients ready</div><div class="card"><b>${p.rets.length}</b>Returns ready</div>
+   <div class="card tb"><b>${p.rej.length}</b>Rows rejected</div><div class="card tw"><b>${p.held.length}</b>Rows held for a decision</div>
+   <div class="card"><b>${p.skip.length}</b>Not companies (skipped)</div><div class="card"><b>${p.warn.length}</b>Imported with a cell cleaned</div></div>
+   <div class="chips">${Object.entries(sc).map(([k,n])=>`<span>${esc(k)} ${n}</span>`).join('')}</div>
+   <p class="mut">Duplicate client rows merged: ${S_.dupC} (${S_.byLicence} matched by licence, ${S_.byName} by name, ${S_.nameVariants} companies with spelling variants). Duplicates with different RMs settled by the newest row: ${S_.rmLatest}.
+   Newest-row column: ${S_.latestCol?esc(S_.latestCol):'none found, so the later row in the sheet wins'}. Duplicate return rows merged: ${S_.dupR} (Filed beats everything else: ${S_.filedWins}). Blank status set to Not started: ${S_.blankStatus}. Clients with no valid RM (admin only): ${S_.unassigned}.</p>
+   <h3>Rejected rows by reason</h3><div class="wrap"><table><tr><th>Sheet and reason</th><th>Rows</th></tr>${cnt(p.rej)}</table></div>
+   <h3>Held rows by reason</h3><div class="wrap"><table><tr><th>Sheet and reason</th><th>Rows</th></tr>${cnt(p.held)}</table></div>
+   <h3>Imported, but a cell was cleared or a default used</h3><div class="wrap"><table><tr><th>Sheet and reason</th><th>Rows</th></tr>${cnt(p.warn)}</table></div>
+   <details><summary>Skipped rows (totals, headings, test entries). Check that none is a real company.</summary>${list(p.skip)}</details>
+   <details><summary>Held rows in detail</summary>${list(p.held)}</details>
+   <div class="actionbar"><span class="mut">${I.done?'This file has been saved.':'Rejected, held and skipped rows are not saved. Download the review list to check them.'}</span>
+    <div class="acts bar" style="margin:0"><button onclick="dl()">Download review list (CSV)</button>
+    <button class="primary" style="width:auto;margin:0;padding:8px 16px" onclick="confirmImp()" ${I.busy?'disabled':''}>${I.done?'Import again':'Confirm import'}</button></div></div>`;}
+const RMNAMES=['Priya','Farhan','Meera','Joseph','Nadia','Vikram'];
+const canEdit=c=>S.me.role==='admin'||(S.me.role==='rm'&&c.rm_name===S.me.rm_name);
+const msg=(t,bad)=>{S.note={t,bad};render();window.scrollTo({top:0,behavior:'smooth'});};
+async function loadDocs(id){const r=await sb.from('documents').select('*').eq('client_id',id).order('created_at',{ascending:false});S.docs=r.data||[];S.docErr=r.error?'Documents are not available yet: '+r.error.message:'';}
+async function openClient(id){S.sel=id;S.view='detail';S.note=null;await loadDocs(id);render();}
+async function saveClient(id){const g=k=>document.getElementById('f_'+k).value.trim()||null,tn=g('turnover');
+  const u={name:g('name'),trade_license:g('trade_license'),emirate:g('emirate'),phone:g('phone'),email:g('email'),notes:g('notes'),turnover:tn===null?null:Number(tn),license_expiry:g('license_expiry')};
+  if(!u.name)return msg('Name is required',1); if(tn!==null&&isNaN(u.turnover))return msg('Turnover must be a number',1);
+  if(S.me.role==='admin')u.rm_name=g('rm_name');
+  const {data,error}=await sb.from('clients').update(u).eq('id',id).select();
+  if(error||!data.length)return msg(error?error.message:'Not saved: you do not have permission to change this client.',1);
+  Object.assign(S.clients.find(c=>c.id===id),data[0]);msg('Client saved.');}
+async function saveRet(id){const st=document.getElementById('rs_'+id).value,fd=document.getElementById('rf_'+id).value||null;
+  if(st==='Filed'&&!fd)return msg('A Filed return needs a filed date',1);
+  const {data,error}=await sb.from('tax_returns').update({status:st,filed_date:fd}).eq('id',id).select();
+  if(error||!data.length)return msg(error?error.message:'Not saved: you do not have permission to change this return.',1);
+  Object.assign(S.rets.find(r=>r.id===id),data[0]);msg('Return saved.');}
+async function upload(id){const f=document.getElementById('up').files[0];if(!f)return msg('Choose a file first',1);
+  if(!['application/pdf','image/jpeg'].includes(f.type))return msg('Only PDF or JPG files are allowed',1);
+  if(f.size>5*1024*1024)return msg('The file is larger than 5 MB',1);
+  const path=id+'/'+Date.now()+'-'+f.name.replace(/[^\w.\-]/g,'_');
+  const up=await sb.storage.from('docs').upload(path,f,{contentType:f.type});if(up.error)return msg(up.error.message,1);
+  const {error}=await sb.from('documents').insert({client_id:id,label:document.getElementById('dl').value.trim()||f.name,path,mime:f.type,size_bytes:f.size});
+  if(error){await sb.storage.from('docs').remove([path]);return msg(error.message,1);}
+  await loadDocs(id);msg('File uploaded.');}
+async function delDoc(i){const d=S.docs[i];if(!d||!confirm('Delete "'+d.label+'"? This cannot be undone.'))return;
+  const s=await sb.storage.from('docs').remove([d.path]);
+  if(s.error||!s.data||!s.data.length)return msg((s.error&&s.error.message)||'The file could not be deleted.',1);
+  const r=await sb.from('documents').delete().eq('id',d.id);
+  if(r.error)return msg(r.error.message,1);
+  await loadDocs(S.sel);msg('File deleted.');}
+async function openDoc(i){const w=window.open('','_blank');
+  const {data,error}=await sb.storage.from('docs').createSignedUrl(S.docs[i].path,60);
+  if(error){if(w)w.close();return msg(error.message,1);}
+  if(!w)return msg('Your browser blocked the new tab. Allow pop-ups for this page and click Open again.',1);
+  w.location.href=data.signedUrl;}
+function detail(){const c=S.clients.find(x=>x.id===S.sel);if(!c)return'<p class="empty">Client not found.</p>';
+  const ed=canEdit(c),dis=ed?'':'disabled',v=k=>esc(c[k]??''),rmDis=S.me.role==='admin'?'':'disabled';
+  const fld=(k,l,t='text')=>`<label>${l}<input id="f_${k}" type="${t}" value="${v(k)}" ${dis}></label>`;
+  const rs=S.rets.filter(r=>r.client_id===c.id);
+  return `<p><a href="#" onclick="go('clients');return false">Back to clients</a></p>
+  <div class="sec"><h3>${esc(c.name)}</h3><div class="grid2">${fld('name','Company name')}${fld('trade_license','Trade licence no')}
+   <label>TRN<input value="${v('trn')}" disabled></label>${fld('emirate','Emirate')}
+   <label>RM<select id="f_rm_name" ${rmDis}><option value="">Unassigned</option>${RMNAMES.map(n=>`<option ${n===c.rm_name?'selected':''}>${n}</option>`).join('')}</select></label>
+   ${fld('turnover','Turnover 2025 (AED)','number')}${fld('license_expiry','Licence expiry','date')}${fld('phone','Phone')}${fld('email','Email')}
+   <label style="grid-column:1/-1">Notes<textarea id="f_notes" rows="3" ${dis}>${v('notes')}</textarea></label></div>
+   ${ed?`<button class="btn" onclick="saveClient('${c.id}')">Save client</button>`:'<p class="mut">You have read-only access to this client.</p>'}</div>
+  <div class="sec"><h3>VAT and CT returns</h3><div class="wrap"><table><tr><th>Tax</th><th>Period end</th><th>Due date</th><th>Status</th><th>Filed date</th><th></th></tr>
+  ${rs.map(r=>`<tr><td>${esc(r.tax_type)}</td><td>${esc(r.period_end)}</td><td>${dueDate(r.tax_type,r.period_end)}</td>
+   <td><select id="rs_${r.id}" ${dis}>${['Not started','In progress','Pending','Blocked','Filed','Not doing','Client self'].map(x=>`<option ${x===r.status?'selected':''}>${x}</option>`).join('')}</select></td>
+   <td><input id="rf_${r.id}" type="date" value="${esc(r.filed_date||'')}" ${dis}></td><td>${ed?`<button class="sm" onclick="saveRet('${r.id}')">Save</button>`:''}</td></tr>`).join('')||'<tr><td colspan=6>No returns.</td></tr>'}</table></div></div>
+  <div class="sec"><h3>Documents</h3>${S.docErr?`<p class="bad">${esc(S.docErr)}</p>`:''}
+  <div class="wrap"><table><tr><th>Name</th><th>Type</th><th>Size</th><th>Added</th><th></th></tr>
+  ${S.docs.map((d,i)=>`<tr><td>${esc(d.label)}</td><td>${d.mime==='application/pdf'?'PDF':'JPG'}</td><td>${Math.round(d.size_bytes/1024)} KB</td><td>${esc(d.created_at.slice(0,10))}</td><td><button class="sm" onclick="openDoc(${i})">Open</button>${ed?` <button class="sm" onclick="delDoc(${i})">Delete</button>`:''}</td></tr>`).join('')||'<tr><td colspan=5>No documents yet.</td></tr>'}</table></div>
+  ${ed?`<div class="bar"><input id="dl" placeholder="Document name"><input id="up" type="file" accept=".pdf,.jpg,.jpeg,application/pdf,image/jpeg"><button class="sm" onclick="upload('${c.id}')">Upload (PDF or JPG, max 5 MB)</button></div>`:''}</div>`;}
+function docsView(){const g=[['Expired',x=>x<0],['0 to 30 days',x=>x>=0&&x<=30],['31 to 60 days',x=>x>30&&x<=60],['61 to 90 days',x=>x>60&&x<=90]];
+  return g.map(([n,f])=>{const L=S.clients.filter(c=>c.license_expiry&&f(licDays(c)));
+   return `<h3>${n} <span class="mut">(${L.length})</span></h3><div class="wrap"><table><tr><th>Client</th><th>RM</th><th>Licence expiry</th><th>Days</th></tr>
+   ${L.map(c=>`<tr><td><a href="#" onclick="openClient('${esc(c.id)}');return false">${esc(c.name)}</a></td><td>${dash(c.rm_name)}</td><td>${esc(c.license_expiry)}</td><td>${licDays(c)}</td></tr>`).join('')||'<tr><td colspan=4>None</td></tr>'}</table></div>`;}).join('');}
+function setAsof(v){window.__asof=/^\d{4}-\d{2}-\d{2}$/.test(v||'')?v:'';
+  try{const u=new URL(location.href);v?u.searchParams.set('asof',v):u.searchParams.delete('asof');history.replaceState(null,'',u);}catch(e){}render();}
+function dashView(){
+  const c=S.clients,R=S.rets,lic=(a,b)=>c.filter(x=>x.license_expiry&&licDays(x)>=a&&licDays(x)<=b).length;
+  const exp=c.filter(x=>x.license_expiry&&licDays(x)<0).length,l30=lic(0,30),l60=lic(31,60),l90=lic(61,90);
+  const od=R.filter(isOverdue),soon=R.filter(isSoon),miss=c.filter(x=>x.turnover===null).length;
+  const jf=f=>esc(JSON.stringify(f)).replace(/&quot;/g,"'");
+  const svg=p=>`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+  const IC={alert:svg('<path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/>'),
+    clock:svg('<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'),
+    card:svg('<rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/>')};
+  const acard=(l,n,sub,v,f,t,ic)=>`<button class="acard ${t}" onclick="go('${v}',${jf(f)})"><span class="ic">${IC[ic]}</span><span><b>${n}</b>${l}<small>${sub}</small><em>View list &rarr;</em></span></button>`;
+  const live=iso(asof())===iso(new Date());
+  // returns by status (donut)
+  const order=['Filed','Pending','In progress','Not started','Blocked','Client self','Not doing'],col={'Filed':'#0f7a6a','Pending':'#b8893b','In progress':'#2563a8','Not started':'#8a99a0','Blocked':'#b42318','Client self':'#6f55a5','Not doing':'#c9d3d7'};
+  const sc={};R.forEach(r=>sc[r.status]=(sc[r.status]||0)+1);
+  const sts=order.filter(k=>sc[k]);let acc=0;
+  const grad=sts.map(k=>{const a=acc/R.length*100;acc+=sc[k];return `${col[k]} ${a}% ${acc/R.length*100}%`;}).join(',');
+  const donut=R.length?`<div class="donutwrap"><div class="donut" style="background:conic-gradient(${grad})"><div><span><b>${R.length}</b>returns</span></div></div>
+    <div class="slegend">${sts.map(k=>`<button class="srow" onclick="go('rets',{s:'${k}'})"><i style="background:${col[k]}"></i><span>${k}</span><b>${sc[k]}</b><em>${Math.round(sc[k]/R.length*100)}%</em></button>`).join('')}</div></div>`:'<p class="empty">No returns yet.</p>';
+  // lists
+  const dd=r=>dueDate(r.tax_type,r.period_end);
+  const nm=r=>esc((r.clients&&r.clients.name)||'–');
+  const rrow=(r,pill,cls)=>`<div class="mrow"><span><a onclick="openClient('${esc(r.client_id)}')">${nm(r)}</a><small>${esc(r.tax_type)} · due ${esc(dd(r))}</small></span><span class="pill ${cls}">${pill}</span></div>`;
+  const worst=[...od].sort((a,b)=>retDays(a)-retDays(b)).slice(0,5);
+  const next=R.filter(r=>open(r)&&retDays(r)>=0).sort((a,b)=>retDays(a)-retDays(b)).slice(0,5);
+  const lsoon=c.filter(x=>x.license_expiry&&licDays(x)>=0).sort((a,b)=>licDays(a)-licDays(b)).slice(0,5);
+  const none='<p class="empty" style="margin:6px 0">Nothing here.</p>';
+  const ltile=(l,n,f,t)=>`<button class="ltile ${t}" onclick="go('clients',${jf(f)})"><b>${n}</b>${l}</button>`;
+  return `<div class="asofbar"><label>Show numbers as of <input type="date" value="${iso(asof())}" onchange="setAsof(this.value)"></label>
+   <button class="sm" onclick="setAsof('')">Today</button><span class="chip ${live?'':'alt'}">${live?'Live: today':'Viewing another date'}</span></div>
+   <p class="lead"><b>${od.length}</b> returns are overdue and <b>${soon.length}</b> fall due in the next 30 days. <b>${exp}</b> licences have expired.</p>
+   <div class="att">${acard('Returns overdue',od.length,'Past the due date and not filed','rets',{k:'overdue'},'bad','alert')}${acard('Due in 30 days',soon.length,'Coming up soon','rets',{k:'soon'},'warn','clock')}${acard('Licences expired',exp,'Renew these first','clients',{lic:'exp'},'bad','card')}</div>
+   <div class="panels">
+    <div class="panel"><h3>Returns by status<a onclick="go('rets')">All returns &rarr;</a></h3>${donut}</div>
+    <div class="panel"><h3>Licence expiry<a onclick="go('docs')">Documents &rarr;</a></h3>
+     <div class="ltiles">${ltile('Expired',exp,{lic:'exp'},'bad')}${ltile('Expiring in 0–30 days',l30,{lic:'30'},'warn')}${ltile('Expiring in 31–60 days',l60,{lic:'60'},'gold')}${ltile('Expiring in 61–90 days',l90,{lic:'90'},'')}</div></div>
+   </div>
+   <div class="panels">
+    <div class="panel"><h3>Most overdue<a onclick="go('rets',{k:'overdue'})">View all &rarr;</a></h3>${worst.map(r=>rrow(r,-retDays(r)+' days late','bad')).join('')||none}</div>
+    <div class="panel"><h3>Due next<a onclick="go('rets',{k:'soon'})">View all &rarr;</a></h3>${next.map(r=>rrow(r,retDays(r)===0?'today':'in '+retDays(r)+' days',retDays(r)<=30?'warn':'ok')).join('')||none}</div>
+    <div class="panel"><h3>Licences expiring soonest<a onclick="go('clients',{lic:'90'})">View all &rarr;</a></h3>${lsoon.map(x=>`<div class="mrow"><span><a onclick="openClient('${esc(x.id)}')">${esc(x.name)}</a><small>${dash(x.rm_name)} · ${esc(x.license_expiry)}</small></span><span class="pill ${licDays(x)<=30?'warn':'ok'}">${licDays(x)===0?'today':'in '+licDays(x)+' days'}</span></div>`).join('')||none}</div>
+   </div>
+   <div class="mini"><button onclick="go('clients',{})">Clients<b>${c.length}</b></button><button onclick="go('clients',{miss:'1'})">Missing turnover<b>${miss}</b></button></div>
+   ${c.length?'':'<p class="empty">No clients yet. Import the Excel file to fill this screen.</p>'}
+   <p class="hint">Click any card, number or name to open the exact list behind it. To check another date, pick it above, or add <code>?asof=YYYY-MM-DD</code> to the page address.</p>`;}
+const opts=(arr,cur,all='All')=>`<option value="">${all}</option>`+[...new Set(arr.filter(Boolean))].sort().map(v=>`<option ${v===cur?'selected':''} value="${esc(v)}">${esc(v)}</option>`).join('');
+function clients(){
+  const f=S.f,q=(f.q||'').toLowerCase();
+  const L=S.clients.filter(c=>(!q||[c.name,c.trn,c.trade_license].some(v=>(v||'').toLowerCase().includes(q)))
+    &&(!f.rm||c.rm_name===f.rm)&&(!f.em||c.emirate===f.em)&&(!f.cs||S.rets.some(r=>r.client_id===c.id&&r.status===f.cs))&&(!f.miss||c.turnover===null)
+    &&(!f.lic||(c.license_expiry&&(f.lic==='exp'?licDays(c)<0:licDays(c)>=({'30':0,'60':31,'90':61})[f.lic]&&licDays(c)<=+f.lic))));
+  const pages=Math.max(1,Math.ceil(L.length/25)),p=Math.min(S.page,pages),rows=L.slice((p-1)*25,p*25);
+  return `<div class="bar"><input placeholder="Search name, TRN, licence" value="${esc(f.q||'')}" onchange="setF('q',this.value)">
+   <select aria-label="RM" onchange="setF('rm',this.value)">${opts(S.clients.map(c=>c.rm_name),f.rm,'All RMs')}</select>
+   <select aria-label="Emirate" onchange="setF('em',this.value)">${opts(S.clients.map(c=>c.emirate),f.em,'All emirates')}</select>
+   <select aria-label="Return status" title="Clients that have at least one return with this status" onchange="setF('cs',this.value)">${opts(S.rets.map(r=>r.status),f.cs,'All statuses')}</select>
+   <button onclick="go('clients')">Clear</button><span class="mut">${L.length} clients</span></div>
+   <div class="wrap"><table><tr><th>Name</th><th>TRN</th><th>Emirate</th><th>RM</th><th>Turnover (AED)</th><th>Licence expiry</th></tr>
+   ${rows.map(c=>`<tr><td><a href="#" onclick="openClient('${esc(c.id)}');return false">${esc(c.name)}</a></td><td>${dash(c.trn)}</td><td>${dash(c.emirate)}</td><td>${dash(c.rm_name)}</td><td>${num(c.turnover)}</td>
+    <td class="${c.license_expiry&&licDays(c)<0?'bad':''}">${dash(c.license_expiry)}</td></tr>`).join('')||'<tr><td colspan=6>No clients match.</td></tr>'}</table></div>
+   <div class="pager"><button ${p<=1?'disabled':''} onclick="S.page=${p-1};render()">Previous</button><span>Page ${p} of ${pages}</span>
+   <button ${p>=pages?'disabled':''} onclick="S.page=${p+1};render()">Next</button></div>`;}
+
+function rets(){
+  const f=S.f;
+  const L=S.rets.filter(r=>(!f.t||r.tax_type===f.t)&&(!f.s||r.status===f.s)&&(!f.k||(f.k==='overdue'?isOverdue(r):isSoon(r))));
+  const pages=Math.max(1,Math.ceil(L.length/25)),p=Math.min(S.page,pages),rows=L.slice((p-1)*25,p*25);
+  return `<div class="cards"><button class="card tb" onclick="setF('k','overdue')"><b>${S.rets.filter(isOverdue).length}</b>Overdue</button>
+   <button class="card tw" onclick="setF('k','soon')"><b>${S.rets.filter(isSoon).length}</b>Due in 30 days</button></div>
+   <div class="bar"><select aria-label="Tax type" onchange="setF('t',this.value)">${opts(['VAT','CT'],f.t,'VAT and CT')}</select>
+   <select aria-label="Status" onchange="setF('s',this.value)">${opts(S.rets.map(r=>r.status),f.s,'All statuses')}</select>
+   <button onclick="go('rets')">Clear</button><span class="mut">${L.length} returns</span></div>
+   <div class="wrap"><table><tr><th>Client</th><th>Tax</th><th>Period end</th><th>Due date</th><th>Days left</th><th>Status</th><th>Filed date</th></tr>
+   ${rows.map(r=>{const d=retDays(r);return `<tr><td>${esc(r.clients?.name)}</td><td>${esc(r.tax_type)}</td><td>${esc(r.period_end)}</td><td>${dueDate(r.tax_type,r.period_end)}</td>
+    <td class="${isOverdue(r)?'bad':isSoon(r)?'warn':''}">${open(r)?d:'–'}</td><td>${pill(r.status)}</td><td>${dash(r.filed_date)}</td></tr>`}).join('')||'<tr><td colspan=7>No returns match.</td></tr>'}</table></div>
+   <div class="pager"><button ${p<=1?'disabled':''} onclick="S.page=${p-1};render()">Previous</button><span>Page ${p} of ${pages}</span>
+   <button ${p>=pages?'disabled':''} onclick="S.page=${p+1};render()">Next</button></div>`;}
+
+function hist(){return `<div class="wrap"><table><tr><th>When</th><th>Who</th><th>Table</th><th>Action</th><th>Old value</th><th>New value</th></tr>
+  ${S.hist.map(h=>`<tr><td>${esc(new Date(h.changed_at).toLocaleString())}</td><td>${dash(h.changed_by_email)}</td><td>${esc(h.tbl)}</td><td>${esc(h.action)}</td>
+  <td><pre>${esc(JSON.stringify(h.old_val))}</pre></td><td><pre>${esc(JSON.stringify(h.new_val))}</pre></td></tr>`).join('')||'<tr><td colspan=6>No changes yet.</td></tr>'}</table></div>`;}
+
+boot();
+</script></body></html>

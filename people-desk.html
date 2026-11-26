@@ -1,0 +1,1048 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>People Desk | HR & Employee Portal</title>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f4f7fb;--panel:#fff;--ink:#172b4d;--mute:#6b7890;--line:#e3e9f2;--head:#142d4e;--acc:#f2a93b;--ok:#17876d;--bad:#d94b55;--soft:#eef3f9;--blue:#3977e8;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 Manrope,system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque",Georgia,serif;margin:0 0 8px;letter-spacing:-.025em}h2{font-size:28px}h3{font-size:17px}
+header{background:var(--head);color:#fff;padding:13px 24px;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center;position:sticky;top:0;z-index:5;box-shadow:0 4px 18px #122a4818}
+.brand{font:700 21px "Bricolage Grotesque",serif;letter-spacing:-.03em;white-space:nowrap}nav{display:flex;gap:5px;flex:1;flex-wrap:wrap}
+nav button{background:transparent;border:0;color:#c5d2e2;font:600 13px Manrope,sans-serif;padding:9px 13px;border-radius:9px;cursor:pointer;transition:.18s}nav button:hover{background:#ffffff12;color:#fff}nav button.on{background:#ffffff20;color:#fff}
+#who{font-size:12px!important;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.clock{text-align:right;line-height:1.2;min-width:116px}.clock b{font:700 19px "Bricolage Grotesque",serif}.clock small{display:block;color:#c5d2e2;margin-top:4px}.so{background:transparent;border:1px solid #ffffff55;color:#fff;border-radius:9px;padding:7px 12px;cursor:pointer;font:600 12px Manrope,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:28px 24px 64px}.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:15px;margin:20px 0}.stat,.panel,.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px 19px;box-shadow:0 3px 12px #203c5b06}.panel{margin-bottom:18px;padding:20px}.stat{position:relative;overflow:hidden;min-height:104px}.stat b{font:700 27px "Bricolage Grotesque",serif;display:block;margin-bottom:5px;overflow-wrap:anywhere}.stat span{color:var(--mute);font-size:12px}.stat.hl{border-left:4px solid var(--acc)}.stat:after{content:"";position:absolute;right:-19px;top:-23px;width:65px;height:65px;border-radius:50%;background:#3977e80b}
+.cols{display:grid;grid-template-columns:1.7fr 1fr;gap:18px}.cols2{display:grid;grid-template-columns:1.1fr 1.3fr 1fr;gap:18px}@media(max-width:960px){.cols,.cols2{grid-template-columns:1fr}header{gap:10px 14px}nav{order:5;flex-basis:100%;overflow-x:auto;flex-wrap:nowrap}nav button{white-space:nowrap}main{padding:22px 16px 48px}}@media(max-width:560px){header{padding:12px 14px}.clock{margin-left:auto}.clock b{font-size:16px}#who{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.stat{padding:14px;min-height:92px}.stat b{font-size:23px}.panel{padding:15px;border-radius:12px}h2{font-size:24px}}
+.row{display:flex;align-items:center;gap:12px;padding:11px 8px;border-bottom:1px solid var(--line);cursor:pointer;border-radius:8px}.row:last-child{border:0}.row:hover{background:var(--soft)}.row .g{flex:1;min-width:0}.row small,small{color:var(--mute)}.row small{display:block}.av{width:39px;height:39px;border-radius:12px;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex:none}
+.pill{font-size:11px;font-weight:700;padding:4px 9px;border-radius:20px;white-space:nowrap;background:var(--soft);color:var(--mute)}.p-in,.p-approved{background:#e0f5ed;color:#13775c}.p-done{background:#e5efff;color:#3267c4}.p-leave,.p-pending{background:#fff1d9;color:#a5680b}.p-out{background:#eef1f6;color:#64748b}
+.bar{display:flex;align-items:center;gap:10px;margin:9px 0;font-size:13px}.bar i{display:block;height:9px;background:var(--blue);border-radius:5px}.bar span{width:92px;color:var(--mute)}.feed div{padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}.feed div:last-child{border:0}.feed time{color:var(--mute);margin-right:8px}.ringp{display:flex;gap:16px;align-items:center}.ring{width:120px;height:120px;border-radius:50%;display:grid;place-items:center;flex:none}.ring::before{content:"";grid-area:1/1;width:88px;height:88px;border-radius:50%;background:var(--panel)}.ring b{grid-area:1/1;font:700 24px "Bricolage Grotesque",serif}.hist{display:flex;align-items:flex-end;gap:8px;height:100px;margin:12px 0}.hist div{flex:1;text-align:center;font-size:11px;color:var(--mute)}.hist i{display:block;background:linear-gradient(180deg,#43b99b,#17876d);border-radius:5px 5px 0 0;margin-bottom:4px;min-height:2px}.meter{height:8px;background:var(--soft);border-radius:8px;overflow:hidden}.meter i{display:block;height:100%;background:linear-gradient(90deg,#f2a93b,#f7c66e);border-radius:8px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}input,select{font:inherit;padding:10px 12px;border:1px solid #d8e1ed;border-radius:9px;background:var(--panel);color:var(--ink);width:100%;margin:5px 0 12px;outline:none}input:focus,select:focus{border-color:var(--blue);box-shadow:0 0 0 3px #3977e81a}.tools input,.tools select{width:auto;margin:0}label{font-size:12px;font-weight:700;color:var(--mute)}.btn{font:700 13px Manrope,sans-serif;border:0;border-radius:9px;padding:10px 15px;cursor:pointer;background:var(--head);color:#fff;margin:0 6px 6px 0;transition:transform .15s,opacity .15s}.btn:hover{opacity:.92;transform:translateY(-1px)}.btn.a{background:var(--acc);color:#30220b}.btn.g{background:var(--ok)}.btn.r{background:var(--bad)}:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;min-width:600px}th{text-align:left;color:var(--mute);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.04em;padding:11px 8px;border-bottom:1px solid var(--line)}td{padding:12px 8px;border-bottom:1px solid var(--line);font-size:13px}tr.click{cursor:pointer}tr.click:hover{background:var(--soft)}aside{position:fixed;top:0;right:0;height:100%;width:min(430px,100%);background:var(--panel);border-left:1px solid var(--line);padding:24px;overflow:auto;transform:translateX(105%);transition:transform .25s;z-index:20;box-shadow:-12px 0 40px #142d4e18}aside.open{transform:none}.kv{display:grid;grid-template-columns:120px 1fr;gap:8px 10px;margin:14px 0;font-size:13px}.kv span{color:var(--mute)}.close{float:right;background:none;border:0;font-size:26px;color:var(--mute);cursor:pointer}dialog{max-height:92vh;overflow:auto;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);width:min(440px,92vw);padding:22px;box-shadow:0 24px 80px #142d4e30}dialog::backdrop{background:#142d4e70}.card{max-width:410px;margin:10vh auto 0;padding:26px;box-shadow:0 18px 55px #142d4e12}.seg{display:flex;gap:4px;background:var(--soft);padding:4px;border-radius:10px;margin:12px 0}.seg button{flex:1;border:0;background:none;color:var(--ink);font:600 13px Manrope,sans-serif;padding:10px;border-radius:8px;cursor:pointer}.seg button.on{background:var(--head);color:#fff}#msg{font-size:13px;color:var(--bad)}[hidden]{display:none!important}
+
+/* People Desk corporate employee experience */
+:root{--bg:#f4f7fb;--panel:#fff;--ink:#172b4d;--mute:#66758a;--line:#e3eaf3;--head:#102a43;--acc:#4f7cff;--ok:#16876a;--bad:#d64545;--soft:#eef3ff;color-scheme:light}
+body{background:#f4f7fb;color:var(--ink);font-size:14px}
+h1,h2,h3{font-family:Manrope,system-ui,sans-serif;letter-spacing:-.025em}
+header{background:#fff;color:var(--ink);padding:13px 28px;border-bottom:1px solid #e5ebf3;box-shadow:0 3px 14px #102a4308;gap:14px}
+.brand{color:#102a43;font:800 21px Manrope,system-ui,sans-serif;letter-spacing:-.04em}
+.brand:before{content:"PD";display:inline-grid;place-items:center;width:32px;height:32px;margin-right:10px;border-radius:10px;background:#315efb;color:#fff;font-size:12px;letter-spacing:0;vertical-align:middle}
+nav{gap:5px;align-items:center}
+nav button{color:#64748b;padding:9px 13px;font-size:13px;font-weight:700}
+nav button.on{background:#eef3ff;color:#315efb}
+#who{font-size:12px;color:#64748b!important}
+.so{border:1px solid #dbe4ef;color:#42526e;border-radius:9px;padding:7px 12px;font-weight:700}
+.clock{min-width:125px}.clock b{font:800 15px Manrope,sans-serif;color:#172b4d}.clock small{color:#718096;font-size:11px}
+main{max-width:1320px;padding:28px 28px 64px}
+.stat,.panel,.card{border:1px solid #e4eaf2;border-radius:16px;box-shadow:0 4px 16px #1b365408}
+.stat{padding:18px 20px;min-height:102px}
+.stat b{font:800 25px Manrope,sans-serif;letter-spacing:-.04em;color:#172b4d}
+.stat span{font-size:12px;font-weight:600;color:#718096}
+.stat.hl{border-left:4px solid #315efb}
+.panel{padding:20px;margin-bottom:18px}
+.panel h3{font-size:15px;font-weight:800;margin-bottom:12px}
+.cols{gap:18px}.cols2{gap:18px}
+.btn{border-radius:10px;padding:10px 15px;font-size:13px;font-weight:800;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 5px 14px #102a4318}
+.btn.a{background:#315efb;color:#fff}.btn.g{background:#16876a}.btn.r{background:#d64545}
+input,select{border-color:#dbe4ef;border-radius:10px;padding:10px 12px}
+.row{border-radius:10px;border-bottom-color:#edf1f6}
+.pill{border-radius:7px;font-size:11px;padding:4px 8px}
+#main>h2{font-size:26px;font-weight:800;margin-bottom:4px}
+#main>p{margin-top:0}
+#main .hero{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:26px 28px;margin-bottom:20px;border-radius:18px;background:linear-gradient(120deg,#142e54,#315efb);color:white;position:relative;overflow:hidden}
+#main .hero:after{content:"";position:absolute;width:220px;height:220px;border:35px solid #ffffff12;border-radius:50%;right:-45px;top:-95px}
+#main .hero h2{font-size:25px;color:#fff;margin:0 0 6px}
+#main .hero p{color:#e0e8ff;margin:0}
+#main .hero .hero-date{font-size:12px;color:#dce6ff;text-align:right;z-index:1}
+#main .section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:20px 0 12px}
+#main .section-head h3{margin:0;font-size:16px}
+#main .quick-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0 20px}
+#main .quick{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e4eaf2;border-radius:14px;padding:15px;text-align:left;color:#172b4d;cursor:pointer;font:700 13px Manrope,sans-serif}
+#main .quick .qi{display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:#eef3ff;color:#315efb;font-size:18px;flex:none}
+#main .quick:hover{border-color:#b9c9ff;box-shadow:0 5px 18px #315efb12}
+#main .home-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr);gap:18px}
+#main .announcement{padding:13px 0;border-bottom:1px solid #edf1f6}
+#main .announcement:last-child{border-bottom:0;padding-bottom:0}
+#main .announcement .a-top{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:4px}
+#main .announcement strong{font-size:13px}
+#main .announcement p{font-size:12px;color:#64748b;margin:5px 0 0;white-space:pre-wrap}
+#main .empty{padding:20px 10px;text-align:center;color:#718096;font-size:13px}
+#main .holiday-item{display:flex;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #edf1f6}
+#main .holiday-item:last-child{border:0}
+#main .holiday-date{width:48px;min-width:48px;text-align:center;padding:7px 4px;border-radius:10px;background:#fff1e8;color:#c15b25}
+#main .holiday-date b{display:block;font-size:17px;line-height:1.1}
+#main .holiday-date small{font-size:10px;color:#c15b25;text-transform:uppercase}
+#main .detail-list{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#main .detail-item{background:#f7f9fc;border:1px solid #edf1f6;border-radius:11px;padding:12px}
+#main .detail-item small{display:block;margin-bottom:4px;font-size:11px}
+#main .detail-item b{font-size:13px;overflow-wrap:anywhere}
+#main .doc-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid #edf1f6}
+#main .doc-row:last-child{border:0}
+#main .doc-icon{width:40px;height:44px;border-radius:10px;background:#eef3ff;color:#315efb;display:grid;place-items:center;font-weight:800}
+#main .doc-row .doc-info{flex:1;min-width:0}
+#main .doc-row .doc-info strong{display:block;font-size:13px}
+#main .doc-row .doc-info small{font-size:11px}
+@media(max-width:850px){header{padding:12px 16px}nav{order:3;flex-basis:100%;overflow-x:auto}main{padding:18px 14px 40px}#main .quick-grid{grid-template-columns:repeat(2,minmax(0,1fr))}#main .home-grid{grid-template-columns:1fr}#main .hero{padding:22px;align-items:flex-start;flex-direction:column}#main .hero .hero-date{text-align:left}}
+@media(max-width:480px){#main .quick-grid{grid-template-columns:1fr 1fr;gap:8px}#main .quick{padding:10px;font-size:12px}#main .detail-list{grid-template-columns:1fr}header .clock{display:none}}
+
+
+#sideFeat{flex:1;min-height:0;overflow-y:auto;padding:12px 2px 6px}
+.sf-card{background:#ffffff10;border:1px solid #ffffff1c;border-radius:12px;padding:10px 12px;margin-bottom:10px;color:#dfe8f6;cursor:pointer}
+.sf-card:hover{background:#ffffff1a}.sf-card small{display:block;color:#8fa3c2;font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:10px}
+.sf-card b{display:block;color:#fff;font-size:15px;margin:3px 0 2px}.sf-card p{margin:0;font-size:12px;line-height:1.35;color:#b6c6dc}
+.sf-empty{font-size:12px;color:#8fa3c2;margin-top:4px}.sf-link{background:none;border:0;color:#9db7ff;font:600 12px Manrope,sans-serif;cursor:pointer;padding:2px 4px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:900px){.two{grid-template-columns:1fr}}
+.dy-card h2{margin:4px 0 6px}.dy-k{text-transform:uppercase;letter-spacing:.05em;font-weight:700;color:var(--mute);font-size:11px}
+.qz{margin-top:12px;padding:12px;border:1px dashed var(--line);border-radius:12px}.qz .btn{display:block;width:100%;text-align:left;margin:6px 0 0}.qz.done{border-style:solid}
+ul.org,ul.org ul{list-style:none;margin:0;padding-left:26px;position:relative}ul.org{padding-left:0}
+ul.org ul::before{content:"";position:absolute;left:12px;top:0;bottom:18px;border-left:2px solid var(--line)}
+ul.org li{position:relative;margin:8px 0}ul.org ul li::before{content:"";position:absolute;left:-14px;top:22px;width:14px;border-top:2px solid var(--line)}
+.onode{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+.onode small{display:block;color:var(--mute)}.onav{width:34px;height:34px;border-radius:50%;background:#3868f5;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;flex:none}
+.tlx{display:flex;align-items:center;gap:12px;padding:10px 0 10px 4px;border-bottom:1px solid var(--line)}.tlx:last-child{border:0}.tlx>div{flex:1}.tlx small{display:block;color:var(--mute)}
+.tlx>i{width:14px;height:14px;border-radius:50%;flex:none;background:var(--ok)}.tlx.warn>i{background:#e8a33d}.tlx.bad>i{background:var(--bad)}
+
+.wkp{display:flex;flex-direction:column}
+.bchart{flex:1;display:flex;flex-direction:column;min-height:210px;margin-top:14px}
+.bplot{position:relative;flex:1;min-height:160px;display:flex;align-items:stretch;gap:12px;border-bottom:1px solid var(--line)}
+.bcol{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:flex-end;align-items:center}
+.bcol i{display:block;width:min(44px,72%);border-radius:8px 8px 0 0;background:linear-gradient(180deg,#27b98b,#16876a);min-height:3px}
+.bval{font-size:11.5px;font-weight:700;color:var(--ink);margin-bottom:4px;white-space:nowrap}.bval.z{color:var(--mute);font-weight:500}
+.btarget{position:absolute;left:0;right:0;border-top:1px dashed #9aa9c2;pointer-events:none}
+.btarget b{position:absolute;right:0;top:-17px;font-size:10.5px;font-weight:600;color:var(--mute);background:var(--panel);padding:0 4px}
+.bax{display:flex;gap:12px;margin-top:8px}.bax div{flex:1;text-align:center;font-size:12px;font-weight:600;color:var(--mute)}
+</style>
+<style>
+/* Advanced People Desk UI/UX layer — preserves existing Supabase logic */
+:root{--bg:#f5f7fb;--panel:#fff;--ink:#172b4d;--mute:#718096;--line:#e5eaf2;--head:#142b4a;--acc:#315efb;--ok:#16876a;--bad:#d64545;--soft:#eef3ff;--shadow:0 8px 28px rgba(20,43,74,.055);--radius:18px}
+html{scroll-padding-top:100px}
+body{background:radial-gradient(ellipse at 8% 0%,#eaf0ff 0,transparent 32%),var(--bg);color:var(--ink)}
+header{position:sticky;top:0;backdrop-filter:blur(16px);background:rgba(255,255,255,.94);border-bottom:1px solid #e3e9f2;min-height:70px}
+.brand{display:flex;align-items:center;letter-spacing:-.055em}.brand:before{box-shadow:0 5px 12px #315efb35}
+nav{gap:4px}nav button{position:relative;border-radius:10px;padding:10px 13px;transition:background .18s,color .18s}
+nav button.on{background:#edf2ff;color:#244ff0}nav button.on:after{content:"";position:absolute;left:13px;right:13px;bottom:3px;height:2px;background:#315efb;border-radius:2px}
+.so{background:#fff;border-color:#dce4f0;transition:.18s}.so:hover{background:#fff1f1;border-color:#f3c8c8;color:#b4232e}
+main{padding-top:30px}#main>h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.045em}#main>p{color:var(--mute)}
+.stat,.panel,.card{border-radius:var(--radius);box-shadow:var(--shadow);border-color:#e5eaf2;transition:box-shadow .2s,border-color .2s}
+.stat:hover{box-shadow:0 10px 26px rgba(20,43,74,.08);border-color:#d5def0}.stat b{font-size:clamp(22px,2.3vw,29px);line-height:1.2}
+.panel{padding:22px}.panel h3{display:flex;align-items:center;gap:8px}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.hero{box-shadow:0 14px 32px rgba(49,94,251,.12);border:1px solid #315efb18}.hero h2{letter-spacing:-.045em}
+.quick{min-height:76px;transition:transform .18s,box-shadow .18s,border-color .18s!important}.quick:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(49,94,251,.09)!important}.qi{font-size:20px!important}
+.btn{min-height:38px;box-shadow:0 2px 4px rgba(20,43,74,.04)}.btn:active{transform:translateY(0) scale(.98)}
+.btn.a{background:linear-gradient(135deg,#315efb,#5278ff);box-shadow:0 5px 12px #315efb22}.btn.g{box-shadow:0 5px 12px #16876a20}
+input,select{min-height:42px;transition:border-color .18s,box-shadow .18s}input::placeholder{color:#9aa6b7}
+table{border-spacing:0}thead{background:#f8faff}th{padding:13px 12px;white-space:nowrap;font-size:10px;letter-spacing:.07em}
+td{padding:14px 12px;vertical-align:middle}tbody tr{transition:background .15s}tbody tr:nth-child(even){background:#fbfcff}
+tbody tr:hover{background:#f0f4ff}tr.click:hover{background:#edf3ff}
+.pill{border:1px solid transparent;font-weight:800;letter-spacing:.01em}.p-in,.p-approved{border-color:#c9ecdf}.p-done{border-color:#d3e1ff}.p-leave,.p-pending{border-color:#f7e4b9}.p-out{border-color:#e2e8f0}
+.row{padding:13px 10px;transition:background .16s}.row:hover{background:#f4f7ff}.av{box-shadow:0 3px 8px #142b4a12}
+.meter{height:9px;background:#edf1f7}.meter i{border-radius:10px}.hist{align-items:flex-end}.hist i{min-height:4px;box-shadow:0 3px 8px #16876a18}
+.ring{filter:drop-shadow(0 5px 12px #142b4a0a)}aside{backdrop-filter:blur(12px)}
+#login.card{max-width:460px;margin:8vh auto;padding:32px;border-radius:24px;border:1px solid #e0e7f2;box-shadow:0 24px 70px rgba(24,45,79,.12);position:relative;overflow:hidden}
+#login.card:before{content:"";position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,#315efb,#79a2ff,#42b89a)}
+#login h1{font-size:30px;letter-spacing:-.05em;margin-bottom:18px}#login .seg{padding:5px;border:1px solid #e5eaf2;background:#f5f7fb}
+#login .seg button.on{background:#142b4a;box-shadow:0 3px 8px #142b4a20}#login .btn{width:100%;margin:5px 0}#msg{margin-bottom:0}
+#adminAttSearch{max-width:280px;width:100%;margin:0}#adminAttTable td:first-child{min-width:175px}
+#employeeAttendanceDetails{scroll-margin-top:95px}#employeeAttendanceDetails .panel{border-color:#ccd9ff;box-shadow:0 12px 30px rgba(49,94,251,.07)}
+.detail-item{transition:background .15s,border-color .15s}.detail-item:hover{background:#f0f4ff;border-color:#dce5ff}
+.feed time{display:inline-block;min-width:72px;font-weight:800;font-size:11px}.empty{border:1px dashed #dce4f0;border-radius:12px;background:#fafcff}
+#pd{border:0;border-radius:18px}button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #8eabff;outline-offset:2px}
+@media(max-width:850px){header{gap:10px;padding:11px 14px}nav{padding:4px 0 1px}nav button{padding:10px 12px}main{padding-top:20px}.panel{padding:17px}#login.card{margin:5vh auto;padding:26px}}
+@media(max-width:520px){header .clock{display:none}#who{max-width:130px}.brand{font-size:18px}nav button{font-size:12px;padding:9px 10px}nav button.on:after{left:10px;right:10px}main{padding-top:16px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stat{min-width:0}.stat span{line-height:1.4;display:block}.hero{border-radius:15px!important}.hero h2{font-size:23px!important}.section-head{align-items:flex-start}#adminAttSearch{max-width:none}#login.card{margin:3vh 12px;padding:22px}.kv{grid-template-columns:105px 1fr}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+@media print{header,nav,.btn,.tools,#login{display:none!important}body,main{background:#fff!important;padding:0!important}.panel,.stat{box-shadow:none!important;break-inside:avoid}}
+</style>
+
+
+<style>
+/* Pro experience: command navigation, dark theme, refined responsive shell */
+:root{--bg:#f4f7fc;--panel:#fff;--ink:#182b47;--mute:#728098;--line:#e3eaf4;--head:#132b49;--soft:#eff4fb;--acc:#3868f5;--shadow:0 9px 30px rgba(19,43,73,.055)}
+body{transition:background .2s,color .2s}
+header{gap:12px 16px}
+.top-tool{display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;border:1px solid #ffffff38;background:#ffffff10;color:#fff;border-radius:10px;padding:9px 11px;cursor:pointer;font:700 12px Manrope,sans-serif;transition:background .18s,border-color .18s}
+.top-tool:hover{background:#ffffff20;border-color:#ffffff65}
+.theme-tool{font-size:18px;width:39px;height:39px;padding:0}
+#who{max-width:160px}
+.quick-dialog{width:min(560px,calc(100vw - 24px));max-width:none;max-height:min(680px,calc(100vh - 32px));padding:0;border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--ink);box-shadow:0 30px 100px #10223d45;overflow:hidden}
+.quick-dialog::backdrop{background:#0b1830a6;backdrop-filter:blur(4px)}
+.quick-top{display:flex;align-items:center;justify-content:space-between;padding:20px 22px 12px}
+.quick-top small{font-size:10px;font-weight:800;letter-spacing:.14em;color:var(--acc)}
+.quick-top h3{margin:3px 0 0;font-size:21px}
+.quick-close{width:34px;height:34px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:var(--ink);font-size:23px;cursor:pointer}
+#quickSearch{display:block;width:calc(100% - 36px);margin:8px 18px 14px;padding:13px 15px;border-radius:12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:500 14px Manrope,sans-serif}
+.quick-results{padding:0 12px 10px;max-height:390px;overflow:auto}
+.quick-result{display:flex;width:100%;align-items:center;gap:12px;padding:12px 13px;border:1px solid transparent;border-radius:12px;background:transparent;color:var(--ink);text-align:left;cursor:pointer;font:600 13px Manrope,sans-serif}
+.quick-result:hover,.quick-result.selected{background:var(--soft);border-color:var(--line)}
+.quick-result .qr-icon{display:grid;place-items:center;width:35px;height:35px;flex:none;border-radius:11px;background:color-mix(in srgb,var(--acc) 12%,var(--panel));color:var(--acc);font-size:16px}
+.quick-result small{display:block;color:var(--mute);font-weight:500;margin-top:2px}
+.quick-foot{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:12px 18px;border-top:1px solid var(--line);font-size:10px;color:var(--mute)}
+kbd{padding:3px 6px;border:1px solid var(--line);border-radius:5px;background:var(--soft);font:600 10px Manrope,sans-serif}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+body.dark{color-scheme:dark;--bg:#0d1727;--panel:#142238;--ink:#e7eef9;--mute:#a2b1c8;--line:#293b55;--head:#0a1423;--soft:#1b2d47;--shadow:0 10px 30px #00000020;background:radial-gradient(ellipse at 8% 0%,#172d4c 0,transparent 34%),var(--bg)}
+body.dark header{background:rgba(10,20,35,.94);border-bottom-color:#293b55}
+body.dark .stat,body.dark .panel,body.dark .card{background:var(--panel);border-color:var(--line);box-shadow:var(--shadow)}
+body.dark input,body.dark select,body.dark textarea{background:#0f1c2e;color:var(--ink);border-color:var(--line)}
+body.dark thead{background:#192b42}body.dark tbody tr:nth-child(even){background:#17263b}body.dark tbody tr:hover,body.dark .row:hover{background:#203550}
+body.dark .empty{background:#122036;border-color:var(--line)}body.dark .quick-dialog{background:var(--panel);color:var(--ink)}
+body.dark #login.card{background:var(--panel);border-color:var(--line)}body.dark #login .seg{background:var(--bg);border-color:var(--line)}
+body.dark .hero{filter:saturate(.85)}body.dark .pill{filter:saturate(.8)}
+@media(max-width:1050px){header{align-items:center}.top-tool span{display:none}.top-tool{width:39px;height:39px;padding:0}#who{max-width:125px}}
+@media(max-width:700px){header{position:sticky;gap:9px;padding:10px 12px}.brand{font-size:18px}nav{order:5;flex-basis:100%;width:100%;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin}nav button{white-space:nowrap;flex:none}#who{margin-left:auto;max-width:105px;font-size:10px!important}.clock{display:none}.top-tool{flex:none}main{padding-left:14px;padding-right:14px}}
+@media(max-width:420px){#who{display:none}.brand{margin-right:auto}.quick-foot{font-size:9px}}
+</style>
+
+<style>
+/* ===== v3: left sidebar shell + multi-punch attendance ===== */
+.shell{display:flex;min-height:100vh}
+.content{flex:1;min-width:0}
+#side{width:260px;flex:none;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;background:#0e2340;color:#cfdbee;padding:20px 14px 14px;z-index:30;overflow-y:auto}
+body.dark #side{background:#0a1423;border-right:1px solid #1d2d45}
+.sb-brand{display:flex;align-items:center;gap:11px;padding:2px 8px 18px;font:800 20px Manrope,system-ui,sans-serif;letter-spacing:-.04em;color:#fff}
+.sb-logo{display:grid;place-items:center;width:36px;height:36px;border-radius:11px;background:#3868f5;color:#fff;font:800 13px Manrope,sans-serif;letter-spacing:0}
+.sb-find{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;margin-bottom:16px;border-radius:11px;border:1px solid #ffffff1c;background:#ffffff0c;color:#a9bad2;font:600 13px Manrope,sans-serif;cursor:pointer;transition:background .15s}
+.sb-find:hover{background:#ffffff18}.sb-find kbd{margin-left:auto;background:#ffffff14;border-color:#ffffff22;color:#c4d2e6}
+#tabs{display:flex;flex-direction:column;gap:3px;flex:none}
+#tabs button{display:flex;align-items:center;gap:13px;padding:11px 13px;border:0;border-radius:11px;background:transparent;color:#b6c6dc;font:600 14px Manrope,sans-serif;text-align:left;cursor:pointer;position:relative;transition:background .15s,color .15s}
+#tabs button svg{width:19px;height:19px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+#tabs button:hover{background:#ffffff12;color:#fff}
+#tabs button.on{background:#3868f5;color:#fff;box-shadow:0 6px 16px #3868f540}
+.sb-foot{border-top:1px solid #ffffff18;padding-top:14px;margin-top:14px}
+.sb-clock b{display:block;font:800 22px Manrope,sans-serif;letter-spacing:-.03em;color:#fff}.sb-clock small{color:#8ea3c0;font-size:12px}
+.sb-user{display:flex;align-items:center;gap:10px;margin:14px 0}
+.sb-av{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#3868f5;color:#fff;font:800 14px Manrope,sans-serif;flex:none}
+#umail{font-size:12.5px;font-weight:700;color:#e8eef9;max-width:160px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#role{color:#8ea3c0;font-size:11.5px}
+.sb-actions{display:flex;gap:8px}
+#side .theme-tool{flex:none}
+#side .so{flex:1;background:#ffffff10;border:1px solid #ffffff24;color:#e8eef9;border-radius:10px;padding:9px;font:700 13px Manrope,sans-serif;cursor:pointer}
+#side .so:hover{background:#d6455d33;border-color:#e86a7d88;color:#fff}
+.sb-scrim{display:none}.mbar{display:none}
+#main{max-width:1280px}
+
+/* page header */
+.pg-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.pg-head h2{font-size:clamp(26px,3vw,32px);margin:0 0 4px;font-weight:800}.pg-head p{margin:0;color:var(--mute)}
+.pg-tools{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.pg-tools input{width:auto;margin:0}
+.tools-row{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin:6px 0 14px}
+.tools-row input{max-width:290px;margin:0}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--mute);border-radius:999px;padding:8px 14px;font:700 12.5px Manrope,sans-serif;cursor:pointer;transition:background .15s}
+.chip b{margin-left:7px;color:var(--ink)}.chip:hover{background:var(--soft)}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}.chip.on b{color:#fff}
+
+/* status pills */
+.p-brk{background:#fff3d6;color:#8a5a00;border-color:#f4dfae}
+.p-missed{background:#fde8ea;color:#b02a37;border-color:#f6c9ce}
+.p-out{background:var(--soft);color:var(--mute)}
+body.dark .p-brk{background:#3a2e12;color:#f2c46b;border-color:#5a4719}body.dark .p-missed{background:#40191f;color:#f59aa5;border-color:#68262f}
+
+/* attendance list */
+.alist{border:1px solid var(--line);border-radius:16px;background:var(--panel);overflow:hidden;box-shadow:var(--shadow)}
+.ar{display:grid;grid-template-columns:minmax(220px,2.3fr) minmax(160px,1.7fr) 86px 86px 100px 70px 24px;gap:14px;align-items:center;padding:14px 20px}
+.ar.hd{background:var(--soft);color:var(--mute);font:700 12px Manrope,sans-serif;padding:11px 20px;border-bottom:1px solid var(--line)}
+.aw{border-bottom:1px solid var(--line)}.aw:last-child{border-bottom:0}
+.aw>.ar{cursor:pointer;transition:background .15s}.aw>.ar:hover{background:var(--soft)}
+.ar .who{display:flex;align-items:center;gap:12px;min-width:0}.ar .who div{min-width:0}.ar .who b{display:block;font-weight:800}
+.ar small{color:var(--mute);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ar .since{margin-top:4px;font-weight:600}
+.ar .live{font-weight:800}
+.chev{color:var(--mute);font-size:20px;line-height:1;transition:transform .2s}
+.aw.open .chev{transform:rotate(90deg)}.aw.open>.ar{background:var(--soft)}
+.ad{display:none;padding:6px 22px 22px 66px;background:var(--soft);gap:28px}
+.aw.open .ad{display:grid;grid-template-columns:1.15fr 1fr}
+.ad h4{margin:0 0 12px;font-size:13px;color:var(--mute)}
+.ad-actions{margin-top:14px}
+
+/* timeline */
+.tline{position:relative;padding-left:24px}
+.tline:before{content:"";position:absolute;left:4px;top:8px;bottom:18px;width:2px;background:var(--line)}
+.tl-it{position:relative;padding:0 0 15px;line-height:1.4}
+.tl-it i{position:absolute;left:-24px;top:4px;width:11px;height:11px;border-radius:50%;background:var(--panel);border:2.5px solid var(--ok)}
+.tl-it.out i{border-color:#e0a028}.tl-it.miss i{border-color:var(--bad)}
+.tl-it.live i{background:var(--ok);animation:pulse 1.8s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 #16876a66}100%{box-shadow:0 0 0 9px #16876a00}}
+.tl-it b{font-size:13.5px}.tl-it .t{margin-left:9px;font-weight:700;color:var(--mute);font-size:13px}
+.tl-it em{display:block;font-style:normal;color:var(--mute);font-size:12.5px;margin-top:3px}
+.tl-it small{display:block;color:var(--mute);margin-top:2px;white-space:normal}
+.rchip{display:inline-flex;align-items:center;gap:6px;margin-left:9px;padding:2px 10px;border-radius:8px;background:#fff3d6;color:#8a5a00;border:1px solid #f4dfae;font:700 12px Manrope,sans-serif;vertical-align:1px}
+body.dark .rchip{background:#3a2e12;color:#f2c46b;border-color:#5a4719}
+.dbar{position:relative;height:12px;border-radius:7px;background:var(--line);overflow:hidden}
+.dbar i{position:absolute;top:0;bottom:0;background:var(--ok);border-radius:6px}
+.dbar-scale{display:flex;justify-content:space-between;margin-top:5px;font-size:10.5px;color:var(--mute)}
+.mini{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:10px;margin-top:16px}
+.mini div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.mini b{display:block;font:800 17px Manrope,sans-serif;letter-spacing:-.02em}.mini small{color:var(--mute);font-size:11.5px}
+
+/* history days */
+.hday{border:1px solid var(--line);border-radius:14px;background:var(--panel);margin-bottom:10px;overflow:hidden}
+.hday summary{display:grid;grid-template-columns:120px 130px 80px 1fr 20px;gap:12px;align-items:center;padding:13px 16px;cursor:pointer;list-style:none;font-weight:700}
+.hday summary::-webkit-details-marker{display:none}
+.hday summary:after{content:"›";color:var(--mute);font-size:19px;transition:transform .2s;justify-self:end}
+.hday[open] summary:after{transform:rotate(90deg)}.hday[open] summary{background:var(--soft)}
+.hday summary:hover{background:var(--soft)}
+.hd-time{color:var(--mute);font-weight:600;font-size:13px}.hd-r{display:flex;gap:6px;flex-wrap:wrap}.hd-r .rchip{margin:0}
+.hd-body{padding:16px 18px 6px}.hd-body .dbar{margin-bottom:4px}.hd-body .tline{margin-top:16px}
+.hist-dlg{width:min(780px,calc(100vw - 24px))}
+.hist-body{overflow:auto;max-height:calc(100vh - 150px);padding:2px 22px 22px}
+
+/* employee punch card */
+.pcard{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:22px;padding:28px 30px;margin-bottom:18px;border-radius:20px;background:linear-gradient(125deg,#10294b,#2f58e8);color:#fff;box-shadow:0 14px 34px #2f58e833}
+.pk{font-size:13px;font-weight:700;color:#d6e2ff}.pbig{font:800 clamp(34px,5vw,50px)/1.1 Manrope,sans-serif;letter-spacing:-.045em;margin:6px 0 4px}.pk2{color:#d6e2ff;font-size:13px}
+.btn.punch{min-height:54px;padding:0 30px;font-size:15px;border-radius:14px}
+.pcard .btn.g{background:#fff;color:#0f6b52}.pcard .btn.r{background:#fff;color:#c0343f}
+.setup-note{background:#fff7e0;border:1px solid #f1d58a;color:#7a5200;border-radius:12px;padding:12px 15px;margin-bottom:16px;font-size:13px}
+.setup-note code{background:#00000012;padding:1px 6px;border-radius:5px}
+body.dark .setup-note{background:#3a2e12;border-color:#5a4719;color:#f2c46b}
+
+/* reason picker */
+.rgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:4px 22px 0}
+.rbtn{display:flex;align-items:center;gap:11px;padding:13px 14px;border:1.5px solid var(--line);border-radius:13px;background:var(--panel);color:var(--ink);font:700 13.5px Manrope,sans-serif;text-align:left;cursor:pointer;transition:border-color .15s,background .15s}
+.rbtn span{font-size:19px}.rbtn:hover{background:var(--soft)}
+.rbtn.on{border-color:var(--acc);background:var(--soft);box-shadow:0 0 0 3px #3868f526}
+.rbtn.final{grid-column:1/-1}
+#punchNote{display:block;width:calc(100% - 44px);margin:14px 22px 6px}
+#punchErr{margin:0 22px;min-height:20px;color:var(--bad);font-size:12.5px;font-weight:600}
+.punch-foot{display:flex;gap:10px;justify-content:flex-end;padding:8px 22px 20px}
+
+@media(max-width:1100px){.ar{grid-template-columns:minmax(200px,2fr) minmax(150px,1.5fr) 80px 80px 90px 24px}.ar .c-pun{display:none}}
+@media(max-width:900px){
+ .shell{display:block}
+ #side{position:fixed;left:0;top:0;bottom:0;transform:translateX(-104%);transition:transform .25s ease;box-shadow:12px 0 40px #0a1a3355}
+ body.sb-open #side{transform:none}
+ .sb-scrim{position:fixed;inset:0;background:#0b1830a6;z-index:25;opacity:0;pointer-events:none;transition:opacity .25s;display:block}
+ body.sb-open .sb-scrim{opacity:1;pointer-events:auto}
+ .mbar{display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:20;padding:11px 14px;background:var(--panel);border-bottom:1px solid var(--line)}
+ .mbar button{width:40px;height:40px;border:1px solid var(--line);border-radius:11px;background:var(--soft);color:var(--ink);font-size:19px;cursor:pointer}
+ .mbar b{font:800 17px Manrope,sans-serif}
+ .ar{grid-template-columns:1fr auto 22px}.ar.hd,.ar .c-in,.ar .c-out,.ar .c-pun,.ar .c-w{display:none}
+ .ad{padding:4px 16px 20px}.aw.open .ad{grid-template-columns:1fr}
+ .hday summary{grid-template-columns:1fr auto 18px}.hd-time,.hd-r{display:none}
+ .rgrid{grid-template-columns:1fr}
+}
+@media print{#side,.mbar,.sb-scrim{display:none!important}}
+</style>
+
+<style>
+/* ===== v4: employee form + page polish ===== */
+#ed.ed-dlg{width:min(780px,calc(100vw - 24px));max-height:min(800px,calc(100vh - 24px));padding:0;overflow:hidden;border-radius:22px}
+#ed[open]{display:flex;flex-direction:column}
+.ed-top{display:flex;align-items:center;gap:14px;padding:20px 26px 16px;border-bottom:1px solid var(--line)}
+.ed-top>div:nth-child(2){flex:1}.ed-top h3{margin:2px 0 0;font-size:21px;font-weight:800}.ed-top small{font-size:12px;font-weight:700;color:var(--acc)}
+.ed-ic{display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:var(--soft);color:var(--acc);font:800 17px Manrope,sans-serif}
+.ed-body{overflow:auto;padding:4px 26px 12px;flex:1}
+.ed-body section{margin-top:22px}.ed-body section:first-child{margin-top:16px}
+.ed-body h4{margin:0 0 14px;font:800 14px Manrope,sans-serif;display:flex;align-items:center;gap:10px}
+.ed-body h4:after{content:"";flex:1;height:1px;background:var(--line)}
+.fg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 16px}.fg3{grid-template-columns:repeat(3,minmax(0,1fr))}.fg .s2{grid-column:1/-1}
+.fld label{display:block;margin-bottom:6px}.fld input,.fld select{margin:0;width:100%}
+.fld small{display:block;margin-top:5px;color:var(--mute);font-size:11.5px}
+.dob{display:grid;grid-template-columns:.8fr 1.5fr 1fr;gap:8px}
+.ed-foot{display:flex;align-items:center;gap:10px;padding:14px 26px;border-top:1px solid var(--line);background:var(--panel)}
+.ed-foot #fx{margin-right:auto}.ed-foot [hidden]{display:none!important}
+.ed-foot .btn{min-width:96px}
+#dr{padding:26px 24px}
+#dr h2{font-size:21px;font-weight:800}
+#dr h3{font-size:13px;font-weight:800;color:var(--mute);margin:22px 0 6px}
+#dr .av{width:46px;height:46px;font-size:15px}
+@media(max-width:620px){.fg,.fg3{grid-template-columns:1fr}.dob{grid-template-columns:1fr 1.4fr 1fr}.ed-top,.ed-body,.ed-foot{padding-left:18px;padding-right:18px}}
+</style>
+
+<style>
+/* ===== v5: self-service profile ===== */
+.nudge{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:16px 20px;margin-bottom:18px;border-radius:16px;background:#fff7e0;border:1px solid #f1d58a;color:#6e4b00}
+.nudge b{display:block;font-size:15px}.nudge span{font-size:13px}
+body.dark .nudge{background:#3a2e12;border-color:#5a4719;color:#f2c46b}
+.flash{padding:13px 16px;border-radius:12px;background:#e0f5ed;border:1px solid #bfe6d7;color:#0f6b52;font-weight:700;margin-bottom:16px}
+body.dark .flash{background:#123a2e;border-color:#1f5a47;color:#7fe0bd}
+.pf-grid{display:grid;grid-template-columns:minmax(300px,380px) 1fr;gap:18px;align-items:start}
+.pf-card{text-align:center}
+.pf-card .av{width:64px;height:64px;font-size:21px;margin:0 auto 10px}
+.pf-card h3{font-size:19px;margin:0}.pf-card p{margin:2px 0 16px;color:var(--mute)}
+.pf-ring{--p:0;width:92px;height:92px;margin:0 auto 6px;border-radius:50%;background:conic-gradient(var(--ok) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.pf-ring b{display:grid;place-items:center;width:70px;height:70px;border-radius:50%;background:var(--panel);font:800 19px Manrope,sans-serif}
+.pf-miss{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:12px}
+.pf-miss span{font-size:11.5px;font-weight:700;padding:3px 9px;border-radius:8px;background:#fde8ea;color:#b02a37}
+body.dark .pf-miss span{background:#40191f;color:#f59aa5}
+.sm-h{margin:18px 0 4px;font:800 12.5px Manrope,sans-serif;color:var(--mute)}
+.sm-row{display:flex;justify-content:space-between;gap:14px;padding:9px 0;border-bottom:1px solid var(--line);font-size:13px}
+.sm-row:last-child{border:0}.sm-row span{color:var(--mute);flex:none}.sm-row b{text-align:right;font-weight:700;overflow-wrap:anywhere}
+.sm-row.empty b{color:var(--mute);font-weight:500;font-style:italic}
+.pf-form h3{margin:0 0 4px;font-size:18px}
+.pf-form .sec{margin-top:24px}.pf-form .sec h4{margin:0 0 14px;font:800 14px Manrope,sans-serif;display:flex;align-items:center;gap:10px}
+.pf-form .sec h4:after{content:"";flex:1;height:1px;background:var(--line)}
+.rq{color:var(--bad);font-style:normal}
+.pf-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
+.pf-msg{margin:0;font-size:13px;font-weight:600;color:var(--mute)}.pf-msg.bad{color:var(--bad)}
+.pf-mini{height:8px;border-radius:6px;background:var(--line);overflow:hidden;margin:8px 0 12px}.pf-mini i{display:block;height:100%;background:var(--ok)}
+@media(max-width:960px){.pf-grid{grid-template-columns:1fr}}
+</style>
+
+<style>
+/* ===== v6: visual polish ===== */
+:root{--bg:#f3f6fb;--shadow:0 1px 2px rgba(16,42,67,.04),0 8px 24px rgba(16,42,67,.06)}
+body{background:var(--bg)}body.dark{background:var(--bg)}
+#main{animation:pgin .35s ease-out}@keyframes pgin{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.stat{position:relative;overflow:hidden;padding:18px 20px 18px 24px}
+.stat:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--c,#3868f5)}
+.stats .stat:nth-child(2){--c:#16a37f}.stats .stat:nth-child(3){--c:#f2a93b}.stats .stat:nth-child(4){--c:#8b5cf6}.stats .stat:nth-child(5){--c:#ec5b7a}.stats .stat:nth-child(6){--c:#0ea5c6}
+.stat b{font-size:clamp(24px,2.4vw,31px)}.stat span{font-weight:700;color:var(--mute)}
+.panel{border-radius:18px}.panel h3{font-size:16px;font-weight:800;color:var(--ink)}
+#main .hero{border-radius:22px;padding:30px 32px;background:linear-gradient(125deg,#0f2a4d 0%,#2b55e6 70%,#4b7bff 100%);box-shadow:0 18px 40px #2b55e630}
+.quick{border-radius:16px!important;background:var(--panel)!important}
+.btn{border-radius:11px}.btn:focus-visible{outline:3px solid #8eabff;outline-offset:2px}
+thead th{font-size:11.5px;text-transform:none;letter-spacing:.01em;color:var(--mute)}
+tbody tr:hover{background:var(--soft)}
+.pill{border-radius:999px;padding:4px 11px}
+.row{border-radius:12px}
+input,select,textarea{border-radius:11px;border:1px solid var(--line);background:var(--panel)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:#3868f5;box-shadow:0 0 0 3px #3868f526}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-thumb{background:#c5d0e0;border-radius:8px;border:2px solid transparent;background-clip:padding-box}
+body.dark ::-webkit-scrollbar-thumb{background:#33496a;background-clip:padding-box;border:2px solid transparent}
+#side{background:linear-gradient(180deg,#0f2747,#0b1c35)}
+#tabs button.on{background:linear-gradient(135deg,#3868f5,#5b84ff)}
+body:has(#login:not([hidden])){background:radial-gradient(circle at 15% 10%,#2b55e6 0,transparent 40%),radial-gradient(circle at 90% 90%,#16a37f55 0,transparent 40%),#0b1c35}
+#login.card{background:var(--panel);box-shadow:0 30px 80px #00000055}
+.alist,.hday{border-radius:18px}
+</style>
+
+<style>
+.sb-find kbd.bad{background:#ef4444;color:#fff;border-color:#ef4444}
+.rt{width:100%;border-collapse:collapse;min-width:820px}.rt th,.rt td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:13px}.rt th{color:var(--mute);font-size:11.5px;background:var(--soft);font-weight:700}.rt tbody tr:hover{background:var(--soft)}
+.nt{padding:12px 0;border-bottom:1px solid var(--line)}.nt.new b:before{content:"● ";color:#ef4444}
+</style>
+
+<style>
+.dh{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:0 0 16px}
+.dh-i{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0;padding:14px 18px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);text-align:left;cursor:pointer;font:inherit;box-shadow:var(--shadow);transition:background .15s,transform .15s}
+.dh-i:hover{background:var(--soft);transform:translateY(-1px)}
+.dh-i small{color:var(--acc);font-weight:800;font-size:11.5px}
+.dh-i b{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:17px;letter-spacing:-.01em}
+.dh-i span{color:var(--mute);font-size:13px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.dh-i em{font-style:normal;color:var(--mute);font-size:11.5px;font-weight:600;margin-top:2px}
+.dh.one{grid-template-columns:1fr}
+@media(max-width:700px){.dh{grid-template-columns:1fr}}
+</style>
+</head><body>
+<div id="login" class="card"><h1>People Desk</h1>
+ <div class="seg"><button id="m1" class="on" onclick="setMode('emp')">Employee login</button><button id="m2" onclick="setMode('admin')">Admin login</button></div>
+ <p><small id="sub">Sign in with the work email and password HR gave you. Forgot it? Use “Forgot password?” below, or ask HR.</small></p>
+ <label for="em">Email</label><input id="em" type="email" autocomplete="username">
+ <label for="pw">Password (at least 6 characters)</label><input id="pw" type="password" autocomplete="current-password">
+ <button class="btn a" id="si">Sign in</button><button class="btn" id="su" hidden>Create account</button><p style="text-align:center;margin:8px 0 0"><a href="#" id="fpLink" style="color:var(--acc);font-weight:700;font-size:13px;text-decoration:none">Forgot password?</a></p>
+ <div id="fpBox" hidden style="margin-top:14px;padding-top:14px;border-top:1px solid var(--line)"><b style="font-size:14px">Reset your password</b>
+  <label for="fpEm">Your work email</label><input id="fpEm" type="email" autocomplete="username"><button class="btn" id="fpSend" type="button">Send reset code</button>
+  <div id="fpStep2" hidden><label for="fpCode">Code from your email</label><input id="fpCode" inputmode="numeric" autocomplete="one-time-code" placeholder="Enter the code"><label for="fpPw">New password (at least 6 characters)</label><input id="fpPw" type="password" autocomplete="new-password"><button class="btn a" id="fpGo" type="button">Set new password</button></div>
+  <p id="fpMsg" style="margin:8px 0 0;font-size:13px"></p></div><p id="msg"></p></div>
+<div id="app" hidden><div class="shell">
+ <div id="side"><div class="sb-brand"><span class="sb-logo">PD</span>People Desk</div>
+  <button class="sb-find" id="quickOpen" type="button" title="Quick navigation (Ctrl+K)" aria-label="Open quick navigation"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Quick find</span><kbd>Ctrl K</kbd></button>
+  <button class="sb-find" id="bellBtn" type="button" onclick="openNotes()" style="margin-top:-6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 17v-6a6 6 0 0 1 12 0v6l1.5 2h-15z"/><path d="M10 21.5h4"/></svg><span>Notifications</span><kbd id="bellN">0</kbd></button>
+  <div id="tabs" role="navigation" aria-label="Main"></div><div id="sideFeat"></div>
+  <div class="sb-foot"><div class="sb-clock"><b id="clk"></b><small id="dt"></small></div>
+   <div class="sb-user"><span class="sb-av" id="uav"></span><div><div id="umail"></div><small id="role"></small></div></div>
+   <div class="sb-actions"><button class="top-tool theme-tool" id="themeToggle" type="button" title="Toggle dark mode" aria-label="Toggle dark mode">◐</button><button class="so" id="so">Sign out</button></div></div></div>
+ <div class="sb-scrim" onclick="document.body.classList.remove('sb-open')"></div>
+ <div class="content"><div class="mbar"><button type="button" onclick="document.body.classList.add('sb-open')" aria-label="Open menu">☰</button><b id="ptitle">People Desk</b></div><main id="main"></main></div></div></div>
+<aside id="dr" aria-label="Employee details"></aside>
+<dialog id="quickDialog" class="quick-dialog" aria-labelledby="quickTitle">
+ <div class="quick-top"><div><small>PEOPLE DESK</small><h3 id="quickTitle">Quick navigation</h3></div><button type="button" class="quick-close" id="quickClose" aria-label="Close">×</button></div>
+ <label class="sr-only" for="quickSearch">Search portal sections</label>
+ <input id="quickSearch" type="search" placeholder="Search pages… (e.g. attendance, leave)" autocomplete="off">
+ <div id="quickResults" class="quick-results"></div>
+ <div class="quick-foot"><span><kbd>↑</kbd> <kbd>↓</kbd> navigate</span><span><kbd>Enter</kbd> open <kbd>Esc</kbd> close</span></div>
+</dialog>
+<dialog id="punchDlg" class="quick-dialog" aria-labelledby="punchT"><div class="quick-top"><div><small>CHECK OUT</small><h3 id="punchT">Why are you stepping out?</h3></div><button type="button" class="quick-close" onclick="$('#punchDlg').close()" aria-label="Close">×</button></div>
+ <div class="rgrid" id="rgrid"></div><input id="punchNote" maxlength="200" placeholder="Add a note (optional)" autocomplete="off"><p id="punchErr"></p>
+ <div class="punch-foot"><button class="btn" type="button" onclick="$('#punchDlg').close()">Cancel</button><button class="btn r" id="punchGo" type="button" onclick="confirmOut()">Confirm check out</button></div></dialog>
+<dialog id="histDlg" class="quick-dialog hist-dlg" aria-labelledby="histT"><div class="quick-top"><div><small id="histS"></small><h3 id="histT"></h3></div><button type="button" class="quick-close" onclick="$('#histDlg').close()" aria-label="Close">×</button></div><div class="hist-body" id="histB"></div></dialog>
+<dialog id="cfgDlg" class="quick-dialog hist-dlg" aria-labelledby="cfgT"><div class="quick-top"><div><small>ATTENDANCE</small><h3 id="cfgT">Rules and reasons</h3></div><button type="button" class="quick-close" onclick="$('#cfgDlg').close()" aria-label="Close">×</button></div>
+ <div class="hist-body"><div class="fg"><div class="fld"><label for="cfgStart">Office start time</label><input type="time" id="cfgStart"></div><div class="fld"><label for="cfgGrace">Late after (grace minutes)</label><input type="number" id="cfgGrace" min="0" max="120"></div><div class="fld"><label for="cfgHalf">Half day if worked less than (hours)</label><input type="number" id="cfgHalf" min="1" max="12" step="0.5"></div><div class="fld"><label>Weekly off</label><div style="display:flex;gap:16px;padding-top:9px"><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="cfgSat" style="width:auto;margin:0"> Saturday</label><label style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="cfgSun" style="width:auto;margin:0"> Sunday</label></div></div>
+ <div class="fld s2"><label for="cfgReasons">Check-out reasons (one per line)</label><textarea id="cfgReasons" rows="8" style="width:100%;padding:10px"></textarea><small>“Day over” is always added automatically.</small></div></div><p id="cfgMsg" class="pf-msg" style="margin-top:10px"></p><div class="punch-foot" style="padding:8px 0 0"><button class="btn" type="button" onclick="$('#cfgDlg').close()">Cancel</button><button class="btn a" type="button" onclick="saveCfg()">Save rules</button></div></div></dialog>
+<dialog id="noteDlg" class="quick-dialog hist-dlg" aria-labelledby="noteT"><div class="quick-top"><div><small>UPDATES FOR YOU</small><h3 id="noteT">Notifications</h3></div><button type="button" class="quick-close" onclick="$('#noteDlg').close()" aria-label="Close">×</button></div><div class="hist-body" id="noteB"></div></dialog>
+<dialog id="deptDlg" class="quick-dialog hist-dlg" style="width:min(900px,calc(100vw - 24px))" aria-labelledby="deptT"><div class="quick-top"><div><small>COMPANY STRUCTURE</small><h3 id="deptT">Departments and designations</h3></div><button type="button" class="quick-close" onclick="$('#deptDlg').close()" aria-label="Close">×</button></div><div class="hist-body" id="deptB"></div></dialog>
+<dialog id="ed" class="ed-dlg" aria-labelledby="edt">
+ <div class="ed-top"><div class="ed-ic" id="edIc">+</div><div><small>EMPLOYEE RECORD</small><h3 id="edt">Employee</h3></div><button type="button" class="quick-close" onclick="$('#ed').close()" aria-label="Close">×</button></div>
+ <div class="ed-body">
+  <section><h4>Basic details</h4><div class="fg">
+   <div class="fld s2" style="display:flex;align-items:center;gap:14px"><span id="edPh"></span><div><label for="edFile" class="btn" style="cursor:pointer;display:inline-block">Choose photo</label><input id="edFile" type="file" accept="image/*" hidden onchange="uploadPhoto(eid,this.files[0],true);this.value=''"><small id="edPhNote" style="display:block;margin-top:6px"></small></div></div>
+   <div class="fld s2"><label for="f1">Full name</label><input id="f1" placeholder="e.g. Aarav Kulkarni" autocomplete="off"></div>
+   <div class="fld"><label for="f2">Work email</label><input id="f2" type="email" placeholder="name@company.in"><small>They use this email to sign up.</small></div>
+   <div class="fld"><label for="f6">Phone</label><input id="f6" type="tel" placeholder="10-digit mobile number"></div>
+   <div class="fld"><label for="f3">Job title</label><input id="f3" list="desList" placeholder="e.g. Senior Developer"><datalist id="desList"></datalist></div>
+   <div class="fld"><label for="f4">Department</label><input id="f4" list="deptList" placeholder="Choose or type"><datalist id="deptList"></datalist></div>
+   <div class="fld"><label for="f15">Manager</label><input id="f15" placeholder="Reporting manager"></div>
+   <div class="fld"><label for="f5">City</label><input id="f5"></div>
+   <div class="fld s2"><label>Date of birth</label><input id="f14" type="hidden"><div class="dob"><select id="dobD" aria-label="Day" onchange="dobSet()"></select><select id="dobM" aria-label="Month" onchange="dobSet()"></select><select id="dobY" aria-label="Year" onchange="dobSet()"></select></div></div>
+  </div></section>
+  <section><h4>Salary and performance</h4><div class="fg">
+   <div class="fld"><label for="f7">Monthly salary (INR)</label><input id="f7" type="number" min="0" placeholder="0"></div>
+   <div class="fld"><label for="f8">Performance rating (1 to 5)</label><input id="f8" type="number" min="1" max="5" step="0.1"></div>
+   <div class="fld"><label for="f9">Current project</label><input id="f9"></div>
+   <div class="fld"><label for="f10">Quarterly goal progress (0 to 100)</label><input id="f10" type="number" min="0" max="100"></div>
+  </div></section>
+  <section><h4>Tasks</h4><div class="fg fg3">
+   <div class="fld"><label for="f11">Done</label><input id="f11" type="number" min="0"></div>
+   <div class="fld"><label for="f12">In progress</label><input id="f12" type="number" min="0"></div>
+   <div class="fld"><label for="f13">Overdue</label><input id="f13" type="number" min="0"></div>
+  </div></section>
+  <section><h4>Address and emergency contact</h4><div class="fg">
+   <div class="fld s2"><label for="f16">Home address</label><input id="f16"></div>
+   <div class="fld"><label for="f17">Emergency contact name</label><input id="f17"></div>
+   <div class="fld"><label for="f18">Emergency contact phone</label><input id="f18" type="tel"></div>
+  </div></section>
+  <section id="loginSec"><h4>Login access</h4>
+   <div id="loginNew"><label style="display:flex;gap:10px;align-items:center;cursor:pointer;font-size:13.5px;color:var(--ink)"><input type="checkbox" id="mkLogin" checked style="width:auto;margin:0"> Create a login for this employee now</label>
+    <div class="fld" style="margin-top:12px"><label for="mkPw">Temporary password (at least 8 characters)</label><div style="display:flex;gap:8px"><input id="mkPw" autocomplete="off" placeholder="Type one or tap Generate"><button type="button" class="btn" onclick="genPw()">Generate</button></div><small>Use capital and small letters, a number and a symbol, for example Temp@12345. “Generate” does this for you. Share it with the employee privately.</small><div style="margin-top:10px;display:flex;gap:10px;align-items:center"><button type="button" class="btn" onclick="testLogin()">Test login service</button><small id="tlMsg" style="margin:0"></small></div></div></div>
+   <div id="loginHas" hidden><span class="pill p-in">Has login</span> <button type="button" class="btn" style="margin-left:8px" onclick="hrReset()">Reset password</button></div></section>
+ </div>
+ <div class="ed-foot"><button class="btn r" id="fx" hidden>Mark as left</button><button class="btn" id="fc">Cancel</button><button class="btn a" id="fs">Save employee</button></div>
+</dialog>
+<dialog id="credDlg"><h3>Login created</h3><div id="credBody"></div><p><button class="btn a" onclick="copyCred()">Copy details</button> <button class="btn" onclick="$('#credDlg').close()">Done</button> <small id="credMsg"></small></p></dialog>
+<dialog id="pd"><div id="pb"></div><p><button class="btn" onclick="window.print()">Print</button> <button class="btn a" onclick="$('#pd').close()">Close</button></p></dialog>
+<script>
+// Paste your own values from Supabase (Connect button or Project Settings > API Keys). Use the publishable/anon key, never the secret/service_role key.
+const SUPABASE_URL='https://gfwykrbeuqrhgmkxjxxl.supabase.co', SUPABASE_KEY='sb_publishable_NFUG-o_r2C7wVPzIIdmzfw_UNLr8BN4';
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const WHY=typeof supabase==='undefined'?'The Supabase library did not load. Check your internet connection, turn off any ad blocker, then refresh.'
+ :!/^https:\/\/[a-z0-9-]+\.supabase\.co\/?$/i.test(SUPABASE_URL.trim())?'The project URL looks wrong. It must look like https://abcdxyz.supabase.co with nothing after .co. Yours is: '+SUPABASE_URL.trim().slice(0,90)
+ :SUPABASE_KEY.trim().length<=20?'The key is missing or too short.':'';
+const OK=!WHY,sb=OK?supabase.createClient(SUPABASE_URL.trim(),SUPABASE_KEY.trim()):null,SETUP_MSG='Setup not finished. '+WHY;
+const inr=n=>'₹'+Math.round(n).toLocaleString('en-IN'),tm=t=>t?new Date(t).toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit'}):'';
+const tday=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'});
+const hue=s=>[...String(s)].reduce((a,c)=>a+c.charCodeAt(0),0)%360;
+const av=n=>`<span class="av" style="background:hsl(${hue(n)} 45% 38%)">${esc(String(n).split(' ').map(x=>x[0]).slice(0,2).join(''))}</span>`;
+const LBL={in:'Working',brk:'On break',done:'Day complete',out:'Not checked in',leave:'On leave',missed:'No check-out'};
+let profs=[],runs=[],me={},emps=[],att=[],leaves=[],announcements=[],holidays=[],documents=[],tab='ov',eid=null,chan=null,mode='emp',qv='',dv='',sess=[],SESS_OK=true;
+const nm=id=>(emps.find(e=>e.id===id)||{}).full_name||'Unknown',mine=()=>emps.find(e=>e.user_id===me.id);
+const wait=(p,ms)=>Promise.race([p,new Promise((_,r)=>setTimeout(()=>r(new Error('timeout')),ms))]);
+function setMode(m){mode=m;$('#m1').classList.toggle('on',m==='emp');$('#m2').classList.toggle('on',m==='admin');$('#su').hidden=true;$('#sub').textContent=m==='admin'?'HR admins only. Admin accounts are set up by the owner.':'Sign in with the work email and password HR gave you. Forgot it? Use “Forgot password?” below, or ask HR.';$('#msg').textContent=''}
+async function diag(){try{const r=await wait(fetch(SUPABASE_URL.trim().replace(/\/$/,'')+'/auth/v1/health',{headers:{apikey:SUPABASE_KEY.trim()}}),8000);
+ return r.ok?'The project is reachable, so the sign-up email may be slow. Switch off Confirm email in Supabase, then try again.':'The project answered with an error ('+r.status+'). Check that the URL and key belong to the same project.'}
+ catch(e){return 'The project can’t be reached. Check the URL, check the project is not paused, and check your internet.'}}
+async function auth(kind){if(!OK){$('#msg').textContent=SETUP_MSG;return}
+ const email=$('#em').value.trim(),password=$('#pw').value,m=$('#msg'),bs=[$('#si'),$('#su')];
+ if(!email||password.length<6){m.style.color='var(--bad)';m.textContent='Enter your email and a password of at least 6 characters.';return}
+ bs.forEach(x=>x.disabled=true);m.style.color='var(--mute)';m.textContent='Working, please wait…';
+ try{const {data,error}=await wait(kind==='in'?sb.auth.signInWithPassword({email,password}):sb.auth.signUp({email,password}),15000);
+  m.style.color='var(--bad)';
+  if(error)m.textContent=error.message;
+  else if(kind==='up'&&!data.session){m.style.color='var(--ok)';m.textContent='Account created. Check your email to confirm it, then sign in. If no email comes, switch off Confirm email in Supabase.'}
+  else{m.textContent='';await boot(true)}
+ }catch(e){m.style.color='var(--bad)';m.textContent='No answer from Supabase. '+await diag()}
+ bs.forEach(x=>x.disabled=false)}
+$('#fpLink').onclick=e=>{e.preventDefault();const b=$('#fpBox');b.hidden=!b.hidden;if(!b.hidden)$('#fpEm').value=$('#em').value.trim()};
+const fpSay=(t,c)=>{const m=$('#fpMsg');m.style.color=c||'var(--mute)';m.textContent=t};
+$('#fpSend').onclick=async()=>{if(!OK)return fpSay(SETUP_MSG,'var(--bad)');const email=$('#fpEm').value.trim();if(!email)return fpSay('Enter your email first.','var(--bad)');
+ $('#fpSend').disabled=true;fpSay('Sending…');try{const {error}=await wait(sb.auth.resetPasswordForEmail(email),15000);if(error)fpSay(error.message,'var(--bad)');else{$('#fpStep2').hidden=false;fpSay('If this email has an account, a code is on its way. Check your inbox and spam.','var(--ok)')}}catch(e){fpSay('No answer from Supabase. Try again.','var(--bad)')}$('#fpSend').disabled=false};
+$('#fpGo').onclick=async()=>{const email=$('#fpEm').value.trim(),token=$('#fpCode').value.trim(),password=$('#fpPw').value;if(!token||password.length<6)return fpSay('Enter the code and a password of at least 6 characters.','var(--bad)');
+ $('#fpGo').disabled=true;fpSay('Updating…');try{const v=await wait(sb.auth.verifyOtp({email,token,type:'recovery'}),15000);if(v.error){fpSay(v.error.message,'var(--bad)')}else{const u=await wait(sb.auth.updateUser({password}),15000);await sb.auth.signOut();if(u.error)fpSay(u.error.message,'var(--bad)');else{$('#fpBox').hidden=true;$('#fpStep2').hidden=true;$('#fpCode').value=$('#fpPw').value='';$('#em').value=email;$('#pw').value='';const m=$('#msg');m.style.color='var(--ok)';m.textContent='Password changed. Please sign in with your new password.'}}}catch(e){fpSay('No answer from Supabase. Try again.','var(--bad)')}$('#fpGo').disabled=false};
+$('#si').onclick=()=>auth('in');$('#su').onclick=()=>auth('up');
+$('#so').onclick=async()=>{await sb.auth.signOut();if(chan)sb.removeChannel(chan);$('#app').hidden=true;$('#login').hidden=false;$('#dr').classList.remove('open')};
+async function boot(enforce){const {data:{session}}=await sb.auth.getSession();if(!session)return;
+ const {data:p}=await sb.from('profiles').select('role').eq('id',session.user.id).single();
+ me={id:session.user.id,email:session.user.email,admin:!!(p&&p.role==='admin')};
+ if(enforce&&(mode==='admin')!==me.admin){await sb.auth.signOut();const mm=$('#msg');mm.style.color='var(--bad)';mm.textContent=mode==='admin'?'This account is not an HR admin. Use the Employee login, or ask the owner to make you an admin.':'This is an HR admin account. Please use the Admin login.';return}
+ if(!me.admin){try{await sb.rpc('link_my_account')}catch(e){}}tab=me.admin?'ov':'my';$('#login').hidden=true;$('#app').hidden=false;await load();
+ if(chan)sb.removeChannel(chan);chan=sb.channel('live').on('postgres_changes',{event:'*',schema:'public',table:'attendance'},load).on('postgres_changes',{event:'*',schema:'public',table:'attendance_sessions'},load).on('postgres_changes',{event:'*',schema:'public',table:'notifications'},load).on('postgres_changes',{event:'*',schema:'public',table:'leave_requests'},load).on('postgres_changes',{event:'*',schema:'public',table:'announcements'},load).subscribe()}
+async function load(){try{await load0();await loadDaily();renderSide();render()}catch(err){console.error(err);const m=$('#main');if(m&&!m.innerHTML.trim())m.innerHTML='<div class="setup-note">Could not load data. Check your internet and refresh. '+esc(err.message)+'</div>'}}
+async function load0(){const [a,e,l,an,ho,doq,ss,cfgR,ntR,depR,desR]=await Promise.all([
+ sb.from('attendance').select('*').order('work_date',{ascending:false}).limit(800),
+ sb.from('employees').select('*').order('full_name'),
+ sb.from('leave_requests').select('*').order('created_at',{ascending:false}),
+ sb.from('announcements').select('*').order('pinned',{ascending:false}).order('created_at',{ascending:false}).limit(10),
+ sb.from('holidays').select('*').gte('holiday_date',tday()).order('holiday_date').limit(12),
+ sb.from('documents').select('*').order('created_at',{ascending:false}).limit(100),
+ sb.from('attendance_sessions').select('*').order('check_in',{ascending:false}).limit(4000),
+ sb.from('app_settings').select('*'),
+ (me.admin?Promise.resolve({data:[]}):sb.from('notifications').select('*').order('created_at',{ascending:false}).limit(40)),
+ sb.from('departments').select('*'),
+ sb.from('designations').select('*')
+ ]);
+ depRows=depR.error?[]:(depR.data||[]);desRows=desR.error?[]:(desR.data||[]);applyCfg(cfgR);notes=ntR.error?[]:(ntR.data||[]);(ho.data||[]).forEach(h=>holSet.add(h.holiday_date));att=a.data||[];emps=e.data||[];sess=ss.error?[]:(ss.data||[]);SESS_OK=!ss.error;leaves=l.data||[];
+ announcements=an.data||[];holidays=ho.data||[];documents=doq.data||[];
+ if(me.admin){const {data:pr}=await sb.from('payroll_runs').select('*');runs=pr||[];const {data:pp}=await sb.from('profiles').select('*');profs=pp||[]}
+ render()}
+function go(k){tab=k;pfDirty=false;document.body.classList.remove('sb-open');window.scrollTo(0,0);$('#dr').classList.remove('open');render()}
+const onLv=(id,d)=>leaves.some(l=>l.employee_id===id&&l.status==='approved'&&l.from_date<=d&&d<=l.to_date);
+function st(e){return statOn(e,tday())}
+const pill=e=>`<span class="pill p-${st(e)}">${LBL[st(e)]}</span>`,hrs=r=>r&&r.check_out?(new Date(r.check_out)-new Date(r.check_in))/36e5:0;
+const last7=()=>[6,5,4,3,2,1,0].map(i=>new Date(Date.now()-i*864e5).toLocaleDateString('en-CA',{timeZone:'Asia/Kolkata'}));
+const wd=d=>new Date(d+'T12:00:00').toLocaleDateString('en-IN',{weekday:'short'});
+const calc=e=>{const g=Number(e.monthly_salary)||0,pf=g*.06,pt=g>0?200:0,tds=g>60000?g*.05:0;return{g,pf,pt,tds,net:g-pf-pt-tds}};
+function render(){if(tab==='mp'&&pfDirty&&me&&!me.admin)return;const fa=document.activeElement&&document.activeElement.id==='adminAttSearch';$('#umail').textContent=me.email;$('#role').textContent=me.admin?'HR admin':'Employee';$('#uav').textContent=String(me.email||'?')[0].toUpperCase();
+ const T=me.admin?[['ov','Overview'],['em','Employees'],['aa','Attendance'],['lv','Leave'],['pr','Payroll'],['an','Announcements'],['ho','Holidays'],['dc','Documents'],['og','Org chart'],['dy','Word & Product']]:[['my','Home'],['at','Attendance'],['pf','Performance'],['lv','Leave'],['co','Company Hub'],['dc','Documents'],['mp','My Profile'],['ps','Payslip'],['og','Org chart'],['dy','Word & Product']];
+ const IC={"ov": "<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1.5\"/>", "em": "<circle cx=\"9\" cy=\"8\" r=\"3.5\"/><path d=\"M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5\"/><path d=\"M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .7 3.2 2.4 3.5 5.2\"/>", "aa": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>", "lv": "<rect x=\"3.5\" y=\"5\" width=\"17\" height=\"15.5\" rx=\"2.5\"/><path d=\"M3.5 10h17M8 3v4M16 3v4\"/>", "pr": "<rect x=\"3\" y=\"6\" width=\"18\" height=\"14\" rx=\"2.5\"/><path d=\"M3 10h18M16.5 15h1\"/>", "an": "<path d=\"M6 17v-6a6 6 0 0 1 12 0v6l1.5 2h-15z\"/><path d=\"M10 21.5h4\"/>", "ho": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4\"/>", "dc": "<path d=\"M6 3h8l4 4v14H6z\"/><path d=\"M14 3v4h4M9 13h6M9 17h6\"/>", "my": "<path d=\"M3.5 11 12 4l8.5 7M5.5 9.5V20h13V9.5\"/>", "at": "<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5l3 2\"/>", "pf": "<path d=\"M3 17l6-6 4 4 8-9\"/><path d=\"M15 6h6v6\"/>", "co": "<rect x=\"5\" y=\"3\" width=\"14\" height=\"18\" rx=\"2\"/><path d=\"M9 7h2M13 7h2M9 11h2M13 11h2M10 21v-4h4v4\"/>", "mp": "<circle cx=\"12\" cy=\"8\" r=\"4\"/><path d=\"M4.5 20.5c.8-4 3.8-6 7.5-6s6.7 2 7.5 6\"/>", "ps": "<path d=\"M6 3h12v18l-3-2-3 2-3-2-3 2z\"/><path d=\"M9 8h6M9 12h6\"/>"};$('#tabs').innerHTML=T.map(([k,l])=>`<button class="${tab===k?'on':''}" onclick="go('${k}')"${tab===k?' aria-current="page"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]||''}</svg>${l}</button>`).join('');$('#ptitle').textContent=(T.find(x=>x[0]===tab)||['','People Desk'])[1];
+ IC.og='<circle cx="12" cy="5" r="2.5"/><circle cx="5" cy="19" r="2.5"/><circle cx="19" cy="19" r="2.5"/><path d="M12 7.5V12M5 16.5V12h14v4.5"/>';IC.dy='<path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.5l-5.4 3 1.2-6-4.5-4.2 6.1-.7z"/>';
+ const views={og:vOrg,dy:vDaily,ov:vOv,em:vEm,aa:vAdminAttendance,lv:vLv,pr:vPr,my:()=>expBanner()+vMy(),at:vAt,pf:vPf,ps:vPs,co:vCompany,mp:vProfile,an:admAn,ho:admHo,dc:()=>me.admin?admDc():vMyDocs()};
+ $('#main').innerHTML=pgHead(tab)+(views[tab]||vMy)();updBell();if(fa){const el=$('#adminAttSearch');if(el){el.focus();el.setSelectionRange(el.value.length,el.value.length)}}}
+function vOv(){const A=emps.filter(e=>e.active),n=A.length||1,c={in:0,done:0,out:0,leave:0,brk:0,missed:0};A.forEach(e=>c[st(e)]++);
+ const pend=leaves.filter(l=>l.status==='pending').length,avg=(A.reduce((s,e)=>s+Number(e.rating||0),0)/n).toFixed(1);
+ const gp=Math.round(A.reduce((s,e)=>s+(e.goal_progress||0),0)/n),od=A.reduce((s,e)=>s+(e.tasks_overdue||0),0);
+ const a=c.in/n*100,b=a+(c.done+c.brk+c.missed)/n*100,k=b+c.leave/n*100,d=tday();
+ const wk=last7().map(x=>{const r=A.map(e=>workedH(e.id,x)).filter(h=>h>0);return[x,r.length?r.reduce((s,h)=>s+h,0)/r.length:0]});
+ const ev=[];A.forEach(e=>sessionsOf(e.id,d).forEach(x=>{ev.push([x.check_in,e.full_name+' checked in']);if(x.check_out)ev.push([x.check_out,e.full_name+' checked out'+(x.out_reason?' · '+x.out_reason:'')])}));ev.sort((x,y)=>new Date(y[0])-new Date(x[0]));
+ const dep=[...new Set(A.map(e=>e.department||'Other'))],mx=Math.max(...dep.map(x=>A.filter(e=>(e.department||'Other')===x).length),1);
+ return`${dailyHome()}<div class="stats"><div class="stat"><b>${A.length}</b><span>Total employees</span></div><div class="stat"><b>${c.in}</b><span>Working now</span></div><div class="stat"><b>${c.leave}</b><span>On leave today</span></div><div class="stat hl"><b>${pend}</b><span>Leave requests waiting</span></div><div class="stat"><b>${gp}%</b><span>Average goal progress</span></div><div class="stat"><b>${od}</b><span>Overdue tasks</span></div></div>
+ <div class="cols2"><div class="panel ringp"><div class="ring" style="background:conic-gradient(var(--ok) 0 ${a}%,#3A7BC8 ${a}% ${b}%,var(--acc) ${b}% ${k}%,var(--soft) ${k}% 100%)"><b>${Math.round((c.in+c.done+c.brk+c.missed)/n*100)}%</b></div><div><h3>Present today</h3><div class="bar"><span>Working</span>${c.in}</div><div class="bar"><span>On break</span>${c.brk}</div><div class="bar"><span>Day complete</span>${c.done+c.missed}</div><div class="bar"><span>On leave</span>${c.leave}</div><div class="bar"><span>Not checked in</span>${c.out}</div></div></div>
+ <div class="panel wkp"><h3>Average hours, last 7 days</h3>${barChart(wk.map(([x,h])=>[wd(x),h]))}</div>
+ <div class="panel"><h3>Top rated</h3>${[...A].sort((x,y)=>y.rating-x.rating).slice(0,4).map(e=>`<div class="row" onclick="openEmp('${e.id}')">${avE(e)}<div class="g">${esc(e.full_name)}<small>${esc(e.job_title)}</small></div><b>${e.rating}</b></div>`).join('')}</div></div>
+ <div class="cols"><div class="panel"><h3>Attendance today</h3>${A.map(e=>{const r=att.find(x=>x.employee_id===e.id&&x.work_date===d);return`<div class="row" onclick="openEmp('${e.id}')">${avE(e)}<div class="g">${esc(e.full_name)}<small>${esc(e.job_title)}</small></div><small>${r?tm(r.check_in):''}</small>${pill(e)}</div>`}).join('')}</div>
+ <div><div class="panel"><h3>People by department</h3>${dep.map(x=>{const q=A.filter(e=>(e.department||'Other')===x).length;return`<div class="bar"><span>${esc(x)}</span><i style="width:${q/mx*100}px"></i>${q}</div>`}).join('')}</div>
+ <div class="panel"><h3>Activity today</h3><div class="feed">${ev.slice(0,10).map(x=>`<div><time>${tm(x[0])}</time>${esc(x[1])}</div>`).join('')||'<div>No activity yet today.</div>'}</div></div></div></div>`}
+function rowsE(){return emps.filter(e=>e.active&&(!dv||e.department===dv)&&((e.full_name||'')+(e.job_title||'')).toLowerCase().includes(qv.toLowerCase())).map(e=>`<tr class="click" onclick="openEmp('${e.id}')"><td style="display:flex;gap:10px;align-items:center">${avE(e)}<span>${esc(e.full_name)}<br><small>${esc(e.job_title)}</small></span></td><td>${esc(e.department)}</td><td>${esc(e.city)}</td><td>${pill(e)}</td><td>${esc(e.project)}</td><td><div class="meter" style="width:80px"><i style="width:${e.goal_progress||0}%"></i></div></td><td>${e.user_id?'<span class="pill p-in">Has login</span>':'<span class="pill">No login yet</span>'}</td></tr>`).join('')||'<tr><td colspan="7">No one matches.</td></tr>'}
+function fil(){qv=$('#q').value;dv=$('#df').value;$('#tb').innerHTML=rowsE()}
+function waitHtml(){const w=profs.filter(p=>p.role!=='admin'&&!emps.some(e=>e.user_id===p.id));return w.length?`<div class="panel"><h3>New accounts waiting for an employee record</h3>${w.map(p=>`<div class="row" style="cursor:default"><div class="g">${esc(p.email)}<small>Signed up, but not linked to an employee yet</small></div><button class="btn a" onclick="addFor('${esc(p.email)}')">Add as employee</button></div>`).join('')}</div>`:''}
+function addFor(m){edit(null);$('#f2').value=m}
+function vEm(){const D=[...new Set(emps.map(e=>e.department).filter(Boolean))],gone=emps.filter(e=>!e.active);
+ return`<div class="pg-head"><div><h2>Employees</h2><p>${emps.filter(e=>e.active).length} active people. Select anyone to see their profile and attendance.</p></div><div class="pg-tools"><button class="btn" onclick="openDept()">Departments and designations</button><button class="btn a" onclick="edit(null)">+ Add employee</button></div></div><div class="tools"><input id="q" type="search" placeholder="Search name or role" value="${esc(qv)}" oninput="fil()" aria-label="Search"><select id="df" onchange="fil()" aria-label="Department"><option value="">All departments</option>${D.map(x=>`<option ${x===dv?'selected':''}>${esc(x)}</option>`).join('')}</select></div>
+ ${waitHtml()}<div class="panel tw"><table><thead><tr><th>Employee</th><th>Department</th><th>City</th><th>Status</th><th>Project</th><th>Goal</th><th>Login</th></tr></thead><tbody id="tb">${rowsE()}</tbody></table></div>
+ ${gone.length?`<div class="panel"><h3>Former employees</h3>${gone.map(e=>`<div class="row" onclick="edit('${e.id}')">${avE(e)}<div class="g">${esc(e.full_name)}<small>${esc(e.job_title)}</small></div><small>Click to restore</small><button class="btn r" style="padding:6px 12px;min-height:0;margin-left:10px" onclick="event.stopPropagation();delEmp('${e.id}')">Delete</button></div>`).join('')}</div>`:''}`}
+const tl=(e,r)=>{const o=[];if(st(e)==='leave')o.push(['All day','On approved leave']);sessionsOf(e.id,tday()).forEach(x=>{o.push([tm(x.check_in),'Checked in']);if(x.check_out)o.push([tm(x.check_out),'Checked out'+(x.out_reason?' · '+x.out_reason:'')+(x.out_note?' ('+x.out_note+')':'')])});return o.map(x=>`<div><time>${x[0]}</time>${esc(x[1])}</div>`).join('')||'<div>No activity yet today.</div>'};
+function profile(e,adm){const d=tday(),days=last7(),yr=String(new Date().getFullYear()),
+ taken=leaves.filter(l=>l.employee_id===e.id&&l.status==='approved'&&l.from_date.startsWith(yr)).reduce((s,l)=>s+Math.round((new Date(l.to_date)-new Date(l.from_date))/864e5)+1,0),tot=days.reduce((s,x)=>s+workedH(e.id,x),0);
+ const r=att.find(x=>x.employee_id===e.id&&x.work_date===d);
+ return`<div style="display:flex;gap:12px;align-items:center">${avE(e)}<div><h2 style="margin:0">${esc(e.full_name)}</h2>${esc(e.job_title)}, ${esc(e.department)}</div></div>
+ <p>${pill(e)} ${r?'checked in at '+tm(r.check_in)+(r.check_out?', out at '+tm(r.check_out):''):''}</p>
+ <div class="kv"><span>Email</span>${esc(e.email)}<span>Phone</span>${esc(e.phone)||'–'}<span>City</span>${esc(e.city)}<span>Joined</span>${e.joined||'–'}<span>Salary</span>${inr(e.monthly_salary)} a month<span>Leave taken</span>${taken} days this year<span>Hours (7 days)</span>${tot.toFixed(1)} h</div>
+ ${adm?pfAdminBlock(e)+docsBlock(e):''}
+ <h3>Hours worked, last 7 days</h3>${barChart(days.map(x=>[wd(x),workedH(e.id,x)]))}
+ <h3 style="margin-top:14px">Performance rating</h3><div class="meter"><i style="width:${e.rating/5*100}%"></i></div><small>${e.rating} out of 5</small>
+ <h3 style="margin-top:14px">Quarterly goal</h3><div class="meter"><i style="width:${e.goal_progress||0}%;background:var(--ok)"></i></div><small>${e.goal_progress||0}% complete on project ${esc(e.project)}</small>
+ <div class="kv"><span>Tasks done</span>${e.tasks_done||0}<span>In progress</span>${e.tasks_open||0}<span>Overdue</span>${e.tasks_overdue||0}<span>Leave balance</span>Casual ${e.casual_balance}, sick ${e.sick_balance}, earned ${e.earned_balance}</div>
+ <h3>Today</h3><div class="feed">${tl(e,r)}</div>
+ ${adm?`<p style="margin-top:16px"><button class="btn" onclick="edit('${e.id}')">Edit details</button><button class="btn" onclick="openAttHist('${e.id}')">Attendance history</button><button class="btn" onclick="slip('${e.id}')">Payslip</button></p>`:''}`}
+function openEmp(id){const e=emps.find(x=>x.id===id);if(!e)return;$('#dr').innerHTML=`<button class="close" onclick="$('#dr').classList.remove('open')" aria-label="Close">×</button>`+profile(e,me.admin);$('#dr').classList.add('open')}
+const noRec=()=>`<div class="panel"><h3>Your account isn’t linked yet</h3><p>You are signed in as <b>${esc(me.email)}</b>, but HR hasn’t added an employee record with this exact email. Ask HR to add it under Employees. Then tap Check again, and your attendance, performance and leave will appear here.</p><button class="btn a" onclick="boot()">Check again</button></div>`;
+function shortDate(d){if(!d)return'—';return new Date(d+'T12:00:00').toLocaleDateString('en-IN',{day:'2-digit',month:'short'})}
+function dateMonth(d){if(!d)return'';return new Date(d+'T12:00:00').toLocaleDateString('en-IN',{month:'short'})}
+function myAnnouncements(limit=4){return announcements.slice(0,limit).map(a=>`<div class="announcement"><div class="a-top"><strong>${esc(a.title)}</strong>${a.pinned?'<span class="pill p-approved">Pinned</span>':''}</div><p>${esc(a.body||'')}</p><small>${a.created_at?new Date(a.created_at).toLocaleDateString('en-IN',{day:'numeric',month:'short',year:'numeric'}):''}</small></div>`).join('')||'<div class="empty">No announcements have been published yet.</div>'}
+function myHolidays(limit=4){return holidays.slice(0,limit).map(h=>`<div class="holiday-item"><div class="holiday-date"><b>${new Date(h.holiday_date+'T12:00:00').getDate()}</b><small>${dateMonth(h.holiday_date)}</small></div><div style="flex:1"><strong>${esc(h.name)}</strong><br><small>${h.kind==='optional'?'Optional holiday':'Public holiday'}</small></div></div>`).join('')||'<div class="empty">No upcoming holidays listed yet.</div>'}
+function myDocs(){const m=mine();return documents.filter(d=>!d.employee_id||(m&&d.employee_id===m.id)).map(d=>`<div class="doc-row"><div class="doc-icon">DOC</div><div class="doc-info"><strong>${esc(d.title)}</strong><small>${esc(d.category||'Other')} · ${d.created_at?shortDate(d.created_at.slice(0,10)):''}</small></div><button class="btn" onclick="openDocument(decodeURIComponent('${encodeURIComponent(d.file_path||'')}'))">Open</button></div>`).join('')||'<div class="empty">Your HR documents will appear here when HR uploads them.</div>'}
+
+// ===== Multi check-in / check-out engine (sessions with reasons) =====
+// ===== v9: shift rules, monthly report, editable reasons, notifications, bank verification =====
+const CFG={start:'09:30',grace:15,half:4,weekoff:[0]},holSet=new Set();let notes=[],attView='day',repM='',repData=null;
+function applyCfg(r){const g={};(r.data||[]).forEach(x=>g[x.key]=x.value);if(g.attendance)Object.assign(CFG,g.attendance);
+ if(Array.isArray(g.reasons)&&g.reasons.length)REASONS.splice(0,REASONS.length,...g.reasons.filter(x=>x.n!==FINAL).map(x=>[x.n,x.i||'🕘']),[FINAL,'🏠'])}
+const fmtM=m=>m>=60?Math.floor(m/60)+'h '+(m%60)+'m':m+'m';
+function dayFlags(id,d){const i=dayInfo(id,d);if(!i.n)return{present:false,late:0,half:false,i};
+ const [h,m]=String(CFG.start).split(':').map(Number),f=new Date(i.first),st0=new Date(f);st0.setHours(h,m,0,0);
+ const by=Math.round((f-st0)/6e4),done=!i.open&&(d<tday()||i.last.out_reason===FINAL);
+ return{present:true,i,late:by>CFG.grace?by:0,half:done&&i.worked/36e5<CFG.half}}
+const flagChips=f=>(f.late?`<span class="pill p-missed" style="margin-left:6px">Late ${fmtM(f.late)}</span>`:'')+(f.half?`<span class="pill p-brk" style="margin-left:6px">Half day</span>`:'');
+function calcMonth(id,m){const [y,mo]=m.split('-').map(Number),last=new Date(y,mo,0).getDate(),t=tday();let wd=0,pr=0,late=0,half=0,lv=0,ab=0,ms=0;
+ for(let n=1;n<=last;n++){const d=m+'-'+String(n).padStart(2,'0');if(d>t)break;const off=CFG.weekoff.includes(new Date(d+'T12:00:00').getDay())||holSet.has(d),f=dayFlags(id,d);if(!off)wd++;
+  if(f.present){pr++;ms+=f.i.worked;if(f.late)late++;if(f.half)half++}else if(onLv(id,d))lv++;else if(!off&&d<t)ab++}
+ return{wd,pr,late,half,lv,ab,hrs:ms/36e5}}
+const monthCards=id=>{const c=calcMonth(id,ym());return`<div class="stats"><div class="stat"><b>${c.pr}</b><span>Days present this month</span></div><div class="stat"><b>${c.late}</b><span>Late arrivals</span></div><div class="stat"><b>${c.half}</b><span>Half days</span></div><div class="stat"><b>${c.hrs.toFixed(1)} h</b><span>Hours this month</span></div></div>`};
+// --- views switch + monthly report ---
+const attTabs=()=>`<div class="chips"><button class="chip${attView==='day'?' on':''}" onclick="setAttView('day')">Daily</button><button class="chip${attView==='rep'?' on':''}" onclick="setAttView('rep')">Monthly report</button></div>`;
+function setAttView(v){attView=v;render()}
+async function loadReport(m){repData={m,loading:1};const [y,mo]=m.split('-').map(Number),to=m+'-'+String(new Date(y,mo,0).getDate()).padStart(2,'0');
+ const [h,s]=await Promise.all([sb.from('holidays').select('holiday_date').gte('holiday_date',m+'-01').lte('holiday_date',to),sb.from('attendance_sessions').select('*').gte('work_date',m+'-01').lte('work_date',to).limit(10000)]);
+ (h.data||[]).forEach(x=>holSet.add(x.holiday_date));const ids=new Set(sess.map(x=>x.id));(s.data||[]).forEach(x=>{if(!ids.has(x.id))sess.push(x)});
+ repData={m,rows:emps.filter(e=>e.active).sort((a,b)=>String(a.full_name).localeCompare(b.full_name)).map(e=>({e,c:calcMonth(e.id,m)}))};if(attView==='rep')render()}
+function vReport(){const m=repM||ym(),hd=(p)=>`<div class="pg-head"><div><h2>Attendance</h2><p>${p}</p></div><div class="pg-tools">${attTabs()}<input type="month" value="${m}" max="${ym()}" onchange="repM=this.value||'';repData=null;render()" aria-label="Month"><button class="btn" onclick="exportRep()">Export CSV</button><button class="btn" onclick="openCfg()">Rules</button></div></div>`;
+ if(!repData||repData.m!==m){loadReport(m);return hd('Loading…')+'<div class="panel">Loading report…</div>'}if(repData.loading)return hd('Loading…')+'<div class="panel">Loading report…</div>';
+ return`${needSetup()}${hd('Month totals for payroll. Weekly offs and holidays are not counted as absent. Late = after '+CFG.start+' + '+CFG.grace+' min; half day = under '+CFG.half+' h.')}<div class="alist" style="overflow-x:auto"><table class="rt"><thead><tr><th>Employee</th><th>Working days</th><th>Present</th><th>Late</th><th>Half day</th><th>On leave</th><th>Absent</th><th>Total hours</th><th>Avg / day</th></tr></thead><tbody>${repData.rows.map(({e,c})=>`<tr><td><b>${esc(e.full_name)}</b><br><small style="color:var(--mute)">${esc(e.department||'')}</small></td><td>${c.wd}</td><td>${c.pr}</td><td>${c.late||'–'}</td><td>${c.half||'–'}</td><td>${c.lv||'–'}</td><td>${c.ab?`<b style="color:var(--bad)">${c.ab}</b>`:'–'}</td><td>${c.hrs.toFixed(1)}</td><td>${c.pr?(c.hrs/c.pr).toFixed(1):'–'}</td></tr>`).join('')}</tbody></table></div>`}
+function exportRep(){if(!repData||!repData.rows)return;const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"',r=[['Employee','Department','Working days','Present','Late','Half day','On leave','Absent','Total hours','Avg per day'].map(q).join(',')];
+ repData.rows.forEach(({e,c})=>r.push([e.full_name,e.department,c.wd,c.pr,c.late,c.half,c.lv,c.ab,c.hrs.toFixed(1),c.pr?(c.hrs/c.pr).toFixed(1):0].map(q).join(',')));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([r.join('\n')],{type:'text/csv'}));a.download='attendance-report-'+repData.m+'.csv';a.click()}
+// --- rules + reasons editor ---
+function openCfg(){$('#cfgStart').value=CFG.start;$('#cfgGrace').value=CFG.grace;$('#cfgHalf').value=CFG.half;$('#cfgSat').checked=CFG.weekoff.includes(6);$('#cfgSun').checked=CFG.weekoff.includes(0);$('#cfgReasons').value=REASONS.filter(r=>r[0]!==FINAL).map(r=>r[0]).join('\n');$('#cfgMsg').textContent='';$('#cfgDlg').showModal()}
+async function saveCfg(){const msg=$('#cfgMsg'),start=$('#cfgStart').value,grace=Math.max(0,+$('#cfgGrace').value||0),half=+$('#cfgHalf').value;
+ if(!start||!(half>0))return msg.textContent='Enter the start time and half-day hours.';
+ const names=[...new Set($('#cfgReasons').value.split('\n').map(x=>x.trim().slice(0,40)).filter(x=>x&&x!==FINAL))];if(!names.length)return msg.textContent='Add at least one reason.';
+ const old=Object.fromEntries(REASONS),reasons=names.map(n=>({n,i:old[n]||'🕘'})),weekoff=[$('#cfgSun').checked&&0,$('#cfgSat').checked&&6].filter(x=>x!==false);
+ msg.textContent='Saving…';const {error}=await sb.from('app_settings').upsert([{key:'attendance',value:{start,grace,half,weekoff}},{key:'reasons',value:reasons}]);
+ if(error)return msg.textContent='Could not save: '+error.message+' (run People_Desk_Setup.sql first)';$('#cfgDlg').close();repData=null;await load()}
+// --- notifications ---
+function updBell(){const b=$('#bellBtn');if(!b)return;b.style.display=me&&me.admin?'none':'';const n=notes.filter(x=>!x.read).length,k=$('#bellN');k.textContent=n;k.classList.toggle('bad',n>0)}
+function openNotes(){$('#noteB').innerHTML=notes.length?notes.map(n=>`<div class="nt${n.read?'':' new'}"><b>${esc(n.title)}</b>${n.body?`<div style="color:var(--mute);font-size:13px">${esc(n.body)}</div>`:''}<small style="color:var(--mute)">${new Date(n.created_at).toLocaleString('en-IN',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})}</small></div>`).join(''):'<div class="empty" style="padding:24px;text-align:center;color:var(--mute)">No notifications yet.</div>';$('#noteDlg').showModal();
+ if(notes.some(x=>!x.read)&&mine())sb.from('notifications').update({read:true}).eq('employee_id',mine().id).eq('read',false).then(()=>{notes.forEach(x=>x.read=true);updBell()})}
+const notify=(rows)=>sb.from('notifications').insert(rows);
+// --- bank verification ---
+async function verifyBank(id){const {error}=await sb.from('employees').update({bank_verified:true,bank_verified_at:new Date().toISOString()}).eq('id',id);if(error)return alert(error.message);await notify({employee_id:id,title:'Bank details verified',body:'HR has verified your bank details.'});await load();openEmp(id)}
+
+// ===== Module 2: departments, designations, profile photos =====
+let depRows=[],desRows=[];
+const uniq=a=>[...new Set(a.map(x=>String(x||'').trim()).filter(Boolean))].sort((x,y)=>x.localeCompare(y));
+const deptNames=()=>uniq([...depRows.map(x=>x.name),...emps.map(e=>e.department)]);
+const desNames=()=>uniq([...desRows.map(x=>x.name),...emps.map(e=>e.job_title)]);
+const avE=e=>e&&e.photo_url?`<span class="av" style="background:#dfe7f3 url('${esc(e.photo_url)}') center/cover"></span>`:av(e?e.full_name:'+');
+const MT=k=>k==='dept'?['departments','department']:['designations','job_title'];
+function openDept(){drawDept();$('#deptDlg').showModal()}
+function drawDept(){const cnt=(c,n)=>emps.filter(e=>e.active&&String(e[c]||'').trim()===n).length,
+ btn=(cls,k,n,fn,t)=>`<button class="btn ${cls}" style="padding:5px 10px;min-height:0;font-size:12px" data-n="${esc(n)}" onclick="${fn}('${k}',this.dataset.n)">${t}</button>`,
+ block=(title,names,c,k)=>`<div class="panel" style="margin:0"><h3>${title}</h3><div style="display:flex;gap:8px;margin:10px 0 6px"><input id="new_${k}" maxlength="60" placeholder="Add new" onkeydown="if(event.key==='Enter')addMaster('${k}')"><button class="btn a" onclick="addMaster('${k}')">Add</button></div>${names.map(n=>`<div class="row" style="gap:6px"><div class="g">${esc(n)}<small>${cnt(c,n)} employee${cnt(c,n)===1?'':'s'}</small></div>${k==='dept'&&cnt(c,n)?btn('','dept',n,'viewDept','View'):''}${btn('',k,n,'renMaster','Rename')}${btn('r',k,n,'delMaster','Delete')}</div>`).join('')||'<small>None yet.</small>'}</div>`;
+ $('#deptB').innerHTML=`<div class="fg">${block('Departments',deptNames(),'department','dept')}${block('Designations',desNames(),'job_title','des')}</div>`}
+async function addMaster(k){const n=$('#new_'+k).value.trim();if(!n)return;const {error}=await sb.from(MT(k)[0]).insert({name:n.slice(0,60)});if(error&&!/duplicate|unique/i.test(error.message))return alert(error.message);await load();drawDept()}
+async function renMaster(k,old){const v=prompt('Rename “'+old+'” to:',old);if(!v||!v.trim()||v.trim()===old)return;const nn=v.trim().slice(0,60),[tb,col]=MT(k);
+ const a=await sb.from(tb).insert({name:nn});if(a.error&&!/duplicate|unique/i.test(a.error.message))return alert(a.error.message);
+ const u=await sb.from('employees').update({[col]:nn}).eq(col,old);if(u.error)return alert(u.error.message);
+ await sb.from(tb).delete().eq('name',old);await load();drawDept()}
+async function delMaster(k,n){const [tb,col]=MT(k);if(emps.some(e=>String(e[col]||'').trim()===n))return alert('“'+n+'” is still used by some employees (including former ones). Move them to another one first.');
+ if(!confirm('Delete “'+n+'”?'))return;const {error}=await sb.from(tb).delete().eq('name',n);if(error)return alert(error.message);await load();drawDept()}
+function viewDept(k,n){$('#deptDlg').close();dv=n;go('em')}
+function resizeImg(file,max){return new Promise((res,rej)=>{const i=new Image(),u=URL.createObjectURL(file);i.onload=()=>{const s=Math.min(1,max/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=Math.round(i.width*s);c.height=Math.round(i.height*s);c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res(b):rej(new Error('Could not read the image')),'image/jpeg',.85)};i.onerror=()=>rej(new Error('Please choose a JPG, PNG or WebP image.'));i.src=u})}
+async function uploadPhoto(empId,file,asAdmin){if(!file||!empId)return;if(!/^image\//.test(file.type))return alert('Please choose an image file.');
+ try{const b=await resizeImg(file,320),path=empId+'/'+Date.now()+'.jpg',up=await sb.storage.from('avatars').upload(path,b,{contentType:'image/jpeg'});if(up.error)throw up.error;
+  const url=sb.storage.from('avatars').getPublicUrl(path).data.publicUrl,r=asAdmin?await sb.from('employees').update({photo_url:url}).eq('id',empId):await sb.rpc('set_my_photo',{p_url:url});if(r.error)throw r.error;
+  pfFlash='Photo updated.';await load();if(asAdmin&&$('#edPh'))$('#edPh').innerHTML=avE(emps.find(x=>x.id===empId))}
+ catch(e){alert('Could not upload the photo: '+(e.message||e)+'\nIf this is the first time, run People_Desk_Setup.sql in Supabase.')}}
+
+// ===== Employee documents: ID proofs (employee) + warning letters etc. (HR) =====
+const EMP_CATS=['Bank details','Offer letter','Appointment letter','Relieving letter','Experience letter','Passport','Aadhaar card','PAN card','Driving licence','Voter ID','Address proof','Education certificate','Other'],EXPIRY_CATS=['Passport','Driving licence'],HR_CATS=['Warning letter','Offer letter','Appointment letter','Relieving letter','Experience letter','Contract','Appraisal letter','Payslip','Tax form','Policy','Bank details','Passport','Aadhaar card','PAN card','Driving licence','Voter ID','Address proof','Education certificate','Other'];
+const docRow=(x,canDel,adm)=>`<div class="row" style="gap:10px"><div class="g">${esc(x.title)}<small>${esc(x.category)} · ${x.uploaded_by==='employee'?'uploaded by employee':'added by HR'} · ${admDateOf(x.created_at)}</small></div>${x.category==='Warning letter'?'<span class="pill p-missed">Warning</span>':''}<button class="btn" style="padding:6px 12px;min-height:0" data-p="${esc(x.file_path)}" onclick="openDocument(this.dataset.p)">Open</button>${canDel?`<button class="btn r" style="padding:6px 12px;min-height:0" onclick="delDocX(${x.id},'${x.employee_id}',${adm})">Delete</button>`:''}</div>`;
+const docsOf=id=>documents.filter(x=>x.employee_id===id).sort((a,b)=>new Date(b.created_at)-new Date(a.created_at));
+function docsForm(pre,cats,adm,empId,hint){return`<div class="fg" style="margin-top:12px"><div class="fld"><label for="${pre}c">Document type</label><select id="${pre}c" onchange="expToggle('${pre}')">${cats.map(c=>`<option>${c}</option>`).join('')}</select></div><div class="fld"><label for="${pre}t">Title (optional)</label><input id="${pre}t" maxlength="80" placeholder="e.g. Aadhaar front and back"></div><div class="fld" id="${pre}xw" hidden><label for="${pre}x">Expiry date <i class="rq">*</i></label><input id="${pre}x" type="date"></div><div class="fld s2"><label for="${pre}f">File (PDF, JPG, PNG or Word, up to 10 MB)</label><input id="${pre}f" type="file" accept=".pdf,.doc,.docx,image/*"></div></div><div class="pf-bar" style="margin-top:14px;padding-top:14px"><button class="btn a" id="${pre}b" onclick="submitDoc('${pre}','${empId}',${adm})">Upload document</button><p class="pf-msg" id="${pre}m">${hint}</p></div>`}
+async function submitDoc(pre,empId,adm){const f=$('#'+pre+'f').files[0],b=$('#'+pre+'b'),m=$('#'+pre+'m');if(!f){m.className='pf-msg bad';return m.textContent='Choose a file first.'}
+ b.disabled=true;m.className='pf-msg';m.textContent='Uploading…';const cat0=$('#'+pre+'c').value,ex0=$('#'+pre+'x')?$('#'+pre+'x').value:'';if(EXPIRY_CATS.includes(cat0)&&!ex0){b.disabled=false;m.className='pf-msg bad';return m.textContent='Enter the expiry date for this document.'}const r=await uploadDocFor(empId,f,$('#'+pre+'t').value.trim(),cat0,!adm,ex0);b.disabled=false;if(r){m.className='pf-msg bad';m.textContent=r}}
+async function uploadDocFor(empId,file,title,cat,byEmp,expiry){
+ if(file.size>10*1048576)return'This file is larger than 10 MB.';if(!/\.(pdf|jpe?g|png|webp|docx?)$/i.test(file.name))return'Allowed files: PDF, JPG, PNG, WebP or Word.';
+ const path=empId+'/'+(byEmp?'self/':'')+Date.now()+'-'+file.name.replace(/[^\w.\-]/g,'_'),up=await sb.storage.from('documents').upload(path,file);if(up.error)return up.error.message+' (run People_Desk_Setup.sql if this is the first time)';
+ const ins=await sb.from('documents').insert({employee_id:empId,title:title||cat,category:cat,file_path:path,uploaded_by:byEmp?'employee':'hr',expiry_date:expiry||null});
+ if(ins.error){await sb.storage.from('documents').remove([path]);return ins.error.message+' (run People_Desk_Setup.sql if this is the first time)'}
+ if(!byEmp)await notify({employee_id:empId,title:cat==='Warning letter'?'A warning letter was added':'New document from HR',body:title||cat});
+ if(byEmp)pfFlash='Document uploaded.';await load();if(!byEmp)openEmp(empId);return''}
+async function delDocX(id,empId,adm){const x=documents.find(y=>y.id===id);if(!x||!confirm('Delete “'+x.title+'”?'))return;await sb.storage.from('documents').remove([x.file_path]);const {error}=await sb.from('documents').delete().eq('id',id);if(error)return alert(error.message);await load();if(adm&&empId)openEmp(empId)}
+const docsPanel=m=>`<div class="panel" style="margin-top:18px"><h3>My documents</h3><small>Documents HR has added for you.</small><div style="margin-top:12px">${docsOf(m.id).map(x=>docRow(x,x.uploaded_by==='employee',false)).join('')||'<div class="empty" style="padding:16px;color:var(--mute)">No documents yet.</div>'}</div></div>`;
+function vMyDocs(){const m=mine();if(!m)return noRec();
+ const all=docsOf(m.id),hr=all.filter(x=>x.uploaded_by!=='employee'),old=all.filter(x=>x.uploaded_by==='employee'),co=documents.filter(x=>!x.employee_id),none=t=>'<div class="empty" style="padding:16px;color:var(--mute)">'+t+'</div>';
+ return`<div class="panel"><h3>My documents</h3><small>Documents HR has added for you, such as your offer letter, appointment letter, passport, bank details or a warning letter. Only HR can add or change documents. If something is missing or wrong, please ask HR. You get a notification when HR adds one.</small><div style="margin-top:12px">${hr.map(x=>docRow(x,false,false)).join('')||none('Nothing added for you yet.')}</div></div>
+ ${expiryPanel(all)}
+ <div class="panel"><h3>Company documents</h3><small>Policies and handbooks shared with everyone.</small><div style="margin-top:12px">${co.map(x=>docRow(x,false,false)).join('')||none('No company documents yet.')}</div></div>
+ ${old.length?`<div class="panel"><h3>Files you uploaded earlier</h3><small>Only you can open these. You can delete them, but new uploads are done by HR.</small><div style="margin-top:12px">${old.map(x=>docRow(x,true,false)).join('')}</div></div>`:''}`}
+const docsBlock=e=>`<h3>Documents</h3><div>${docsOf(e.id).map(x=>docRow(x,true,true)).join('')||'<small>No documents yet.</small>'}</div><details style="margin-top:12px"><summary class="btn" style="display:inline-block;cursor:pointer">+ Upload document</summary>${docsForm('ad',HR_CATS,true,e.id,'The employee is notified and can open it from their Documents tab. Only HR can add documents.')}</details>`;
+
+const REASONS=[['Lunch break','🍽️'],['Namaz / Prayer','🕌'],['Meeting','👥'],['Tea / Coffee','☕'],['Personal work','🧑‍💼'],['Medical','🩺'],['Client visit','🚗'],['Other','✏️'],['Day over','🏠']],FINAL='Day over';
+const rIcon=r=>(REASONS.find(x=>x[0]===r)||[0,'•'])[1];
+const reasonChip=r=>r?`<span class="rchip">${rIcon(r)} ${esc(r)}</span>`:'';
+const fmtH=ms=>{const m=Math.floor(Math.max(0,ms)/6e4);return Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m'};
+function sessionsOf(id,d){let s=sess.filter(x=>x.employee_id===id&&x.work_date===d);
+ if(!s.length){const r=att.find(x=>x.employee_id===id&&x.work_date===d);if(r&&r.check_in)s=[{id:'legacy',employee_id:id,work_date:d,check_in:r.check_in,check_out:r.check_out,out_reason:r.check_out?FINAL:null,legacy:true}]}
+ return s.slice().sort((a,b)=>new Date(a.check_in)-new Date(b.check_in))}
+function dayInfo(id,d){const s=sessionsOf(id,d),live=d===tday();let worked=0,brk=0;
+ s.forEach((x,i)=>{const end=x.check_out?new Date(x.check_out):(live?new Date():new Date(x.check_in));worked+=end-new Date(x.check_in);const n=s[i+1];if(x.check_out&&n)brk+=new Date(n.check_in)-new Date(x.check_out)});
+ const last=s[s.length-1]||null;
+ return{s,worked,brk,last,n:s.length,open:!!(last&&!last.check_out&&live),missed:!!(last&&!last.check_out&&!live),first:s[0]?s[0].check_in:null,lastOut:(last&&last.check_out)||null}}
+const workedH=(id,d)=>dayInfo(id,d).worked/36e5;
+function statOn(e,d){const i=dayInfo(e.id,d);if(!i.n)return onLv(e.id,d)?'leave':'out';if(i.open)return'in';if(i.missed)return'missed';return d===tday()&&i.last.out_reason!==FINAL?'brk':'done'}
+const liveEl=(id,d)=>`<span class="live" data-e="${id}" data-d="${d}">${fmtH(dayInfo(id,d).worked)}</span>`;
+function updLive(){document.querySelectorAll('.live').forEach(el=>el.textContent=fmtH(dayInfo(el.dataset.e,el.dataset.d).worked))}
+function dayBar(s){const lo=360,span=960,pos=t=>{const x=new Date(t);return Math.min(span,Math.max(0,x.getHours()*60+x.getMinutes()-lo))/span*100};
+ return`<div class="dbar">${s.map(x=>{const a=pos(x.check_in),b=x.check_out?pos(x.check_out):(x.work_date===tday()?pos(new Date()):a);return`<i style="left:${a}%;width:${Math.max(.8,b-a)}%"></i>`}).join('')}</div><div class="dbar-scale"><span>6 am</span><span>10 am</span><span>2 pm</span><span>6 pm</span><span>10 pm</span></div>`}
+function tlHtml(s){if(!s.length)return'<div class="empty" style="padding:16px;text-align:center;color:var(--mute)">No attendance activity.</div>';
+ return`<div class="tline">`+s.map((x,i)=>{const p=s[i-1],live=!x.check_out&&x.work_date===tday();
+  let h=`<div class="tl-it in"><i></i><b>Checked in</b><span class="t">${tm(x.check_in)}</span>${p&&p.check_out?`<small>Back after ${fmtH(new Date(x.check_in)-new Date(p.check_out))}</small>`:''}</div>`;
+  if(x.check_out)h+=`<div class="tl-it out"><i></i><b>Checked out</b><span class="t">${tm(x.check_out)}</span>${reasonChip(x.out_reason)}${x.out_note?`<em>“${esc(x.out_note)}”</em>`:''}<small>Worked ${fmtH(new Date(x.check_out)-new Date(x.check_in))} in this stretch</small></div>`;
+  else if(live)h+=`<div class="tl-it live"><i></i><b>Working now</b><small>${fmtH(Date.now()-new Date(x.check_in))} so far</small></div>`;
+  else h+=`<div class="tl-it miss"><i></i><b>No check-out recorded</b></div>`;
+  return h}).join('')+`</div>`}
+const needSetup=()=>SESS_OK?'':`<div class="setup-note"><b>One-time database setup needed.</b> Run <code>People_Desk_Setup.sql</code> in Supabase → SQL Editor to turn on multiple check-ins and check-outs with reasons. Until then only each day’s first check-in is shown.</div>`;
+function punchBtn(m){const i=dayInfo(m.id,tday());return i.open?`<button class="btn r punch" onclick="askOut()">Check out</button>`:`<button class="btn g punch" onclick="doIn()">${i.n?'Check in again':'Check in'}</button>`}
+async function rpcPunch(n,args){const {error}=await sb.rpc(n,args||{});if(error){alert((/function|schema cache|does not exist/i.test(error.message)?'Attendance setup is not finished. Run People_Desk_Setup.sql in the Supabase SQL Editor first.\n\n':'')+error.message);return false}await load();return true}
+const doIn=()=>rpcPunch('punch_in');
+let pSel='';
+function drawReasons(){$('#rgrid').innerHTML=REASONS.map(([r,i])=>`<button type="button" class="rbtn${r===FINAL?' final':''}${pSel===r?' on':''}" data-r="${r}" onclick="pickReason(this.dataset.r)"><span>${i}</span>${r===FINAL?'Day over · going home':r}</button>`).join('')}
+function pickReason(r){pSel=r;drawReasons();$('#punchErr').textContent='';$('#punchNote').placeholder=r==='Other'?'Tell us the reason (required)':'Add a note (optional)'}
+function askOut(){pSel='';$('#punchNote').value='';$('#punchNote').placeholder='Add a note (optional)';$('#punchErr').textContent='';drawReasons();$('#punchDlg').showModal()}
+async function confirmOut(){const note=$('#punchNote').value.trim();if(!pSel){$('#punchErr').textContent='Please choose a reason.';return}if(pSel==='Other'&&!note){$('#punchErr').textContent='Please add a short note for “Other”.';$('#punchNote').focus();return}
+ const b=$('#punchGo');b.disabled=true;const ok=await rpcPunch('punch_out',{p_reason:pSel,p_note:note||null});b.disabled=false;if(ok)$('#punchDlg').close()}
+
+// ----- history (used by admin + employee) -----
+function histDates(id){const s=new Set();sess.forEach(x=>x.employee_id===id&&s.add(x.work_date));att.forEach(x=>x.employee_id===id&&x.check_in&&s.add(x.work_date));return[...s].sort().reverse()}
+function histHtml(id,lim,openFirst){const ds=histDates(id).slice(0,lim||45);
+ return ds.map((d,n)=>{const i=dayInfo(id,d),rs=[...new Set(i.s.map(x=>x.out_reason).filter(r=>r&&r!==FINAL))];
+  return`<details class="hday"${openFirst&&n===0?' open':''}><summary><span>${admFd(d,{weekday:'short',day:'numeric',month:'short'})}</span><span class="hd-time">${tm(i.first)} – ${i.lastOut?tm(i.lastOut):(i.open?'working':'—')}</span><span>${d===tday()?liveEl(id,d):fmtH(i.worked)}</span><span class="hd-r">${flagChips(dayFlags(id,d))}${rs.map(reasonChip).join('')}</span></summary><div class="hd-body">${dayBar(i.s)}${tlHtml(i.s)}</div></details>`}).join('')||'<div class="empty" style="padding:22px;text-align:center;color:var(--mute)">No attendance records yet.</div>'}
+function openAttHist(id){const e=emps.find(x=>x.id===id);if(!e)return;const ds=histDates(id),tot=ds.reduce((s,d)=>s+dayInfo(id,d).worked,0),brk=ds.reduce((s,d)=>s+dayInfo(id,d).brk,0),pun=ds.reduce((s,d)=>s+dayInfo(id,d).n,0);
+ $('#histT').textContent=e.full_name;$('#histS').textContent=(e.job_title||'')+(e.department?' · '+e.department:'');
+ $('#histB').innerHTML=`<div class="mini" style="margin:0 0 16px"><div><b>${ds.length}</b><small>Days recorded</small></div><div><b>${ds.length?fmtH(tot/ds.length):'—'}</b><small>Average per day</small></div><div><b>${fmtH(brk)}</b><small>Total time on breaks</small></div><div><b>${pun}</b><small>Total check-ins</small></div></div>`+histHtml(id,45,true);
+ $('#histDlg').showModal()}
+
+// ----- admin attendance page -----
+let attDate='',attF='all',attQ='',attOpen={};
+const ATT_ORDER={in:0,brk:1,missed:2,done:3,out:4,leave:5};
+function attData(){const d=attDate||tday();return emps.filter(e=>e.active).map(e=>({e,i:dayInfo(e.id,d),k:statOn(e,d)})).sort((a,b)=>ATT_ORDER[a.k]-ATT_ORDER[b.k]||String(a.e.full_name).localeCompare(String(b.e.full_name)))}
+function attRowHtml({e,i,k},d){
+ const sub=k==='brk'?`<small class="since">${rIcon(i.last.out_reason)} ${esc(i.last.out_reason||'Out')} · since ${tm(i.last.check_out)}</small>`:k==='in'?`<small class="since">Working since ${tm(i.last.check_in)}</small>`:k==='done'&&i.lastOut?`<small class="since">Left at ${tm(i.lastOut)}</small>`:'';
+ return`<div class="aw${attOpen[e.id]?' open':''}" id="aw-${e.id}"><div class="ar" onclick="toggleAtt('${e.id}')"><div class="who">${avE(e)}<div><b>${esc(e.full_name)}</b><small>${esc(e.department||'—')}${e.email?' · '+esc(e.email):''}</small></div></div><div><span class="pill p-${k}">${LBL[k]}</span>${flagChips(dayFlags(e.id,d))}${sub}</div><div class="c-in">${i.first?tm(i.first):'—'}</div><div class="c-out">${i.lastOut&&k!=='in'?tm(i.lastOut):'—'}</div><div class="c-w">${i.n?liveEl(e.id,d):'—'}</div><div class="c-pun">${i.n?i.n+(i.n===1?' check-in':' check-ins'):'—'}</div><div class="chev">›</div></div>
+ <div class="ad"><div><h4>Check-in and check-out log</h4>${tlHtml(i.s)}</div><div><h4>Day at a glance</h4>${dayBar(i.s)}<div class="mini"><div><b>${i.n?liveEl(e.id,d):'—'}</b><small>Worked</small></div><div><b>${i.n?fmtH(i.brk):'—'}</b><small>On breaks</small></div><div><b>${i.n}</b><small>Check-ins</small></div></div><div class="ad-actions"><button class="btn" onclick="openAttHist('${e.id}')">Full attendance history</button>${k==='in'&&i.last.id!=='legacy'?`<button class="btn r" style="margin-left:8px" onclick="hrClose(${i.last.id},'${e.id}')">Check out now (HR)</button>`:''}</div></div></div></div>`}
+function attListHtml(){const d=attDate||tday(),q=attQ.toLowerCase();
+ const R=attData().filter(x=>(attF==='all'||x.k===attF)&&((x.e.full_name||'')+' '+(x.e.department||'')+' '+(x.e.email||'')).toLowerCase().includes(q));
+ return`<div class="ar hd"><div>Employee</div><div>Status</div><div class="c-in">First in</div><div class="c-out">Last out</div><div class="c-w">Worked</div><div class="c-pun">Activity</div><div></div></div>`+(R.map(x=>attRowHtml(x,d)).join('')||'<div class="empty" style="margin:18px;padding:24px;text-align:center;color:var(--mute)">No employees match.</div>')}
+async function hrClose(id,eid){if(!confirm('Check this employee out now?'))return;const now=new Date().toISOString(),{error}=await sb.from('attendance_sessions').update({check_out:now,out_reason:'Closed by HR'}).eq('id',id);if(error)return alert(error.message);await sb.from('attendance').update({check_out:now}).eq('employee_id',eid).eq('work_date',tday());load()}
+function toggleAtt(id){attOpen[id]=!attOpen[id];$('#aw-'+id).classList.toggle('open',!!attOpen[id])}
+function onAttSearch(v){attQ=v;$('#attList').innerHTML=attListHtml()}
+function setAttF(k){attF=k;render()}
+function exportAtt(){const d=attDate||tday(),q=s=>'"'+String(s??'').replace(/"/g,'""')+'"',rows=[['Employee','Department','Date','Check in','Check out','Duration','Reason','Note'].map(q).join(',')];
+ emps.filter(e=>e.active).forEach(e=>{const s=sessionsOf(e.id,d);if(!s.length)rows.push([e.full_name,e.department,d,'','','','Not checked in',''].map(q).join(','));s.forEach(x=>rows.push([e.full_name,e.department,d,tm(x.check_in),x.check_out?tm(x.check_out):'',x.check_out?fmtH(new Date(x.check_out)-new Date(x.check_in)):'',x.out_reason||'',x.out_note||''].map(q).join(',')))});
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'}));a.download='attendance-'+d+'.csv';a.click()}
+function vAdminAttendance(){if(attView==='rep')return vReport();const d=attDate||tday(),R=attData(),c=k=>R.filter(x=>x.k===k).length,pr=R.filter(x=>x.i.n),tot=pr.reduce((s,x)=>s+x.i.worked,0);
+ const chips=[['all','All',R.length],['in','Working',c('in')],['brk','On break',c('brk')],['done','Day complete',c('done')],['missed','No check-out',c('missed')],['out','Not checked in',c('out')],['leave','On leave',c('leave')]].filter(x=>x[0]==='all'||x[2]||attF===x[0]);
+ return`${needSetup()}<div class="pg-head"><div><h2>Attendance</h2><p>${admFd(d)}${d===tday()?' · updating live':''}. Every check-in, check-out and the reason behind it.</p></div><div class="pg-tools">${attTabs()}<input type="date" id="attD" value="${d}" max="${tday()}" onchange="attDate=(this.value&&this.value!==tday())?this.value:'';render()" aria-label="Date"><button class="btn" onclick="exportAtt()">Export CSV</button><button class="btn" onclick="openCfg()">Rules</button></div></div>
+ <div class="stats"><div class="stat hl"><b>${c('in')}</b><span>Working now</span></div><div class="stat"><b>${c('brk')}</b><span>On a break</span></div><div class="stat"><b>${pr.length} / ${R.length}</b><span>Checked in at least once</span></div><div class="stat"><b>${pr.length?fmtH(tot/pr.length):'—'}</b><span>Average worked per person</span></div></div>
+ <div class="tools-row"><div class="chips">${chips.map(([k,l,n])=>`<button class="chip${attF===k?' on':''}" onclick="setAttF('${k}')">${l}<b>${n}</b></button>`).join('')}</div><input id="adminAttSearch" type="search" placeholder="Search name or department" value="${esc(attQ)}" oninput="onAttSearch(this.value)" aria-label="Search employees"></div>
+ <div class="alist" id="attList">${attListHtml()}</div>`}
+function vMy(){const m=mine();if(!m)return noRec();
+ const d=tday(),r=att.find(x=>x.employee_id===m.id&&x.work_date===d),wkh=last7().reduce((s,x)=>s+workedH(m.id,x),0),bal=Number(m.casual_balance||0)+Number(m.sick_balance||0)+Number(m.earned_balance||0),h=new Date().getHours(),hi=h<12?'Good morning':h<17?'Good afternoon':'Good evening',S=st(m);
+ const btn=punchBtn(m);
+ const initials=String(m.full_name||'Employee').split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase();
+ return`${dailyHome()}${profileNudge(m)}<section class="hero"><div><div style="font-size:12px;color:#cbd8ff;font-weight:700;margin-bottom:8px">EMPLOYEE SELF-SERVICE</div><h2>${hi}, ${esc((m.full_name||'there').split(' ')[0])} 👋</h2><p>Here's your workday at a glance. Have a great day!</p></div><div class="hero-date"><div style="font-size:25px;font-weight:800">${new Date().toLocaleDateString('en-IN',{day:'numeric'})}</div>${new Date().toLocaleDateString('en-IN',{weekday:'long',month:'long',year:'numeric'})}<div style="margin-top:10px"><span class="pill p-${S}">${LBL[S]}</span></div></div></section>
+ <div class="quick-grid"><button class="quick" onclick="go('at')"><span class="qi">◷</span><span>Attendance<br><small>View time records</small></span></button><button class="quick" onclick="go('lv')"><span class="qi">＋</span><span>Request leave<br><small>Apply or track leave</small></span></button><button class="quick" onclick="go('co')"><span class="qi">▤</span><span>Company Hub<br><small>News and documents</small></span></button><button class="quick" onclick="go('mp')"><span class="qi">♙</span><span>My profile<br><small>Contact information</small></span></button></div>
+ <div class="stats"><div class="stat hl"><b>${LBL[S]}</b><span>Attendance today</span></div><div class="stat"><b>${wkh.toFixed(1)} h</b><span>Hours, last 7 days</span></div><div class="stat"><b>${bal}</b><span>Available leave days</span></div><div class="stat"><b>${Number(m.rating||0).toFixed(1)} / 5</b><span>Performance rating</span></div><div class="stat"><b>${m.goal_progress||0}%</b><span>Quarterly goal progress</span></div></div>
+ <div class="home-grid"><div>
+ <div class="panel"><div class="section-head" style="margin-top:0"><h3>Today's attendance</h3><button class="btn" onclick="go('at')">View history</button></div><div style="display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap"><div><div style="font-size:20px;font-weight:800">${r?tm(r.check_in):'Not checked in'}</div><small>Check-in time</small></div><div><div style="font-size:20px;font-weight:800">${r&&r.check_out?tm(r.check_out):'—'}</div><small>Check-out time</small></div><div><div style="font-size:20px;font-weight:800">${sessionsOf(m.id,d).length?liveEl(m.id,d):'—'}</div><small>Worked today</small></div><div>${btn}</div></div><div class="feed" style="margin-top:14px">${tl(m,r)}</div></div>
+ <div class="panel"><div class="section-head" style="margin-top:0"><h3>Company announcements</h3><button class="btn" onclick="go('co')">View all</button></div>${myAnnouncements(4)}</div>
+ </div><div>
+ <div class="panel"><div class="section-head" style="margin-top:0"><h3>My profile</h3><button class="btn" onclick="go('mp')">Edit</button></div><div style="display:flex;align-items:center;gap:12px;margin-bottom:16px">${avE(m)}<div><strong>${esc(m.full_name)}</strong><br><small>${esc(m.job_title||'Employee')} · ${esc(m.department||'')}</small></div></div><div class="detail-list"><div class="detail-item"><small>Employee email</small><b>${esc(m.email||me.email)}</b></div><div class="detail-item"><small>Phone</small><b>${esc(m.phone)||'Not added'}</b></div><div class="detail-item"><small>Location</small><b>${esc(m.city)||'Not added'}</b></div><div class="detail-item"><small>Manager</small><b>${esc(m.manager)||'Not assigned'}</b></div></div></div>
+ <div class="panel"><div class="section-head" style="margin-top:0"><h3>Upcoming holidays</h3><button class="btn" onclick="go('co')">Calendar</button></div>${myHolidays(4)}</div>
+ </div></div>`
+}
+function vCompany(){const m=mine();return`<div class="hero"><div><div style="font-size:12px;color:#cbd8ff;font-weight:700;margin-bottom:8px">PEOPLE DESK · COMPANY HUB</div><h2>Company updates</h2><p>Announcements, upcoming holidays and your shared HR documents.</p></div><div class="hero-date">Your employee resource centre</div></div>
+ <div class="home-grid"><div class="panel"><div class="section-head" style="margin-top:0"><h3>Announcements</h3><span class="pill">${announcements.length} updates</span></div>${myAnnouncements(announcements.length||4)}</div><div><div class="panel"><h3>Upcoming holidays</h3>${myHolidays(holidays.length||4)}</div><div class="panel"><h3>My documents</h3>${myDocs()}</div></div></div>`}
+// ===== Self-service profile =====
+let pfDirty=false,pfFlash='';
+const PF=[['phone','Mobile number',1],['personal_email','Personal email',1],['dob','Date of birth',1],['gender','Gender',1],['address','Current address',1],['emergency_name','Emergency contact name',1],['emergency_phone','Emergency contact phone',1],['emergency_relation','Relationship',1],['alt_phone','Alternate number',0],['blood_group','Blood group',0],['marital_status','Marital status',0],['permanent_address','Permanent address',0],['pan_number','PAN number',0],['bank_name','Bank name',0],['bank_account','Account number',0],['bank_ifsc','IFSC code',0]];
+function pfStat(m){const miss=PF.filter(f=>!String(m[f[0]]??'').trim()),req=miss.filter(f=>f[2]);return{pct:Math.round((PF.length-miss.length)/PF.length*100),miss,req}}
+const profileNudge=m=>{if(!('gender' in m))return'';const s=pfStat(m);return s.req.length?`<div class="nudge"><div><b>Complete your profile</b><span>${s.req.length} required detail${s.req.length>1?'s':''} missing: ${s.req.slice(0,4).map(f=>f[1]).join(', ')}${s.req.length>4?'…':''}</span></div><button class="btn a" onclick="go('mp')">Complete now · ${s.pct}%</button></div>`:''};
+function dobField(id,val){const y=new Date().getFullYear(),p=val?String(val).split('-'):['','',''],yrs=Array.from({length:62},(_,i)=>y-16-i);if(p[0]&&!yrs.includes(+p[0]))yrs.push(+p[0]);yrs.sort((a,b)=>b-a);
+ return`<input type="hidden" id="${id}" value="${esc(val||'')}"><div class="dob" data-f="${id}"><select aria-label="Day" onchange="dobSync('${id}')"><option value="">Day</option>${Array.from({length:31},(_,i)=>`<option value="${i+1}"${+p[2]===i+1?' selected':''}>${i+1}</option>`).join('')}</select><select aria-label="Month" onchange="dobSync('${id}')"><option value="">Month</option>${MONTHS.map((n,i)=>`<option value="${i+1}"${+p[1]===i+1?' selected':''}>${n}</option>`).join('')}</select><select aria-label="Year" onchange="dobSync('${id}')"><option value="">Year</option>${yrs.map(n=>`<option value="${n}"${+p[0]===n?' selected':''}>${n}</option>`).join('')}</select></div>`}
+function dobSync(id){const ss=[...document.querySelector('.dob[data-f="'+id+'"]').querySelectorAll('select')],[d,m,y]=ss.map(x=>+x.value);
+ if(d&&m&&y){const dd=Math.min(d,new Date(y,m,0).getDate());ss[0].value=String(dd);$('#'+id).value=y+'-'+String(m).padStart(2,'0')+'-'+String(dd).padStart(2,'0')}else $('#'+id).value=''}
+const maskAcc=a=>a?'•••• '+String(a).slice(-4):'';
+const fmtDob=d=>d?new Date(d+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'}):'';
+function vProfile(){const m=mine();if(!m)return noRec();const s=pfStat(m),ok='gender' in m,fl=pfFlash;pfFlash='';
+ const opt=(arr,v)=>'<option value="">Select</option>'+arr.map(x=>`<option${x===v?' selected':''}>${x}</option>`).join('');
+ const inp=(id,key,lbl,req,ph,type,extra)=>`<div class="fld"><label for="${id}">${lbl}${req?' <i class="rq">*</i>':''}</label><input id="${id}" type="${type||'text'}" value="${esc(m[key]||'')}" placeholder="${ph||''}" ${extra||''}></div>`;
+ const sel=(id,key,lbl,req,arr)=>`<div class="fld"><label for="${id}">${lbl}${req?' <i class="rq">*</i>':''}</label><select id="${id}">${opt(arr,m[key])}</select></div>`;
+ const row=(k,v)=>`<div class="sm-row${v?'':' empty'}"><span>${k}</span><b>${v?esc(v):'Not added'}</b></div>`;
+ return`${ok?'':`<div class="setup-note"><b>One-time database setup needed.</b> Run <code>People_Desk_Setup.sql</code> in Supabase → SQL Editor so your details can be saved.</div>`}${fl?`<div class="flash">${esc(fl)}</div>`:''}
+ <div class="pg-head"><div><h2>My profile</h2><p>Fill in your own details. Whatever you save here shows on your profile and HR can see it. Fields marked <i class="rq">*</i> are required.</p></div></div>
+ <div class="pf-grid"><div>
+  <div class="panel pf-card">${avE(m)}<h3>${esc(m.full_name)}</h3><p>${esc(m.job_title||'Employee')}${m.department?' · '+esc(m.department):''}</p><div style="margin:0 0 14px"><label for="pfPhoto" class="btn" style="cursor:pointer;display:inline-block">Change photo</label><input id="pfPhoto" type="file" accept="image/*" hidden onchange="uploadPhoto(mine().id,this.files[0],false);this.value=''"></div><div class="pf-ring" style="--p:${s.pct}"><b>${s.pct}%</b></div><small>Profile complete</small>${s.req.length?`<div class="pf-miss">${s.req.map(f=>`<span>${f[1]}</span>`).join('')}</div>`:'<div style="margin-top:12px"><span class="pill p-in">All required details added</span></div>'}</div>
+  <div class="panel"><h3 style="margin-bottom:0">Profile summary</h3>
+   <div class="sm-h">Employment (managed by HR)</div>${row('Employee ID',String(m.employee_code||m.id||''))}${row('Work email',m.email||me.email)}${row('Job title',m.job_title)}${row('Department',m.department)}${row('Manager',m.manager)}${row('Joined',m.joined)}
+   <div class="sm-h">Personal</div>${row('Date of birth',fmtDob(m.dob))}${row('Gender',m.gender)}${row('Blood group',m.blood_group)}${row('Marital status',m.marital_status)}
+   <div class="sm-h">Contact</div>${row('Mobile',m.phone)}${row('Alternate',m.alt_phone)}${row('Personal email',m.personal_email)}
+   <div class="sm-h">Address</div>${row('City',m.city)}${row('Current',m.address)}${row('Permanent',m.permanent_address)}
+   <div class="sm-h">Emergency contact</div>${row('Name',m.emergency_name)}${row('Relationship',m.emergency_relation)}${row('Phone',m.emergency_phone)}
+   <div class="sm-h">Bank and tax</div>${row('PAN',m.pan_number)}${row('Bank',m.bank_name)}${row('Account',maskAcc(m.bank_account))}${row('IFSC',m.bank_ifsc)}${m.bank_account?row('Verification',m.bank_verified?'Verified by HR':'Pending HR verification'):''}</div></div>
+ <div class="panel pf-form" oninput="pfDirty=true" onchange="pfDirty=true"><h3>Edit my details</h3><small>To change your name, job title, department or manager, please ask HR.</small>
+  <div class="sec"><h4>Personal</h4><div class="fg"><div class="fld s2"><label>Date of birth <i class="rq">*</i></label>${dobField('pf_dob',m.dob)}</div>${sel('pf_gender','gender','Gender',1,['Female','Male','Other','Prefer not to say'])}${sel('pf_blood','blood_group','Blood group',0,['A+','A-','B+','B-','AB+','AB-','O+','O-'])}${sel('pf_marital','marital_status','Marital status',0,['Single','Married','Other'])}</div></div>
+  <div class="sec"><h4>Contact</h4><div class="fg">${inp('pf_phone','phone','Mobile number',1,'10-digit number','tel')}${inp('pf_alt','alt_phone','Alternate number',0,'Optional','tel')}<div class="s2">${inp('pf_pemail','personal_email','Personal email',1,'you@gmail.com','email')}</div></div></div>
+  <div class="sec"><h4>Address</h4><div class="fg">${inp('pf_city','city','City',0,'e.g. Pune')}<div></div><div class="s2">${inp('pf_addr','address','Current address',1,'House no, street, area, pincode')}</div><div class="s2">${inp('pf_paddr','permanent_address','Permanent address',0,'Leave empty if same as current')}</div></div></div>
+  <div class="sec"><h4>Emergency contact</h4><div class="fg">${inp('pf_ename','emergency_name','Contact name',1,'Full name')}${sel('pf_erel','emergency_relation','Relationship',1,['Father','Mother','Spouse','Brother','Sister','Friend','Other'])}${inp('pf_ephone','emergency_phone','Contact phone',1,'10-digit number','tel')}</div></div>
+  <div class="sec"><h4>Bank and tax (for salary)</h4><div class="fg">${inp('pf_pan','pan_number','PAN number',0,'ABCDE1234F','text','maxlength="10" style="text-transform:uppercase"')}${inp('pf_bank','bank_name','Bank name',0,'e.g. HDFC Bank')}${inp('pf_acc','bank_account','Account number',0,'','text','inputmode="numeric" autocomplete="off"')}${inp('pf_ifsc','bank_ifsc','IFSC code',0,'HDFC0001234','text','maxlength="11" style="text-transform:uppercase"')}</div></div>
+  <div class="pf-bar"><button class="btn a punch" id="pfSave" onclick="saveMyProfile()">Save my profile</button><p class="pf-msg" id="profilemsg">Only you and HR can see these details.</p></div></div></div><div class="panel" style="margin-top:18px"><h3>Documents</h3><p>See the documents and letters HR has added for you in your <b>Documents</b> tab.</p><button class="btn a" onclick="go('dc')">Open Documents</button></div>`}
+async function saveMyProfile(){const m=mine();if(!m)return;const msg=$('#profilemsg'),v=id=>$('#'+id).value.trim(),bad=t=>{msg.className='pf-msg bad';msg.textContent=t};
+ const p={dob:v('pf_dob'),gender:v('pf_gender'),blood_group:v('pf_blood'),marital_status:v('pf_marital'),phone:v('pf_phone'),alt_phone:v('pf_alt'),personal_email:v('pf_pemail'),city:v('pf_city'),address:v('pf_addr'),permanent_address:v('pf_paddr'),emergency_name:v('pf_ename'),emergency_relation:v('pf_erel'),emergency_phone:v('pf_ephone'),pan_number:v('pf_pan').toUpperCase(),bank_name:v('pf_bank'),bank_account:v('pf_acc'),bank_ifsc:v('pf_ifsc').toUpperCase()};
+ const ph=/^[0-9+\-\s]{10,15}$/;
+ if(p.phone&&!ph.test(p.phone))return bad('Enter a valid mobile number.');if(p.alt_phone&&!ph.test(p.alt_phone))return bad('Enter a valid alternate number.');if(p.emergency_phone&&!ph.test(p.emergency_phone))return bad('Enter a valid emergency phone number.');
+ if(p.personal_email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(p.personal_email))return bad('Enter a valid personal email.');
+ if(p.pan_number&&!/^[A-Z]{5}[0-9]{4}[A-Z]$/.test(p.pan_number))return bad('PAN should look like ABCDE1234F.');
+ if(p.bank_ifsc&&!/^[A-Z]{4}0[A-Z0-9]{6}$/.test(p.bank_ifsc))return bad('IFSC should look like HDFC0001234.');
+ if(p.bank_account&&!/^[0-9]{6,20}$/.test(p.bank_account))return bad('Account number should be digits only.');
+ const b=$('#pfSave');b.disabled=true;msg.className='pf-msg';msg.textContent='Saving…';
+ const {error}=await sb.rpc('update_my_profile_v2',{p});b.disabled=false;
+ if(error){return bad(/function|schema cache|does not exist|column/i.test(error.message)?'Profile setup is not finished. Run People_Desk_Setup.sql in the Supabase SQL Editor, then try again.':'Could not save: '+error.message)}
+ pfDirty=false;pfFlash='Profile saved. Your details are updated and visible to HR.';await load();window.scrollTo({top:0,behavior:'smooth'})}
+function pfAdminBlock(e){if(!('gender' in e))return'';const s=pfStat(e),r=(k,v)=>`<span>${k}</span>${v?esc(v):'–'}`;
+ return`<h3>Profile details</h3><div class="pf-mini"><i style="width:${s.pct}%"></i></div><small>${s.pct}% complete${s.req.length?' · missing: '+s.req.map(f=>f[1]).join(', '):' · all required details added'}</small>
+ <div class="kv">${r('Date of birth',fmtDob(e.dob))}${r('Gender',e.gender)}${r('Blood group',e.blood_group)}${r('Marital status',e.marital_status)}${r('Personal email',e.personal_email)}${r('Alt. phone',e.alt_phone)}${r('Current address',e.address)}${r('Permanent',e.permanent_address)}${r('Emergency',[e.emergency_name,e.emergency_relation&&'('+e.emergency_relation+')',e.emergency_phone].filter(Boolean).join(' '))}${r('PAN',e.pan_number)}${r('Bank',[e.bank_name,maskAcc(e.bank_account),e.bank_ifsc].filter(Boolean).join(' · '))}</div>${e.bank_account?(e.bank_verified?'<p><span class="pill p-in">Bank verified</span></p>':`<p><span class="pill p-brk">Bank pending</span> <button class="btn a" onclick="verifyBank('${e.id}')">Verify bank details</button></p>`):''}`}
+async function openDocument(path){if(!path)return alert('This document has no file path. Ask HR to upload it again.');const {data,error}=await sb.storage.from('documents').createSignedUrl(path,60);if(error)return alert('Could not open document: '+error.message);window.open(data.signedUrl,'_blank','noopener')}
+function vAt(){const m=mine();if(!m)return noRec();const d=tday(),i=dayInfo(m.id,d),k=statOn(m,d),wk=last7().reduce((s,x)=>s+workedH(m.id,x),0);
+ const msg=i.open?'Working since '+tm(i.last.check_in):i.n?(k==='brk'?'On break · '+(i.last.out_reason||'')+' since '+tm(i.last.check_out):'Day complete · left at '+tm(i.lastOut)):'You haven’t checked in yet today';
+ return`${needSetup()}<div class="pg-head"><div><h2>My attendance</h2><p>Check in and out as often as you need. Each check-out asks for a reason.</p></div></div>
+ <div class="pcard"><div><div class="pk">${esc(msg)}</div><div class="pbig">${i.n?liveEl(m.id,d):'0h 00m'}</div><div class="pk2">worked today · ${i.n} check-in${i.n===1?'':'s'}${i.brk?' · '+fmtH(i.brk)+' on breaks':''}</div></div><div>${punchBtn(m)}</div></div>
+ ${monthCards(m.id)}<div class="cols"><div class="panel"><h3>Today’s timeline</h3>${i.n?dayBar(i.s)+'<div style="height:16px"></div>'+tlHtml(i.s):'<div class="empty" style="padding:22px;text-align:center;color:var(--mute)">Check in to start your day.</div>'}</div>
+ <div class="panel"><h3>Hours, last 7 days</h3>${barChart(last7().map(x=>[wd(x),workedH(m.id,x)]))}<p style="margin-bottom:0"><small>Total ${wk.toFixed(1)} h this week</small></p></div></div>
+ <div class="panel"><h3>Attendance history</h3><small>Open a day to see every check-in, check-out and reason.</small><div style="margin-top:14px">${histHtml(m.id,30,false)}</div></div>`}
+function vPf(){const m=mine();if(!m)return noRec();
+ return`<div class="panel"><h3>Performance rating</h3><div class="meter"><i style="width:${m.rating/5*100}%"></i></div><p><b>${m.rating}</b> out of 5</p></div>
+ <div class="panel"><h3>Quarterly goal</h3><div class="meter"><i style="width:${m.goal_progress||0}%;background:var(--ok)"></i></div><p>${m.goal_progress||0}% complete, on project <b>${esc(m.project)}</b></p></div>
+ <div class="panel"><h3>My tasks</h3><div class="stats"><div class="stat"><b>${m.tasks_done||0}</b><span>Done</span></div><div class="stat"><b>${m.tasks_open||0}</b><span>In progress</span></div><div class="stat"><b>${m.tasks_overdue||0}</b><span>Overdue</span></div></div></div>`}
+function vPs(){const m=mine();if(!m)return noRec();const r=calc(m),mo=new Date().toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+ return`<div class="panel"><h3>Payslip, ${mo}</h3><div class="kv"><span>Gross pay</span>${inr(r.g)}<span>Provident fund</span>-${inr(r.pf)}<span>Professional tax</span>-${inr(r.pt)}<span>Income tax</span>-${inr(r.tds)}<span><b>Net pay</b></span><b>${inr(r.net)}</b></div><button class="btn" onclick="window.print()">Print</button><p><small>This is an estimate from your monthly salary. The final amounts are confirmed when HR processes payroll.</small></p></div>`}
+async function rpc(n){const {error}=await sb.rpc(n);if(error)alert(error.message);load()}
+function vLv(){const m=mine();let h=m&&!me.admin?`<div class="stats"><div class="stat"><b>${m.casual_balance}</b><span>Casual leave left</span></div><div class="stat"><b>${m.sick_balance}</b><span>Sick leave left</span></div><div class="stat"><b>${m.earned_balance}</b><span>Earned leave left</span></div></div>`:'';
+ if(m)h+=`<div class="panel"><h3>Request leave</h3><label for="lt">Type</label><select id="lt"><option>Casual leave</option><option>Sick leave</option><option>Earned leave</option></select><label for="l1">From</label><input id="l1" type="date"><label for="l2">To</label><input id="l2" type="date"><button class="btn a" onclick="reqLeave()">Send request</button></div>`;
+ const rows=leaves.map(l=>`<tr><td>${esc(nm(l.employee_id))}</td><td>${esc(l.leave_type)}</td><td>${l.from_date} to ${l.to_date}</td><td><span class="pill p-${l.status}">${l.status}</span></td><td>${me.admin&&l.status==='pending'?`<button class="btn g" onclick="decide(${l.id},'approved')">Approve</button><button class="btn r" onclick="decide(${l.id},'declined')">Decline</button>`:''}</td></tr>`).join('');
+ return h+`<div class="panel tw"><h3>${me.admin?'All leave requests':'My leave requests'}</h3><table><thead><tr><th>Employee</th><th>Type</th><th>Dates</th><th>Status</th><th></th></tr></thead><tbody>${rows||'<tr><td colspan="5">No leave requests yet.</td></tr>'}</tbody></table></div>`}
+async function reqLeave(){const f=$('#l1').value,t=$('#l2').value;if(!f||!t||t<f)return alert('Choose valid dates.');
+ const {error}=await sb.from('leave_requests').insert({employee_id:mine().id,leave_type:$('#lt').value,from_date:f,to_date:t});if(error)alert(error.message);load()}
+async function decide(id,s){const l=leaves.find(x=>x.id===id);const {error}=await sb.from('leave_requests').update({status:s}).eq('id',id);if(error)return alert(error.message);
+ await notify({employee_id:l.employee_id,title:'Leave '+s,body:l.leave_type+': '+l.from_date+' to '+l.to_date});
+ if(s==='approved'){const e=emps.find(x=>x.id===l.employee_id),days=Math.round((new Date(l.to_date)-new Date(l.from_date))/864e5)+1,k=l.leave_type.startsWith('Sick')?'sick_balance':l.leave_type.startsWith('Earned')?'earned_balance':'casual_balance';await sb.from('employees').update({[k]:Math.max(0,Number(e[k])-days)}).eq('id',e.id)}load()}
+const ym=()=>tday().slice(0,7),curRun=()=>runs.find(r=>r.month===ym());
+function vPr(){const A=emps.filter(e=>e.active),run=curRun(),sn=run?run.snapshot:{},R=A.map(e=>[e,sn[e.id]||calc(e)]),T=k=>R.reduce((s,r)=>s+r[1][k],0),stt=run?run.status:'draft',mo=new Date().toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+ return`<div class="stats"><div class="stat hl"><b>${mo}</b><span>Pay period, ${stt}</span></div><div class="stat"><b>${inr(T('g'))}</b><span>Gross pay</span></div><div class="stat"><b>${inr(T('pf')+T('pt')+T('tds'))}</b><span>Deductions</span></div><div class="stat"><b>${inr(T('net'))}</b><span>Net to pay</span></div></div>
+ <div class="tools">${!run?'<button class="btn a" onclick="runPay()">Process payroll</button>':''}${stt==='processed'?'<button class="btn g" onclick="payOut()">Disburse salaries</button>':''}${run?'<button class="btn" onclick="bankFile()">Download bank file</button>':''}</div>
+ <p><small>Calculations use simple placeholder rules (6% provident fund, ₹200 professional tax, 5% income tax above ₹60,000). Have an accountant confirm real PF, ESI and TDS rules before paying anyone. Disbursing marks salaries as paid in this portal. It does not send money. Upload the bank file to your bank for that.</small></p>
+ <div class="panel tw"><table><thead><tr><th>Employee</th><th>Gross pay</th><th>Deductions</th><th>Net pay</th><th>Status</th></tr></thead><tbody>${R.map(([e,r])=>{const x=sn[e.id]?(stt==='paid'?'Paid':'Processed'):'Draft';return`<tr class="click" onclick="slip('${e.id}')"><td>${esc(e.full_name)}<br><small>${esc(e.job_title)}</small></td><td>${inr(r.g)}</td><td>${inr(r.pf+r.pt+r.tds)}</td><td><b>${inr(r.net)}</b></td><td><span class="pill ${x==='Paid'?'p-in':x==='Processed'?'p-done':''}">${x}</span></td></tr>`}).join('')}</tbody></table></div>`}
+async function runPay(){const snap={};emps.filter(e=>e.active).forEach(e=>snap[e.id]=Object.assign({name:e.full_name},calc(e)));const {error}=await sb.from('payroll_runs').insert({month:ym(),status:'processed',snapshot:snap});if(error)return alert(error.message);load()}
+async function payOut(){const {error}=await sb.from('payroll_runs').update({status:'paid',paid_on:tday()}).eq('month',ym());if(error)return alert(error.message);load()}
+function slip(id){const e=emps.find(x=>x.id===id),run=curRun(),r=(run&&run.snapshot[id])||calc(e),mo=new Date().toLocaleDateString('en-IN',{month:'long',year:'numeric'});
+ $('#pb').innerHTML=`<h3>Payslip, ${mo}</h3><p><b>${esc(e.full_name)}</b><br>${esc(e.job_title)}, ${esc(e.department)}</p><div class="kv"><span>Gross pay</span>${inr(r.g)}<span>Provident fund</span>-${inr(r.pf)}<span>Professional tax</span>-${inr(r.pt)}<span>Income tax</span>-${inr(r.tds)}<span><b>Net pay</b></span><b>${inr(r.net)}</b>${run&&run.snapshot[id]?'<span>Status</span>'+(run.status==='paid'?'Paid on '+run.paid_on:'Processed'):''}</div>`;$('#pd').showModal()}
+function bankFile(){const run=curRun();if(!run)return;const rows=['Name,Net salary (INR),Reference'].concat(Object.entries(run.snapshot).map(([id,r])=>['"'+r.name+'"',Math.round(r.net),'SAL-'+ym()+'-'+id.slice(0,8)].join(',')));
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([rows.join('\n')],{type:'text/csv'}));a.download='salary-'+ym()+'.csv';a.click()}
+function edit(id){eid=id;const e=id?emps.find(x=>x.id===id):{};$('#edt').textContent=id?'Edit employee':'Add employee';
+ [e.full_name,e.email,e.job_title,e.department,e.city||'Pune',e.phone,e.monthly_salary||0,e.rating||3.5,e.project||'',e.goal_progress||0,e.tasks_done||0,e.tasks_open||0,e.tasks_overdue||0,e.dob||'',e.manager||'',e.address||'',e.emergency_name||'',e.emergency_phone||''].forEach((v,i)=>$('#f'+(i+1)).value=v??'');
+ dobFill();$('#edIc').textContent=id?String(e.full_name||'?').split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase():'+';$('#deptList').innerHTML=deptNames().map(x=>`<option value="${esc(x)}">`).join('');$('#desList').innerHTML=desNames().map(x=>`<option value="${esc(x)}">`).join('');$('#edPh').innerHTML=id?avE(e):av('+');$('#edFile').disabled=!id;$('#edPhNote').textContent=id?'JPG or PNG. It is resized automatically.':'Save the employee first, then add a photo.';const hasL=!!(id&&e.user_id);$('#loginNew').hidden=hasL;$('#loginHas').hidden=!hasL;$('#mkLogin').checked=!hasL;$('#mkPw').value='';$('#fx').hidden=!id;$('#fx').textContent=e.active===false?'Restore':'Mark as left';$('#ed').showModal()}
+$('#fc').onclick=()=>$('#ed').close();
+async function callFn(body){try{const {data,error}=await sb.functions.invoke('create-employee',{body});if(error){let m=error.message||'Failed';try{const j=await error.context.json();if(j.error)m=j.error}catch(e){}return{error:/Failed to send|not found|404/i.test(m)?'The login service (the create-employee function) is not set up in Supabase yet.':m}}if(data&&data.error)return{error:data.error};return{ok:1}}catch(e){return{error:e.message}}}
+function genPw(){const U='ABCDEFGHJKLMNPQRSTUVWXYZ',L='abcdefghijkmnpqrstuvwxyz',D='23456789',S='!@#$%&*',all=U+L+D+S,r=n=>crypto.getRandomValues(new Uint32Array(n)),pick=x=>x[r(1)[0]%x.length],p=[pick(U),pick(L),pick(D),pick(S),...[...r(8)].map(n=>all[n%all.length])];for(let i=p.length-1;i>0;i--){const j=r(1)[0]%(i+1);[p[i],p[j]]=[p[j],p[i]]}$('#mkPw').value=p.join('')}
+async function testLogin(){const m=$('#tlMsg');m.style.color='var(--mute)';m.textContent='Testing…';const r=await callFn({action:'ping'});m.style.color=r.error?'var(--bad)':'var(--ok)';m.textContent=r.error?r.error:'Login service is working.'}
+async function delEmp(id){const e=emps.find(x=>x.id===id);if(!e)return;const t=prompt('This permanently deletes '+e.full_name+' and their attendance, leave and notification records. It cannot be undone.\n\nType the employee’s full name to confirm:');if(t===null)return;
+ if(t.trim().toLowerCase()!==String(e.full_name).trim().toLowerCase())return alert('The name did not match. Nothing was deleted.');
+ for(const tb of ['attendance_sessions','attendance','notifications','leave_requests','documents'])await sb.from(tb).delete().eq('employee_id',id);
+ const {error}=await sb.from('employees').delete().eq('id',id);if(error)return alert('Could not delete: '+error.message+'\nThe employee stays under Former employees.');await load();alert('Employee deleted.')}
+async function hrReset(){const e=emps.find(x=>x.id===eid);if(!e||!e.email)return alert('This employee has no email.');const pw=prompt('New temporary password for '+e.full_name+' (at least 8 characters):');if(!pw)return;if(pw.length<8)return alert('Use at least 8 characters.');const r=await callFn({action:'set_password',email:e.email,password:pw});alert(r.error||'Password updated. Share it with the employee privately.')}
+let saving=false,credText='';
+async function saveE(patch){if(saving)return;
+ const wantLogin=!patch&&!$('#loginNew').hidden&&$('#mkLogin').checked,em=$('#f2').value.trim().toLowerCase(),pw=$('#mkPw').value;
+ if(!patch){
+  if(!$('#f1').value.trim()){alert('Please enter the employee’s full name.');$('#f1').focus();return}
+  if(em&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){alert('That email doesn’t look right. Check it and try again.');$('#f2').focus();return}
+  if(wantLogin&&!em){alert('Enter the work email to create a login, or untick “Create a login”.');$('#f2').focus();return}
+  if(wantLogin&&pw.length<8){alert('The temporary password needs at least 8 characters. Tap Generate to make one.');$('#mkPw').focus();return}}
+ const row=patch||{full_name:$('#f1').value.trim(),email:em||null,job_title:$('#f3').value,department:$('#f4').value,city:$('#f5').value,phone:$('#f6').value,monthly_salary:+$('#f7').value||0,rating:Math.min(5,Math.max(1,+$('#f8').value||3.5)),project:$('#f9').value,goal_progress:Math.min(100,Math.max(0,+$('#f10').value||0)),tasks_done:+$('#f11').value||0,tasks_open:+$('#f12').value||0,tasks_overdue:+$('#f13').value||0,dob:$('#f14').value||null,manager:$('#f15').value,address:$('#f16').value,emergency_name:$('#f17').value,emergency_phone:$('#f18').value};
+ saving=true;const b=$('#fs'),old=b.textContent;b.disabled=true;b.textContent='Saving…';
+ try{
+  /* 1) save the employee record first, so it is never lost if the login step fails */
+  const {error}=await(eid?sb.from('employees').update(row).eq('id',eid):sb.from('employees').insert(row));
+  if(error){alert(error.code==='23505'?'An employee with this work email already exists.':error.message);return}
+  /* 2) then create the login, if asked */
+  let note='';
+  if(wantLogin){const r=await callFn({action:'create',email:em,password:pw});
+   if(!r.error)showCred(em,pw,row.full_name);
+   else if(/already/i.test(r.error))note='Employee saved. This email already had a login, so it is now linked to the employee.';
+   else note='Employee saved, but the login could not be created: '+r.error+'\n\nYou can create the login later by opening the employee and pressing Save again.'}
+  $('#ed').close();$('#dr').classList.remove('open');await load();
+  if(note)alert(note);
+ }finally{saving=false;b.disabled=false;b.textContent=old}}
+function showCred(em,pw,name){credText='Email: '+em+'\nTemporary password: '+pw;$('#credBody').innerHTML='<p><b>'+esc(name)+'</b> has been added and can now sign in.</p><div class="kv"><span>Email</span>'+esc(em)+'<span>Temporary password</span><b>'+esc(pw)+'</b></div><p><small>Share this privately. Ask them to choose their own password with “Forgot password” after they first sign in.</small></p>';$('#credMsg').textContent='';$('#credDlg').showModal()}
+function copyCred(){const m=$('#credMsg');if(navigator.clipboard)navigator.clipboard.writeText(credText).then(()=>m.textContent='Copied.',()=>m.textContent='Could not copy. Select the text and copy it yourself.');else m.textContent='Could not copy. Select the text and copy it yourself.'}
+$('#fs').onclick=()=>saveE();$('#fx').onclick=()=>{const e=emps.find(x=>x.id===eid);saveE({active:e.active===false})};
+const admFd=(d,o)=>new Date(d+'T12:00:00').toLocaleDateString('en-IN',o||{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const admDateOf=t=>new Date(t).toLocaleDateString('en-IN',{day:'numeric',month:'long',year:'numeric'});
+function admAn(){return`<div class="panel"><h3>Post an announcement</h3><label for="a1">Title</label><input id="a1"><label for="a2">Message</label><textarea id="a2" rows="3" style="width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;margin:4px 0 10px"></textarea><label><input id="a3" type="checkbox" style="width:auto"> Pin to the top</label><p><button class="btn a" onclick="postAnn()">Publish to all employees</button></p></div>`+(announcements.map(a=>`<div class="panel">${a.pinned?'<span class="pill p-pending">Pinned</span> ':''}<h3 style="display:inline">${esc(a.title)}</h3><button class="btn r" style="float:right" onclick="delAnn(${a.id})">Delete</button><p>${esc(a.body).replace(/\n/g,'<br>')}</p><small>${admDateOf(a.created_at)}</small></div>`).join('')||'<div class="panel">No announcements yet.</div>')}
+async function postAnn(){const t=$('#a1').value.trim();if(!t)return $('#a1').focus();const {error}=await sb.from('announcements').insert({title:t,body:$('#a2').value,pinned:$('#a3').checked,created_by:me.id});if(error)alert(error.message);else await notify(emps.filter(x=>x.active).map(x=>({employee_id:x.id,title:'New announcement',body:t})));load()}
+async function delAnn(id){const {error}=await sb.from('announcements').delete().eq('id',id);if(error)alert(error.message);load()}
+function admHo(){return`<div class="panel"><h3>Add a holiday</h3><label for="h1">Date</label><input id="h1" type="date"><label for="h2">Name</label><input id="h2"><label for="h3">Type</label><select id="h3"><option value="public">Public holiday</option><option value="optional">Optional holiday</option></select><button class="btn a" onclick="postHol()">Add holiday</button></div>
+ <div class="panel tw"><h3>Upcoming holidays</h3><table><thead><tr><th>Date</th><th>Holiday</th><th>Type</th><th></th></tr></thead><tbody>${holidays.map(h=>`<tr><td>${admFd(h.holiday_date)}</td><td>${esc(h.name)}</td><td><span class="pill ${h.kind==='optional'?'':'p-in'}">${h.kind}</span></td><td><button class="btn r" onclick="delHol(${h.id})">Delete</button></td></tr>`).join('')||'<tr><td colspan="4">No upcoming holidays. Add festival holidays such as Diwali or Holi here, because their dates change every year.</td></tr>'}</tbody></table></div>`}
+async function postHol(){const dt=$('#h1').value,n=$('#h2').value.trim();if(!dt||!n)return alert('Enter a date and a name.');const {error}=await sb.from('holidays').insert({holiday_date:dt,name:n,kind:$('#h3').value});if(error)alert(error.message);load()}
+async function delHol(id){const {error}=await sb.from('holidays').delete().eq('id',id);if(error)alert(error.message);load()}
+function admDcInner(){return`<div class="panel"><h3>Upload a document</h3><label for="d1">For</label><select id="d1"><option value="all">Everyone (policy, handbook)</option>${emps.filter(e=>e.active).map(e=>`<option value="${e.id}">${esc(e.full_name)}</option>`).join('')}</select><label for="d2">Title</label><input id="d2"><label for="d3">Category</label><select id="d3" onchange="document.getElementById('d5w').hidden=!EXPIRY_CATS.includes(this.value)">${HR_CATS.map(c=>`<option>${c}</option>`).join('')}</select><div id="d5w" hidden><label for="d5">Expiry date</label><input id="d5" type="date"></div><label for="d4">File (up to 10 MB)</label><input id="d4" type="file"><button class="btn a" onclick="upDoc()">Upload</button> <small id="dmsg"></small></div>
+ <div class="panel tw"><h3>All documents</h3><table><thead><tr><th>Title</th><th>Category</th><th>For</th><th>Added</th><th></th></tr></thead><tbody>${documents.filter(x=>x.uploaded_by!=='employee').map(x=>`<tr><td>${esc(x.title)}</td><td>${esc(x.category)}</td><td>${x.employee_id?esc(nm(x.employee_id)):'Everyone'}</td><td>${admDateOf(x.created_at)}</td><td><button class="btn" onclick="openDocument('${esc(x.file_path)}')">Open</button><button class="btn r" onclick="delDoc(${x.id})">Delete</button></td></tr>`).join('')||'<tr><td colspan="5">No documents yet.</td></tr>'}</tbody></table></div>`}
+function admDc(){return admDcInner()}
+/* ===== Word and Product of the day, quiz, organisation chart, expiry timeline ===== */
+let daily=[],dailyAns=[],orgDir=[],quizCache={},dyMsg='',dailyOk=true;
+async function loadDaily(){try{const [d,a,o]=await Promise.all([sb.from('daily_items').select('*').order('item_date',{ascending:false}).limit(300),sb.from('daily_answers').select('*'),sb.from('org_directory').select('*')]);dailyOk=!d.error;daily=d.data||[];dailyAns=a.data||[];orgDir=o.data||[]}catch(e){console.error(e)}}
+const dyDate=d=>new Date(d+'T12:00:00').toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+const safeUrl=u=>/^https?:\/\//i.test(u||'')?u:'';
+const latestOf=k=>daily.filter(x=>x.kind===k&&x.item_date<=tday()).sort((a,b)=>b.item_date.localeCompare(a.item_date))[0];
+const myAns=id=>{const m=mine();return m&&dailyAns.find(a=>a.item_id===id&&a.employee_id===m.id)};
+const ansStats=id=>{const r=dailyAns.filter(a=>a.item_id===id);return{n:r.length,ok:r.filter(a=>a.correct).length}};
+function renderSide(){const el=$('#sideFeat');if(!el)return;
+ const card=(k,label)=>{const x=latestOf(k);if(!x)return'<div class="sf-card" style="cursor:default"><small>'+label+'</small><div class="sf-empty">'+(me.admin?'Add one in Word & Product.':'Nothing added yet.')+'</div></div>';
+  const b=x.body||'';return'<div class="sf-card" onclick="go(\'dy\')"><small>'+label+(x.item_date===tday()?'':', latest')+'</small><b>'+esc(x.title)+'</b><p>'+esc(b.slice(0,70))+(b.length>70?'…':'')+'</p></div>'};
+ el.innerHTML=card('word','Word of the day')+card('product','Product of the day')+'<button class="sf-link" onclick="go(\'dy\')">History and quiz</button>'}
+function itemCard(x,label){const empty='<div class="panel"><h3>'+label+'</h3><div class="empty" style="padding:14px;color:var(--mute)">Nothing added yet.</div></div>';if(!x)return empty;
+ const m=mine(),ans=myAns(x.id),url=safeUrl(x.link);let quiz='';
+ if(x.has_quiz&&m){
+  if(ans)quiz=`<div class="qz done"><b>${ans.correct?'Correct':'Not quite'}</b><p>${esc(ans.question||'')}</p><small>You chose: ${esc((ans.options||[])[ans.choice]||'')}. Right answer: ${esc((ans.options||[])[ans.correct_index]||'')}.</small>${ans.explanation?`<p><small>${esc(ans.explanation)}</small></p>`:''}</div>`;
+  else if(quizCache[x.id])quiz=`<div class="qz"><b>${esc(quizCache[x.id].question)}</b>${quizCache[x.id].options.map((o,i)=>`<button class="btn" onclick="answerQuiz(${x.id},${i})">${esc(o)}</button>`).join('')}</div>`;
+  else quiz=`<p><button class="btn a" onclick="openQuiz(${x.id})">Take the quiz</button></p>`}
+ const st=ansStats(x.id);
+ return`<div class="panel dy-card"><span class="dy-k">${label}${x.item_date===tday()?'':', latest'}</span><p><small>Added by ${esc(authorOf(x))} · ${dyDate(x.item_date)}</small></p><h2>${esc(x.title)}</h2><p>${esc(x.body)}</p>${x.example?`<p><i>${esc(x.example)}</i></p>`:''}${url?`<p><a class="btn" href="${esc(url)}" target="_blank" rel="noopener">Open link</a></p>`:''}${quiz}${me.admin&&x.has_quiz?`<p><small>Quiz: ${st.n} answered, ${st.ok} correct.</small></p>`:''}</div>`}
+async function openQuiz(id){const {data,error}=await sb.rpc('daily_quiz_for',{p_item:id});if(error||!data||!data[0]){alert(error?error.message:'This quiz is not available.');return}quizCache[id]=data[0];render()}
+async function answerQuiz(id,i){const {error}=await sb.rpc('answer_daily',{p_item:id,p_choice:i});if(error){alert(error.message);return}delete quizCache[id];await load()}
+function dyType(){const w=$('#dk').value==='word';$('#dtl').textContent=w?'Word':'Product name';$('#dbl').textContent=w?'Meaning':'Description';$('#del').textContent=w?'Example sentence (optional)':'Link (optional, starts with https://)'}
+function dyForm(){return`<div class="panel"><h3>Share a Word or Product of the Day</h3><small>Employees and HR can contribute. It appears to everyone on the selected date. You can delete your own submission; HR can manage all submissions.</small>
+ <div class="fg" style="margin-top:12px"><div class="fld"><label for="dk">Type</label><select id="dk" onchange="dyType()"><option value="word">Word of the day</option><option value="product">Product of the day</option></select></div><div class="fld"><label for="dd">Show on date</label><input id="dd" type="date" value="${tday()}"></div>
+ <div class="fld s2"><label for="dyTitle" id="dtl">Word</label><input id="dyTitle" maxlength="80"></div><div class="fld s2"><label for="db" id="dbl">Meaning</label><input id="db" maxlength="300"></div><div class="fld s2"><label for="de" id="del">Example sentence (optional)</label><input id="de" maxlength="300"></div></div>
+ ${me.admin?`<details style="margin-top:10px"><summary class="btn" style="display:inline-block;cursor:pointer">+ Add a quiz question (optional)</summary><div class="fg" style="margin-top:10px"><div class="fld s2"><label for="qq">Question</label><input id="qq" maxlength="200"></div>${['a','b','c','d'].map((k,i)=>`<div class="fld"><label for="q${k}">Option ${k.toUpperCase()}${i<2?' *':''}</label><input id="q${k}" maxlength="120"></div>`).join('')}<div class="fld"><label for="qk">Correct option</label><select id="qk"><option value="0">A</option><option value="1">B</option><option value="2">C</option><option value="3">D</option></select></div><div class="fld s2"><label for="qe">Explanation (shown after answering)</label><input id="qe" maxlength="300"></div></div></details>`:''}
+ <p style="margin-top:12px"><button class="btn a" onclick="saveDaily()">Save</button> <small id="dym">${esc(dyMsg)}</small></p></div>`}
+async function saveDaily(){const g=id=>String($('#'+id)?.value??'').trim(),m=$('#dym'),bad=t=>{m.style.color='var(--bad)';m.textContent=t};
+ const kind=g('dk'),date=$('#dd').value,title=g('dyTitle'),body=g('db'),ex=g('de'),opts=['qa','qb','qc','qd'].map(g),q=me.admin?g('qq'):'',corr=+($('#qk')?$('#qk').value:0);
+ if(!date||!title||!body)return bad('Enter the date, the title and the description.');
+ if(kind==='product'&&ex&&!safeUrl(ex))return bad('The link must start with http:// or https://');
+ if(q){if(opts.filter(Boolean).length<2)return bad('Add at least two options (A and B).');if(!opts[corr])return bad('The correct option you chose is empty.')}
+ m.style.color='var(--mute)';m.textContent='Saving…';
+ const row={kind,item_date:date,title,body,example:kind==='word'?ex||null:null,link:kind==='product'?ex||null:null,has_quiz:!!q,created_by:me.id},who=(mine()&&mine().full_name)||'HR team';
+ let {data,error}=await sb.from('daily_items').insert({...row,author_name:who}).select('id').single();
+ if(error&&/author_name/i.test(error.message))({data,error}=await sb.from('daily_items').insert(row).select('id').single());
+ if(error)return bad(error.code==='23505'?'A '+kind+' is already set for that date. Delete it in History first.':error.message);
+ if(q){const keep=opts.map((o,i)=>[o,i]).filter(x=>x[0]),{error:e2}=await sb.from('daily_quiz').insert({item_id:data.id,question:q,options:keep.map(x=>x[0]),correct_index:keep.findIndex(x=>x[1]===corr),explanation:g('qe')||null});
+  if(e2){await sb.from('daily_items').delete().eq('id',data.id);return bad(e2.message)}}
+ dyMsg='Saved.';await load();dyMsg=''}
+async function delDaily(id){if(!confirm('Delete this item and its quiz answers?'))return;const {error}=await sb.from('daily_items').delete().eq('id',id);if(error)alert(error.message);load()}
+function dyHistory(){const d=tday(),rows=daily.filter(x=>me.admin||x.item_date<=d).sort((a,b)=>b.item_date.localeCompare(a.item_date)||a.kind.localeCompare(b.kind));
+ const tr=rows.map(x=>{const a=myAns(x.id),st=ansStats(x.id),q=!x.has_quiz?'–':a?(a.correct?'<span class="pill p-in">Correct</span>':'<span class="pill p-missed">Wrong</span>'):'<small>Not attempted</small>';
+  return`<tr><td>${dyDate(x.item_date)}${x.item_date>d?' <span class="pill">Scheduled</span>':''}</td><td>${x.kind==='word'?'Word':'Product'}</td><td><b>${esc(x.title)}</b></td><td>${esc((x.body||'').slice(0,120))}</td><td>${esc(authorOf(x))}</td><td>${me.admin?(x.has_quiz?st.ok+' of '+st.n+' correct':'–'):q}</td>${me.admin||x.created_by===me.id?`<td><button class="btn r" onclick="delDaily(${x.id})">Delete</button></td>`:''}</tr>`}).join('');
+ return`<div class="panel tw"><h3>History</h3><table><thead><tr><th>Date</th><th>Type</th><th>Title</th><th>Details</th><th>Added by</th><th>${me.admin?'Quiz result':'My quiz'}</th>${me.admin?'<th></th>':''}</tr></thead><tbody>${tr||'<tr><td colspan="6">Nothing added yet.</td></tr>'}</tbody></table></div>`}
+const authorOf=x=>x.author_name||(emps.find(e=>e.user_id===x.created_by)||orgDir.find(e=>e.user_id===x.created_by)||{}).full_name||(x.created_by===me.id?'You':'a colleague');
+const dailyHome=()=>{if(!dailyOk)return'';const sd=d=>new Date(d+'T12:00:00').toLocaleDateString('en-IN',{day:'numeric',month:'short'}),one=(k,l)=>{const x=latestOf(k);return x?`<button class="dh-i" onclick="go('dy')"><small>${l}${x.item_date===tday()?'':', latest'}</small><b>${esc(x.title)}</b><span>${esc(x.body)}</span><em>by ${esc(authorOf(x))} · ${sd(x.item_date)}</em></button>`:''},c=[one('product','Product of the day'),one('word','Word of the day')].filter(Boolean);return c.length?`<div class="dh${c.length===1?' one':''}">${c.join('')}</div>`:''};
+function vDaily(){return(dailyOk?'':'<div class="setup-note">Word and Product of the day is not set up yet. Run supabase-daily-and-org.sql in the Supabase SQL Editor.</div>')+`<div class="two">${itemCard(latestOf('word'),'Word of the day')}${itemCard(latestOf('product'),'Product of the day')}</div>${dyForm()}${dyHistory()}`}
+function vOrg(){const P=orgDir.length?orgDir.slice():(me.admin?emps.filter(e=>e.active):[]),key=t=>String(t||'').trim().toLowerCase(),names=new Map(P.map(p=>[key(p.full_name),p])),kids=new Map(),roots=[];
+ P.forEach(p=>{const par=key(p.manager)&&names.get(key(p.manager));if(par&&par.id!==p.id){if(!kids.has(par.id))kids.set(par.id,[]);kids.get(par.id).push(p)}else roots.push(p)});
+ const seen=new Set(),ini=n=>String(n||'?').split(' ').map(x=>x[0]).slice(0,2).join('').toUpperCase();
+ const node=(p,d)=>{if(seen.has(p.id)||d>8)return'';seen.add(p.id);const ch=(kids.get(p.id)||[]).sort((a,b)=>String(a.full_name).localeCompare(b.full_name));
+  return`<li><div class="onode"><span class="onav">${esc(ini(p.full_name))}</span><div><b>${esc(p.full_name)}</b><small>${esc(p.job_title||'')}${p.department?', '+esc(p.department):''}</small></div>${ch.length?`<span class="pill">${ch.length} report${ch.length>1?'s':''}</span>`:''}</div>${ch.length?'<ul>'+ch.map(c=>node(c,d+1)).join('')+'</ul>':''}</li>`};
+ const top=roots.filter(r=>kids.has(r.id)).concat(roots.filter(r=>!kids.has(r.id)));
+ return`<div class="panel"><h3>Organisation chart</h3><small>Built from the Manager name on each employee. HR sets the Manager in Edit details, using the manager’s exact full name.</small><ul class="org" style="margin-top:14px">${top.map(r=>node(r,0)).join('')||'<li>No people to show yet.</li>'}</ul></div>`}
+const dleft=d=>Math.ceil((new Date(d+'T12:00:00')-new Date(tday()+'T12:00:00'))/864e5);
+function expiryPanel(list){const L=list.filter(x=>x.expiry_date).sort((a,b)=>a.expiry_date.localeCompare(b.expiry_date));if(!L.length)return'';
+ return`<div class="panel"><h3>Expiry timeline</h3><small>How long each document stays valid. Many countries ask for at least 6 months of passport validity, so renew early.</small><div style="margin-top:8px">${L.map(x=>{const n=dleft(x.expiry_date),c=n<=90?'bad':n<=180?'warn':'ok',t=n<0?'Expired '+(-n)+' days ago':n===0?'Expires today':'Expires in '+n+' days';
+  return`<div class="tlx ${c}"><i></i><div><b>${esc(x.title)}</b><small>${esc(x.category)}, valid until ${dyDate(x.expiry_date)}</small></div><span class="pill ${c==='ok'?'p-in':c==='warn'?'p-pending':'p-missed'}">${t}</span></div>`}).join('')}</div></div>`}
+function expBanner(){const m=mine();if(!m)return'';const soon=docsOf(m.id).filter(x=>x.expiry_date&&dleft(x.expiry_date)<=180).sort((a,b)=>a.expiry_date.localeCompare(b.expiry_date));if(!soon.length)return'';
+ return`<div class="panel" style="border-left:5px solid var(--acc)"><b>Document reminder</b>${soon.map(x=>{const n=dleft(x.expiry_date);return`<div>${esc(x.title)}: ${n<0?'expired '+(-n)+' days ago':'expires in '+n+' days'}</div>`}).join('')}<p><button class="btn" onclick="go('dc')">Open my documents</button></p></div>`}
+function expToggle(pre){const c=$('#'+pre+'c'),w=$('#'+pre+'xw');if(w&&c)w.hidden=!EXPIRY_CATS.includes(c.value)}
+/* hours bar chart: bars are drawn as a share of the chart height, so they can never grow out of the box */
+function barChart(rows){const mx=Math.max(8,...rows.map(r=>Number(r[1])||0)),top=86,pct=v=>Math.round((Number(v)||0)/mx*top);
+ return`<div class="bchart"><div class="bplot">${rows.map(([lab,v])=>{const n=Number(v)||0;return`<div class="bcol"><span class="bval${n>0?'':' z'}">${n.toFixed(1)}h</span><i style="height:${n>0?Math.max(pct(n),2):0}%"></i></div>`}).join('')}<div class="btarget" style="bottom:${pct(8)}%"><b>8h</b></div></div><div class="bax">${rows.map(r=>`<div>${esc(r[0])}</div>`).join('')}</div></div>`}
+async function upDoc(){const f=$('#d4').files[0],t=$('#d2').value.trim(),m=$('#dmsg');if(!f||!t)return alert('Choose a file and enter a title.');m.textContent='Uploading…';const who=$('#d1').value,path=(who==='all'?'company':who)+'/'+Date.now()+'-'+f.name.replace(/[^\w.\-]/g,'_');
+ if(EXPIRY_CATS.includes($('#d3').value)&&!($('#d5')&&$('#d5').value)){m.textContent='';return alert('Enter the expiry date for this document.')}const {error:e1}=await sb.storage.from('documents').upload(path,f);if(e1){m.textContent='';return alert(e1.message)}
+ const cat=$('#d3').value,ex=$('#d5')?$('#d5').value:'';if(EXPIRY_CATS.includes(cat)&&!ex){m.textContent='';return alert('Enter the expiry date for this document.')}const {error}=await sb.from('documents').insert({employee_id:who==='all'?null:who,title:t,category:cat,file_path:path,expiry_date:ex||null});if(error){m.textContent='';return alert(error.message)}load()}
+async function delDoc(id){const x=documents.find(y=>y.id===id);await sb.storage.from('documents').remove([x.file_path]);const {error}=await sb.from('documents').delete().eq('id',id);if(error)alert(error.message);load()}
+function tick(){const d=new Date();$('#clk').textContent=d.toLocaleTimeString('en-IN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});$('#dt').textContent=d.toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'long'})}
+// ----- date of birth: day / month / year dropdowns (replaces the cramped native picker) -----
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+function dobInit(){const y=new Date().getFullYear();
+ $('#dobD').innerHTML='<option value="">Day</option>'+Array.from({length:31},(_,i)=>`<option value="${i+1}">${i+1}</option>`).join('');
+ $('#dobM').innerHTML='<option value="">Month</option>'+MONTHS.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');
+ $('#dobY').innerHTML='<option value="">Year</option>'+Array.from({length:62},(_,i)=>`<option value="${y-16-i}">${y-16-i}</option>`).join('')}
+function dobFill(){const v=$('#f14').value,p=v?v.split('-'):['','',''],Y=p[0]||'';
+ if(Y&&!$('#dobY option[value="'+Y+'"]')){const o=document.createElement('option');o.value=Y;o.textContent=Y;$('#dobY').appendChild(o)}
+ $('#dobY').value=Y;$('#dobM').value=p[1]?String(+p[1]):'';$('#dobD').value=p[2]?String(+p[2]):''}
+function dobSet(){const D=+$('#dobD').value,M=+$('#dobM').value,Y=+$('#dobY').value;
+ if(D&&M&&Y){const last=new Date(Y,M,0).getDate(),d=Math.min(D,last);$('#dobD').value=String(d);$('#f14').value=Y+'-'+String(M).padStart(2,'0')+'-'+String(d).padStart(2,'0')}else $('#f14').value=''}
+dobInit();
+// ----- consistent page headers -----
+const HD={ov:['Overview','Today across the company at a glance.'],lv:['Leave','Requests, balances and approvals.'],pr:['Payroll','Pay period, deductions and salary disbursal.'],pf:['Performance','Your rating, goals and tasks.'],ps:['Payslip','Your salary breakdown for this month.'],an:['Announcements','Post news and updates for everyone.'],ho:['Holidays','Public and optional holidays.'],dc:['Documents','Company and personal HR documents.']};
+const pgHead=k=>HD[k]?`<div class="pg-head"><div><h2>${HD[k][0]}</h2><p>${HD[k][1]}</p></div></div>`:'';
+
+setInterval(tick,1000);tick();setInterval(updLive,15000);
+if(OK)boot();else $('#msg').textContent=SETUP_MSG;
+
+// Progressive enhancement: quick navigation and optional dark theme.
+(function(){
+ const dialog=document.getElementById('quickDialog'),search=document.getElementById('quickSearch'),results=document.getElementById('quickResults');
+ const pages={admin:[['ov','Overview','Company snapshot','▦'],['em','Employees','Employee directory and details','♙'],['aa','Attendance','Daily attendance and individual records','◷'],['lv','Leave','Leave requests and balances','▤'],['pr','Payroll','Payroll runs and salary summaries','₹'],['an','Announcements','Post news to all employees','◇'],['ho','Holidays','Manage the holiday calendar','☼'],['dc','Documents','Upload documents for employees','▣']],employee:[['my','Home','Your employee dashboard','⌂'],['at','Attendance','Your attendance history','◷'],['pf','Performance','Goals and performance','↗'],['lv','Leave','Leave balance and requests','▤'],['co','Company Hub','Announcements, holidays and documents','◇'],['mp','My Profile','Your personal and emergency details','♙'],['ps','Payslip','Your salary summary','₹']]};
+ let filtered=[],selected=0;
+ function items(){return typeof me!=='undefined'&&me.admin?pages.admin:pages.employee}
+ function draw(){const q=(search.value||'').trim().toLowerCase();filtered=items().filter(x=>(x[1]+' '+x[2]).toLowerCase().includes(q));selected=Math.min(selected,Math.max(0,filtered.length-1));results.innerHTML=filtered.length?filtered.map((x,i)=>`<button type="button" class="quick-result ${i===selected?'selected':''}" data-index="${i}"><span class="qr-icon">${x[3]}</span><span>${x[1]}<small>${x[2]}</small></span></button>`).join(''):'<div class="empty" style="padding:18px;text-align:center;color:var(--mute)">No matching pages. Try another keyword.</div>';results.querySelectorAll('[data-index]').forEach(b=>b.addEventListener('click',()=>openPage(Number(b.dataset.index))))}
+ function openPage(i){const x=filtered[i];if(!x)return;go(x[0]);dialog.close()}
+ function open(){if(!document.getElementById('app').hidden){search.value='';draw();dialog.showModal();setTimeout(()=>search.focus(),20)}}
+ document.getElementById('quickOpen').addEventListener('click',open);document.getElementById('quickClose').addEventListener('click',()=>dialog.close());search.addEventListener('input',()=>{selected=0;draw()});
+ search.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();selected=Math.min(selected+1,filtered.length-1);draw()}else if(e.key==='ArrowUp'){e.preventDefault();selected=Math.max(0,selected-1);draw()}else if(e.key==='Enter'){e.preventDefault();openPage(selected)}});
+ document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();open()}if(e.key==='Escape'&&dialog.open)dialog.close()});
+ const theme=document.getElementById('themeToggle');
+ try{if(localStorage.getItem('pd-theme')==='dark')document.body.classList.add('dark')}catch(e){}
+ function paintTheme(){const dark=document.body.classList.contains('dark');theme.textContent=dark?'☀':'◐';theme.title=dark?'Switch to light mode':'Switch to dark mode';theme.setAttribute('aria-label',theme.title)}
+ theme.addEventListener('click',()=>{document.body.classList.toggle('dark');try{localStorage.setItem('pd-theme',document.body.classList.contains('dark')?'dark':'light')}catch(e){}paintTheme()});paintTheme();
+})();
+
+</script></body></html>
